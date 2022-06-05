@@ -8,21 +8,13 @@ Acceptable solutions: any way of doing it in Qi or any other language [addendum]
 
 # Entries
 
-##### Table of Contents  
-
-[Ben Kenobi (Qi)](#Ben-Kenobi-Qi)
-
-[Eutro (Haskell, point-free)](#Eutro-Haskell-point-free)
-
-[pythongirl (Dyalog APL)](pythongirl-dyalog-apl)
-
-[jimpjorps (Elixir, lazy streams)](jimpjorps-Elixir-lazy-streams)
-
-[1e1001 (Racket, tail-recursive)](1e1001-Racket-tail-recursive)
-
-[a11ce (Racket, using fold)](a11ce-Racket-using-fold)
-
-[6cdh (Racket, using Church encoding)](6cdh-Racket-using-Church-encoding)
+1. [Ben Kenobi (Qi)](#Ben-Kenobi-Qi)
+2. [Eutro (Haskell, point-free)](#Eutro-Haskell-point-free)
+3. [pythongirl (Dyalog APL)](pythongirl-dyalog-apl)
+4. [jimpjorps (Elixir, lazy streams)](jimpjorps-Elixir-lazy-streams)
+5. [1e1001 (Racket, tail-recursive)](1e1001-Racket-tail-recursive)
+6. [a11ce (Racket, using fold)](a11ce-Racket-using-fold)
+7. [6cdh (Racket, using Church encoding)](6cdh-Racket-using-Church-encoding)
 
 ## @Ben Kenobi (Qi)
 
