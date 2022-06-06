@@ -15,6 +15,8 @@ Acceptable solutions: any way of doing it in Qi or any other language [addendum]
 5. [1e1001 (Racket, tail-recursive)](1e1001-Racket-tail-recursive)
 6. [a11ce (Racket, using fold)](a11ce-Racket-using-fold)
 7. [6cdh (Racket, using Church encoding)](6cdh-Racket-using-Church-encoding)
+8. [1e1001 (Qi, Using Feedback - #1)](1e1001-Qi-Using-Feedback-1)
+9. [1e1001 (Qi, Using Feedback - #2)](1e1001-Qi-Using-Feedback-2)
 
 ## @Ben Kenobi (Qi)
 
@@ -137,4 +139,28 @@ Racket version using church encoding.
 
   (if (= x 0) church-zero
       (church-add1 (number->church (- x 1)))))
+```
+
+## @1e1001 (Qi, Using Feedback - #1)
+
+```
+{define-flow recurse
+  (~>
+    (-< (== _ _ sub1) 2>)
+    (feedback (while (~> 3> (> 0)))
+              (-< (~> (select 1 2 3)
+                      (== _ _ sub1))
+                  (~> (select 1 2 4)
+                      (apply _ _ _ (list))))))}
+```
+
+It'd definitely be nice if you could use a flow for the `N` in feedback. I feel like some form of variable naming could also be nice but that probably goes against the spirit of Qi.
+
+With the feedback I end up doing nothing to `1>` and `2>`, so I feel like having some way of passing those around without having to loop them would make the code structure a lot nicer.
+
+## @1e1001 (Qi, Using Feedback - #2)
+
+```
+{define (recurse proc value count)
+  (~> (value) (feedback (sub1 count) (proc value)))}
 ```
