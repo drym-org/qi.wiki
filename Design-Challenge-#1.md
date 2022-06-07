@@ -8,15 +8,15 @@ Acceptable solutions: any way of doing it in Qi or any other language [addendum]
 
 # Entries
 
-1. [Ben Kenobi (Qi)](#Ben-Kenobi-Qi)
-2. [Eutro (Haskell, point-free)](#Eutro-Haskell-point-free)
-3. [pythongirl (Dyalog APL)](pythongirl-dyalog-apl)
-4. [jimpjorps (Elixir, lazy streams)](jimpjorps-Elixir-lazy-streams)
-5. [1e1001 (Racket, tail-recursive)](1e1001-Racket-tail-recursive)
-6. [a11ce (Racket, using fold)](a11ce-Racket-using-fold)
-7. [6cdh (Racket, using Church encoding)](6cdh-Racket-using-Church-encoding)
-8. [1e1001 (Qi, Using Feedback - #1)](1e1001-Qi-Using-Feedback-1)
-9. [1e1001 (Qi, Using Feedback - #2)](1e1001-Qi-Using-Feedback-2)
+1. [Ben Kenobi (Qi)](#ben-kenobi-qi)
+2. [Eutro (Haskell, point-free)](#eutro-haskell-point-free)
+3. [pythongirl (Dyalog APL)](#pythongirl-dyalog-apl)
+4. [jimpjorps (Elixir, lazy streams)](#jimpjorps-elixir-lazy-streams)
+5. [1e1001 (Racket, tail-recursive)](#1e1001-racket-tail-recursive)
+6. [a11ce (Racket, using fold)](#a11ce-racket-using-fold)
+7. [6cdh (Racket, using Church encoding)](#6cdh-racket-using-church-encoding)
+8. [1e1001 (Qi, Using Feedback - #1)](#1e1001-qi-using-feedback---1)
+9. [1e1001 (Qi, Using Feedback - #2)](#1e1001-qi-using-feedback---2)
 
 ## @Ben Kenobi (Qi)
 
