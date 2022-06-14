@@ -164,3 +164,11 @@ With the feedback I end up doing nothing to `1>` and `2>`, so I feel like having
 {define (recurse proc value count)
   (~> (value) (feedback (sub1 count) (proc value)))}
 ```
+
+# Resulting Issues and PRs
+
+* [#32: Fanout form should accept arbitrary Racket expressions](https://github.com/countvajhula/qi/issues/32)
+* [#33: Feedback seems to accept _ in the N position](https://github.com/countvajhula/qi/issues/33)
+* [#34: Fine-tuning the design of feedback](https://github.com/countvajhula/qi/issues/34)
+* [#35: Support arbitrary Racket expressions in fanout](https://github.com/countvajhula/qi/pull/35)
+* [#37: Don't get too fancy](https://github.com/countvajhula/qi/pull/37)
