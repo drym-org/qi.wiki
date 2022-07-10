@@ -15,4 +15,8 @@ Now you can always:
 $ git fetch <them>
 ```
 
-to try out their latest changes, or even start pull requests against their in-progress branches.
+to try out their latest changes. If you want to make local changes or contribute to their branch, you could use:
+
+```
+$ git checkout -b <them>-<branch_name> <them>/<branch_name>
+```
