@@ -1,0 +1,17 @@
+There are many things you could do to make collaboration with other developers more convenient. This page documents some options.
+
+### Git Remotes For Each Collaborator
+
+```
+$ git remote add <them> git@github.com:<their_username>/qi.git
+```
+
+Where "them" is any convenient alias you'd like to use to refer to your new friend, the other developer.
+
+Now you can always:
+
+```
+git fetch <them>
+```
+
+to try out their latest changes, or even start pull requests against their in-progress branches.
