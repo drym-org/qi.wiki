@@ -3,3 +3,4 @@ This is intended to serve as a comprehensive resource for contributing to Qi. Yo
 * [[The Makefile]]
 * [[Continuous Performance Benchmarking]]
 * [[Collaboration Workflows]]
+* [[Writing Qi Docs]]
