@@ -6,7 +6,11 @@ Every need that a user has is fielded at a surface-level entry point. E.g. "I wa
 
 ### Self-contained Resolution
 
-At this point where the need is fielded, there is typically a self-contained resolution, although it may link to other places in the docs in providing the answer.
+At the point where the need is fielded, there is typically a self-contained resolution, although it may link to other places in the docs in providing the answer.
+
+### Signposting
+
+Where useful, the documentation signals relevance to the reader. In this way, the documentation captures not just what the authors know about the thing being documented, but also what they know about the documentation itself. This may include leading with some indication of relevance ("If you are trying to do X, then ...") and may also involve pointing the reader to other relevant sections of the documentation, typically with some annotations as to why those other sections may be relevant or interesting. Context-sensitive and signposted organization allows all the information to be present without burdening the reader with irrelevant things.
 
 ### Topological Connectedness
 
@@ -18,7 +22,11 @@ In code, we often don't want to say the same thing more than once. But with docu
 
 ### Informed Documentation
 
-In the spirit of saying the same thing more than once in different ways, the principles above can also be seen in another light, which is that they allow the documentation to be context-specific while still being comprehensive -- goals which may sometimes seem contradictory. For instance, one way to document a particular feature would be to have all of its docs in one place. This would ensure that it's comprehensive, and it may even include advice that's relevant in every conceivable context. But the drawback of this approach is that it could lead to information overload, and more importantly, to inefficiency in handling the user's needs. If there is a way for us to know _why_ the user came to the docs (which can be accomplished by the "fielding user needs" principle), then why not solve their particular problem? Said yet another way, structuring the docs in this way allows _the docs to have more information about the user's needs_, allowing it to make informed, rather than context-free, recommendations.
+In the spirit of saying the same thing more than once in different ways, the principles above can also be seen in another light, which is that they allow the documentation to be context-specific while still being general -- goals which may seem contradictory. For instance, one way to document a particular feature would be to have all of its docs in one place, with general information that could be specialized to any usecase. This would ensure that it's comprehensive but not as helpful as it could be. Another way is for these docs to include advice that's relevant in every conceivable context. This too is comprehensive, but the drawback is that it could lead to information overload, and more importantly, to inefficiency in handling the user's needs. If there is a way for us to know _why_ the user came to the docs (which can be accomplished by the "fielding user needs" principle), then why not solve their particular problem? Said yet another way, structuring the docs in this way allows _the docs to have more information about the user's needs_, allowing it to make informed, rather than context-free, recommendations.
+
+### Consistency is a Hobgoblin
+
+When it comes to tone and style, consistency is valuable, but a good result is better than a consistent result.
 
 ### References
 
