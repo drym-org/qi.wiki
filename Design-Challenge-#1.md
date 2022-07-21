@@ -39,6 +39,14 @@ Perhaps a nicer "shape" is
 
 The idea is to fanout a series of closures and compose them. It’s almost the same as folding compose over a list, or applying compose to the list, where the list is made of something like “repeat f”. The nice thing about Qi’s values and Racket’s compose is that they are all variadic, so compose composes variadic functions :). The solution should work as long as the function consumes as many values as it returns. 
 
+**Update (July 2022)**: This solution can now be expressed as:
+```
+(define (compose-val N f)
+  (flow (~> (clos f)
+            (fanout N)
+            compose apply)))
+```
+
 ## @Eutro (Haskell, point-free)
 
 ```
@@ -158,11 +166,25 @@ It'd definitely be nice if you could use a flow for the `N` in feedback. I feel 
 
 With the feedback I end up doing nothing to `1>` and `2>`, so I feel like having some way of passing those around without having to loop them would make the code structure a lot nicer.
 
+**Update (July 2022)**: This solution can now be expressed as:
+```
+(define-flow recurse
+  (~> (group 1 _ (~> X clos))
+      feedback))
+(recurse 3 5 *)
+```
+
 ## @1e1001 (Qi, Using Feedback - #2)
 
 ```
 {define (recurse proc value count)
   (~> (value) (feedback (sub1 count) (proc value)))}
+```
+
+**Update (July 2022)**: A minor simplification:
+```
+{define (recurse proc value count)
+  (~> () (feedback count (proc value)))}
 ```
 
 # Resulting Issues and PRs
@@ -172,3 +194,4 @@ With the feedback I end up doing nothing to `1>` and `2>`, so I feel like having
 * [#34: Fine-tuning the design of feedback](https://github.com/countvajhula/qi/issues/34)
 * [#35: Support arbitrary Racket expressions in fanout](https://github.com/countvajhula/qi/pull/35)
 * [#37: Don't get too fancy](https://github.com/countvajhula/qi/pull/37)
+* [#52: Support other variations in feedback syntax](https://github.com/countvajhula/qi/pull/52)
