@@ -1,6 +1,6 @@
 If you are interested in contributing code, thank you! Here are some guidelines (not requirements!) to help ensure a smooth process:
 
-1. If relevant, create an issue first to discuss your proposed change with other contributors and users.
+1. If relevant, create an [issue](https://github.com/countvajhula/qi/issues) first to discuss your proposed change with other contributors and users.
 2. When you create a pull request, keep it focused on a specific improvement rather than many independent improvements (create separate PRs for those).
 3. Try to keep each commit focused on a specific change.
 
