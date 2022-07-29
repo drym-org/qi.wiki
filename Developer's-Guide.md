@@ -4,3 +4,4 @@ This is intended to serve as a comprehensive resource for contributing to Qi. Yo
 * [[Continuous Performance Benchmarking]]
 * [[Collaboration Workflows]]
 * [[Writing Qi Docs]]
+* [[Making Code Contributions]]
