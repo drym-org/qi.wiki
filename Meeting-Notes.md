@@ -1,1 +1,1 @@
-* [[Qi Compiler Planning Aug 12 2022]]
+* [[Qi Compiler Sync Aug 12 2022]]
