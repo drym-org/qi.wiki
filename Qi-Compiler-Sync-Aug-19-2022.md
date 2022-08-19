@@ -3,7 +3,7 @@
 We spent our time on:
 
 - A short introduction to the "binding spec" meta-DSL
-- Separating Qi core forms from non-core forms in the Qi source
+- Separating core forms from non-core forms in the Qi source
 - Starting to add core forms, one at a time, into a bindingspec grammar specification
 - Reviewing handling of different cases of macro rules at a high level (e.g. identifiers, forms with multiple arguments, non-core forms, catch-all error handling cases, pass-throughs, escapes)
 
