@@ -36,7 +36,7 @@ Syntax-parse has a [`~describe`](https://docs.racket-lang.org/syntax/stxparse-pa
 - Organize forms into core vs non-core in the [in-progress compiler PR](https://github.com/countvajhula/qi/pull/63)
 - Rewrite all non-core forms as [Qi macros](https://docs.racket-lang.org/qi/Qi_Macros.html) (i.e. not internal to the code generation macro as the core forms should be)
 - Start a branch with the in-progress bindingspec changes as a PR against the current main compiler branch (`small-core-language`) that can be merged when it is minimally functional
-- Upgrade Racket to 8.6 to get the [`all-defined-out` bugfix](https://github.com/racket/racket/issues/4154) related to binding spaces that we encountered a while ago which was fixed in 8.4. Note: `raco pkg migrate` is a useful tool that should make upgrades in general painless and not worth putting off.
+- Upgrade Racket to 8.6 to get the [`all-defined-out` bugfix](https://github.com/racket/racket/issues/4154) related to binding spaces that we encountered a while ago which was fixed in 8.4. Note: [`raco pkg migrate`](https://docs.racket-lang.org/pkg/cmdline.html#%28part._raco-pkg-migrate%29) is a useful tool that should make upgrades in general painless and not worth putting off.
 - Bindingspec: "Strict" error messages and related changes
 - Make Discourse and Discord "events" for these meetings in the future, as that will translate into local timezones and make it easier for people to join.
 
