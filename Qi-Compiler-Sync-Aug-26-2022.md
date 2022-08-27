@@ -114,6 +114,16 @@ Some strategies employed were:
     result))
 ```
 
+### Printing the compiler inputs and outputs
+
+```
+(define-syntax (qi0->racket stx)
+  (let ([result (syntax-parse (cadr (syntax->list stx))
+    ... compiler rules (i.e. core form expansions) ...
+    (displayln (~a "qi0->racket output" result))
+    result))
+```
+
 ### Getting Detailed Syntax Info on Suspect Patterns
 
 ... by adding this to parse the input to `expand-flow`:
