@@ -171,7 +171,7 @@ He's also using bindingspec's predecessor [`ee-lib`](https://docs.racket-lang.or
 # Next Steps
 
 - Support syntax properties and/or syntax parameters in bindingspec (see above), and resume the integration.
-- Review what's necessary to be able to support a `define-qi-alias` (i.e. binding-space specific) form similar to `define-alias` (which uses `make-rename-transformer`).
+- Review what's necessary to be able to support a [`define-qi-alias`](https://github.com/countvajhula/qi/blob/85a826b4ae5ea0b53fe584eb15facc4690cd044b/qi-lib/macro.rkt#L97-L100) (i.e. binding-space specific) form similar to `define-alias` (which uses `make-rename-transformer`).
 - Write down some example optimizations (pseudocode) that we'd like to see in the Qi compiler, without worrying about the implementation yet.
 - Review CI failures resulting from exported Qi macros (e.g. [this](https://github.com/countvajhula/qi/runs/8024672729?check_suite_focus=true) and [this](https://github.com/countvajhula/qi/runs/8029170061?check_suite_focus=true)).
 
