@@ -1,6 +1,6 @@
 # Summary
 
-We spent our time (about 4 hours!) almost entirely on pair programming to incorporate the [bindingspec meta-DSL](https://github.com/michaelballantyne/bindingspec) into the Qi source. Along the way, we made the distinction between core and non-core forms of the language more clear, introduced some new ways to handle certain core forms, and uncovered some issues that we had to work around which may warrant additional consideration down the line.
+We spent our time (about 4 hours!) almost entirely on pair programming to incorporate the [bindingspec meta-DSL](https://github.com/michaelballantyne/bindingspec) into the Qi source ([WIP Pull Request](https://github.com/countvajhula/qi/pull/68)). Along the way, we made the distinction between core and non-core forms of the language more clear, introduced some new ways to handle certain core forms, and uncovered some issues that we had to work around which may warrant additional consideration down the line.
 
 # Background
 
