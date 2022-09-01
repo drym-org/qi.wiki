@@ -20,6 +20,14 @@ The "self-contained resolution" principle means that the same topic may be discu
 
 In code, we often don't want to say the same thing more than once. But with documentation, it aids the reader to say the same thing many times in different ways and in different contexts. However, the docs avoid saying the same thing the same way more than once.
 
+### What, How, and Why
+
+The documentation for a feature explains _what_ the feature is (e.g. "switch is a predicate-based conditional form"), _how_ it works (e.g. "Each of the predicate and consequent clauses is a flow that receives all of the inputs as arguments"), and _why_ it matters (e.g. "switch is useful to express conditional transformations, where it can eliminate redundant mentions of the inputs.").
+
+### Facilitating Understanding
+
+In addition to explaining how features may be used, the docs also attempt to provide insight into them to help the user have a clear understanding. The documentation should in principle contain _everything_ that could be of interest to any level of user -- but not all in one place, as described in "Topological Connectedness," and some of this information may take the form of external links.
+
 ### Informed Documentation
 
 In the spirit of saying the same thing more than once in different ways, the principles above can also be seen in another light, which is that they allow the documentation to be context-specific while still being general -- goals which may seem contradictory. For instance, one way to document a particular feature would be to have all of its docs in one place, with general information that could be specialized to any usecase. This would ensure that it's comprehensive but not as helpful as it could be. Another way is for these docs to include advice that's relevant in every conceivable context. This too is comprehensive, but the drawback is that it could lead to information overload, and more importantly, to inefficiency in handling the user's needs. If there is a way for us to know _why_ the user came to the docs (which can be accomplished by the "fielding user needs" principle), then why not solve their particular problem? Said yet another way, structuring the docs in this way allows _the docs to have more information about the user's needs_, allowing it to make informed, rather than context-free, recommendations.
