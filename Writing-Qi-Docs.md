@@ -20,7 +20,7 @@ The "self-contained resolution" principle means that the same topic may be discu
 
 In code, we often don't want to say the same thing more than once. But with documentation, it aids the reader to say the same thing many times in different ways and in different contexts. However, the docs avoid saying the same thing the same way more than once.
 
-### What, How, and Why
+### "How?" is Not Enough
 
 The documentation for a feature explains _what_ the feature is (e.g. "switch is a predicate-based conditional form"), _how_ it works (e.g. "Each of the predicate and consequent clauses is a flow that receives all of the inputs as arguments"), and _why_ it matters (e.g. "switch is useful to express conditional transformations, where it can eliminate redundant mentions of the inputs.").
 
