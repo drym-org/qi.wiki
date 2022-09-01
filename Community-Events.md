@@ -1,10 +1,10 @@
-## Current Events
+## Current
 
 ### August 2022 - present
 
 * [[Let's Write a Qi Compiler]] (Weekly on Fridays)
 
-## Past Events
+## Past
 
 ### June 2022
 
