@@ -1,4 +1,10 @@
-This is a record of community events.
+## Current Events
+
+### August 2022 - present
+
+* [[Let's Write a Qi Compiler]] (Weekly on Fridays)
+
+## Past Events
 
 ### June 2022
 
