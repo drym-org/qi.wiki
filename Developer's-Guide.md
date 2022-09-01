@@ -5,3 +5,4 @@ This is intended to serve as a comprehensive resource for contributing to Qi. Yo
 * [[Collaboration Workflows]]
 * [[Writing Qi Docs]]
 * [[Making Code Contributions]]
+* [[Creating Libraries for Qi]]
