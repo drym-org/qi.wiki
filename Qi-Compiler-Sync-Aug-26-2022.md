@@ -43,7 +43,7 @@ The code was refactored before the meeting to explicitly distinguish the core la
 └── threading.rkt
 ```
 
-The main thing to note here is that `core/compiler.rkt` expands the _core_ Qi language to Racket, while `extended/forms.rkt` contains the Qi _macros_ that were formerly lumped together with the core forms in the original `flow` macro (for reference: [A more complete description of these modules](https://github.com/countvajhula/qi/pull/63#issuecomment-1228037592)).
+The main thing to note here is that `core/compiler.rkt` expands the _core_ Qi language to Racket, while `extended/forms.rkt` contains syntactic forms that were formerly lumped together with the core forms in the original `flow` macro, but now implemented as Qi _macros_ (for reference: [A more complete description of these modules](https://github.com/countvajhula/qi/pull/63#issuecomment-1228037592)).
 
 We worked on adding bindingspec to the formerly empty `flow/extended/expander.rkt` module. As part of that, we needed to make some modifications to the core forms. Those are described below.
 
