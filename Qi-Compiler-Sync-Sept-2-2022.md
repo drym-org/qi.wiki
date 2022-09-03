@@ -38,7 +38,7 @@ With that, there were no remaining issues!
 
 # Binding spaces "quirk"
 
-As mentioned earlier, all of the interface macros that share names with Qi forms (i.e. `switch`, `~>`, `~>>`) needed to be renamed internally and renamed-out with their original names, in order to avoid a certain quirk in the implementation of binding spaces. That quirk is explained below.
+As mentioned earlier, all of the interface macros that share names with Qi forms (i.e. `switch`, `~>`, `~>>`) needed to be renamed internally and [renamed-out with their original names](https://github.com/countvajhula/qi/blob/09bbec369328f26c204569e01d1811d90521d329/qi-lib/threading.rkt#L3-L4), in order to avoid a certain quirk in the implementation of binding spaces. That quirk is explained below.
 
 To understand the issue, it's helpful to think about two different idealized ways in which a binding space could be thought of.
 
