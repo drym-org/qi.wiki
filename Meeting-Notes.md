@@ -1,6 +1,6 @@
 # Qi Compiler
 
-* [[Sept 9 2022 (Field Report and Compiler Ideas)|Qi Compiler Sync Sept 9 2022]]
+* [[Sept 9 2022 (Field Report and Compiler Implementation Approaches)|Qi Compiler Sync Sept 9 2022]]
 * [[Sept 2 2022 (Achieved End to End Functionality and Compiler Ideas)|Qi Compiler Sync Sept 2 2022]]
 * [[Aug 26 2022 (Core Stratification and Bindingspec Hacking)|Qi Compiler Sync Aug 26 2022]]
 * [[Aug 19 2022 (Bindingspec Meta-DSL Intro)|Qi Compiler Sync Aug 19 2022]]
