@@ -4,7 +4,7 @@ We discussed some issues encountered during testing of the current compiler bran
 
 # Background
 
-Previously, we [achieved end-to-end functionality](https://github.com/countvajhula/qi/wiki/Qi-Compiler-Sync-Sept-2-2022) with the expander being cleanly separated out and implemented using bindingspec, instead of being conflated with core form expansion in the compiler. All the tests were passing, and docs were building, too.
+Previously, we [achieved end-to-end functionality](https://github.com/countvajhula/qi/wiki/Qi-Compiler-Sync-Sept-2-2022) with the expander being cleanly separated out and implemented using bindingspec, instead of being conflated with core form expansion in the compiler as it was formerly. All the tests were passing, and docs were building, too.
 
 In the interim, we tried out the new code and ran some benchmarks to see how things looked.
 
