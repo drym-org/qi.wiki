@@ -1,2 +1,0 @@
-* [[Community Events]]
-* [[Qi Antics]]
