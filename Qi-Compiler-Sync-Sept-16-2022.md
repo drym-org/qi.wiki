@@ -149,7 +149,7 @@ Cross-referencing the output from a combination of the tools above, we identifie
 # Next Steps
 
 - Continue exploring these various tools to try and reduce latency further, especially by instrumenting the instantiation part of the module lifecycle more.
-- Validate whether `raco profile-imports` reports both compile-time and runtime dependencies or just the latter.
+- Validate whether `raco profile-imports` reports both compile-time and runtime dependencies or just the latter. [**Update 09/19**: it can now do either. It defaults to both, and can limit to a maximum phase (e.g. `0` for runtime) via the `-P` flag]
 - Continue on prototyping compiler optimizations and bindings for Qi.
 
 # Attendees
