@@ -1,5 +1,6 @@
 # Qi Compiler
 
+* [[Sept 23 2022 (Lessons from Analyzing Require Latency)|Qi Compiler Sync Sept 23 2022]]
 * [[Sept 16 2022 (Scrutinizing Dependencies to Minimize Require Latency)|Qi Compiler Sync Sept 16 2022]]
 * [[Sept 9 2022 (Field Report and Compiler Implementation Approaches)|Qi Compiler Sync Sept 9 2022]]
 * [[Sept 2 2022 (Achieved End to End Functionality and Compiler Ideas)|Qi Compiler Sync Sept 2 2022]]
