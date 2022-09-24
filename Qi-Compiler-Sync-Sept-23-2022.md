@@ -198,7 +198,7 @@ $ raco require-latency -m racket bindingspec
 19 ms
 ```
 
-That is, in a project using `#lang racket` or `(require racket)` (as opposed to `racket/base`), the latency contributed by bindingspec is almost negligible.
+That is, in a project using `#lang racket` or `(require racket)` -- as opposed to `racket/base` -- the latency contributed by bindingspec is almost negligible.
 
 Using a pre-bindingspec branch of Qi for comparison, we see the naive overhead on top of Qi:
 
