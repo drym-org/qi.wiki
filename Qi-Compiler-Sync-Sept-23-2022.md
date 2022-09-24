@@ -23,13 +23,13 @@ Yet at the same time, Qi recently introduced a dependency on the bindingspec lib
 
 Last time, we used a [number of tools](https://github.com/countvajhula/qi/wiki/Qi-Compiler-Sync-Sept-16-2022#tools) to probe the require latency. In the interim, there were some developments:
 
-- Bogdan added support in the Racket import profiler for a -P flag to indicate the maximum phase dependencies to consider. E.g.
+- Bogdan added support in the [Racket import profiler](https://github.com/Bogdanp/racket-import-profiler) for a -P flag to indicate the maximum phase dependencies to consider. E.g.
 ```
 $ raco profile-imports -l -P 0 qi
 ```
 ... profiles only phase 0 imports and only the "leaf" nodes in the dependency graph, and sorts the output in descending order of proportion of time contributed.
 - Michael discovered that the majority of the latency contribution from bindingspec came from _loading_ rather than _instantiating_ the module, and additionally that require latency varied significantly as a function of already-loaded modules (e.g. racket/base vs racket).
-- Sid improved the require-latency tool to use a [more tractable method of measurement](https://github.com/countvajhula/qi/wiki/Qi-Compiler-Sync-Sept-16-2022#investigation), and also to support being able to specify a "modulus" -- that is, a set of modules to be loaded beforehand that should be factored out in estimating the remainder of the require latency contributed by a particular module. E.g.
+- Sid improved the [require-latency tool](https://github.com/countvajhula/require-latency) to use a [more tractable method of measurement](https://github.com/countvajhula/qi/wiki/Qi-Compiler-Sync-Sept-16-2022#investigation), and also to support being able to specify a "modulus" -- that is, a set of modules to be loaded beforehand that should be factored out in estimating the remainder of the require latency contributed by a particular module. E.g.
 ```
 $ raco require-latency -m racket qi
 ```
