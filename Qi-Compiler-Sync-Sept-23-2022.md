@@ -81,7 +81,7 @@ Given this, we wanted to understand whether this cost from load time was dominat
 
 ### "Code Loader" Test Application
 
-To investigate this, we created a [test application](https://github.com/countvajhula/codeloader) that generates lots of code, and puts the generated functions into either (a) individual modules each containing one large function, or (b) a combined module containing all of the same functions. In each case, the modules provide the defined functions, and we have two main modules, `main-combined.rkt` and `main-separate.rkt` that requires either the combined module or the separate modules individually.
+To investigate this, we created a [test application](https://github.com/countvajhula/codeloader) that generates lots of code, and puts the generated functions into either (a) individual modules each containing one large function, or (b) a combined module containing all of the same functions. In each case, the modules provide the defined functions, and we have two main modules, `main-combined.rkt` and `main-separate.rkt` that require either the combined module or the separate modules individually.
 
 Then after compiling the generated modules using `raco make output/*.rkt`, we used `require-latency` to measure the times taken to require each of the main modules. With 100 generated modules each containing a 1000+ line function resembling:
 
