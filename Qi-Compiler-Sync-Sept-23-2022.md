@@ -264,6 +264,7 @@ We've convincingly established that require latency is not a concern as far as a
 
 # Further Reading
 
+- [Understanding Racket module load time contributions](https://gist.github.com/countvajhula/5b40ecc9ce53755df90f4046a310a01f) -- more data that was gathered after this meeting using the "codeloader" tool and various Racket performance instrumentation flags
 - ["Lazy Module Loading" by Ryan Culpepper](http://macrologist.blogspot.com/2011/10/lazy-module-loading.html)
 
 # Attendees
