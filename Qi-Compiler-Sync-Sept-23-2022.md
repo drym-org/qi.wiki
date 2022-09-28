@@ -256,7 +256,7 @@ Some of the slowness at load time is due to Racket's providing strong guarantees
 
 # Next Steps
 
-We've convincingly established that require latency is not a concern as far as adding the bindingspec dependency to Qi, so we can return to the compiler work proper for next time. Some specific items:
+We've convincingly established that require latency is not a concern as far as adding the bindingspec dependency to Qi, and aside from pathological cases, load times are an ecosystem issue that would need to be addressed at the VM level. So we can now return to the compiler work proper for next time. Some specific items:
 
 - Experiment with adding binding forms to Qi ([prototype PR](https://github.com/countvajhula/qi/pull/75)).
 - Investigate why datum matching doesn't match expander-produced core Qi in the [initial compiler optimizations](https://github.com/countvajhula/qi/pull/76) that we tried.
