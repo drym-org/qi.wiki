@@ -31,7 +31,7 @@ In this example, we name an intermediate value computed in the flow using the pr
 
 ## "State Monad"
 
-In this example, we perform a series of operations on an input number, while also accumulating a list representing the sequence of values. We want to do this in a way that doesn't require modifying the original (numerical) functions.
+In this example, we perform a series of operations on an input number, while also accumulating a list representing the sequence of resulting values. We want to do this in a way that doesn't require modifying the original (numerical) functions.
 
 ```
 (~> (5)
