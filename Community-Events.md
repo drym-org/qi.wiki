@@ -1,4 +1,4 @@
-See the [[Calendar]] for the most up-to-date information.
+See the 👉 [[Calendar]] for the most up-to-date information.
 
 ## Current
 
