@@ -1,3 +1,5 @@
+See the [[Calendar]] for the most up-to-date information.
+
 ## Current
 
 ### August 2022 - present
