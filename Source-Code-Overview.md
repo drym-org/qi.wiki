@@ -1,15 +1,8 @@
 [**Note**: the overview below describes the code in the [compiler branch](https://github.com/countvajhula/qi/pull/74) of the repo which will eventually be merged into the main branch. The code in the main branch has a simpler, more "flat" layout that does not distinguish a core language, and does not contain a distinct expansion step.]
 
-The Qi repo consists of a number of packages:
+See [[Repo Layout]] for the overall structure of the repo and the package organization scheme. The source code for the Qi language is contained in the `qi-lib` folder and this is described below.
 
-- `qi-lib` contains the Qi language
-- `qi-doc` contains [the documentation](https://docs.racket-lang.org/qi/index.html)
-- `qi-test` contains tests
-- `qi-probe` contains the [Probe Debugger](https://docs.racket-lang.org/qi/Field_Guide.html#%28part._.Using_a_.Probe%29)
-- `qi-sdk` contains developer utilities including profiling tools
-- `qi` contains the composite package which refers to all of the above packages in its configuration (except `qi-sdk` which is not listed on the Racket Package Index) [See [Composite Package](https://countvajhula.com/2022/02/22/how-to-organize-your-racket-library/#ib-toc-anchor-7) for more]
-
-At a high level, the `qi-lib` package includes:
+At a high level, the code includes:
 
 - Interface macros that embed Qi into Racket
 - The Qi language specification which is divided into a core language and extended forms
@@ -17,6 +10,8 @@ At a high level, the `qi-lib` package includes:
 - A compiler that translates core forms into Racket
 
 ```
+qi-lib
+│
 ├── flow
 │   ├── aux-syntax.rkt
 │   ├── core
