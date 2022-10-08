@@ -1,1 +1,1 @@
-[[Home]] | [[Developer's Guide]] | [[Calendar]]  | [[Events|Community Events]]| [[Projects]] | [[Meeting Notes]]
+[[Home]] | [[Developer's Guide]] | [[Calendar]]  | [[Events|Community Events]] | [[Projects]] | [[Meeting Notes]]
