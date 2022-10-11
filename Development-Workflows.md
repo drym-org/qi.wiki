@@ -48,17 +48,7 @@ You'd typically only use these when you're optimizing performance in general or 
 
 ## Running Profilers
 
-Since the profilers are just Racket modules and aren't part of any package, you will need to ensure that the dependencies are installed on your own. Specifically, you will need the following packages installed before the make targets below will work:
-
-```
-  cli
-  adjutor
-  collections-lib
-```
-
-Some of these are dependencies of Qi packages, so you should have them already.
-
-TODO: these instructions need to be updated to reflect that you can get these dependencies now simply by installing the SDK via `make install-sdk`.
+You will need to [[install the SDK|Installing the SDK]] first before running the profilers. The SDK is just a collection of Racket dependencies (e.g. for command line scripting, coverage reporting, etc.) that are needed in order for the profiling scripts to work. You could install these dependencies manually yourself, but the SDK collects these dependencies into a Racket package (`qi-sdk`) so that you can use Raco to do it for you, instead.
 
 ### Run all profilers
 
