@@ -1,6 +1,6 @@
 # Qi Compiler
 
-* [[Oct 14 2022 (Compiler Strategies and Implementing Bindings)|Qi Compiler Sync Oct 14 2022]]
+* [[Oct 14 2022 (Compiler Planning and Bindings Implementation)|Qi Compiler Sync Oct 14 2022]]
 * [[Oct 6 2022 (Alternative Compiler Strategies to Support Bindings)|Qi Compiler Sync Oct 6 2022]]
 * [[Sept 30 2022 (Designing Bindings for Qi and Bindingspec Syntax)|Qi Compiler Sync Sept 30 2022]]
 * [[Sept 23 2022 (Lessons from Analyzing Require Latency)|Qi Compiler Sync Sept 23 2022]]
