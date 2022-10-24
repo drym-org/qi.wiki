@@ -42,7 +42,7 @@ Last time, we'd implemented the bindings transformations in the compiler by maki
 
 ```
 (check-equal? ((☯ (~> (as v) (+ v))) 3)
-                  3)
+              3)
 ```
 
 We will need to properly declare the `as` form as a binding form down the line, of course, so that it can check references, preserve hygiene, etc.
