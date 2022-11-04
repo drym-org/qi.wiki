@@ -1,6 +1,6 @@
 # Summary
 
-We discussed e-graphs! Oliver Flatt from the Herbie/Egg team was kind enough to join us and provide some thoughts.
+We discussed e-graphs! Oliver Flatt from the Herbie/Egg team was kind enough to join us and share some thoughts and advice.
 
 Due to a Daylight Saving scheduling debacle, the event scheduled at 10am Pacific time appeared as 11am on Discord (the event was created in Mexico which has already "fallen back" while the US hasn't fallen back yet... so the time difference now is less than it was at event creation time or something. I plead "nobody understands time zones" and "fewer still understand daylight saving time"), so we had two cohorts of people join, and the second served as a kind of breakout session ("You're not going to believe this, but the meeting just ended 😅" - Sid to second cohort). Yet another attendee forgot about the meeting and is going to catch up by reading these meeting notes, and will therefore be considered the third cohort.
 
