@@ -16,7 +16,7 @@ Since the compiler is going to be a long term effort, we proposed some initial g
 
 1. The high-level architecture (e.g. the layout of compiler passes) should be in place.
 2. Performance should be at least as good as before the compiler was added.
-3. We should "beat Racket" on at least one benchmark (see [#78](https://github.com/countvajhula/qi/issues/78)).
+3. We should "beat Racket" on at least one benchmark (see [#78](https://github.com/drym-org/qi/issues/78)).
 
 ## Optimizations and Compiler Passes
 
