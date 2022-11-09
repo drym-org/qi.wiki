@@ -21,7 +21,7 @@ Yet at the same time, Qi recently introduced a dependency on the bindingspec lib
 
 ## Tools
 
-Last time, we used a [number of tools](https://github.com/countvajhula/qi/wiki/Qi-Compiler-Sync-Sept-16-2022#tools) to probe the require latency. In the interim, there were some developments:
+Last time, we used a [number of tools](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Sept-16-2022#tools) to probe the require latency. In the interim, there were some developments:
 
 - Bogdan added support in the [Racket import profiler](https://github.com/Bogdanp/racket-import-profiler) for a -P flag to indicate the maximum phase dependencies to consider. E.g.
 ```
@@ -29,7 +29,7 @@ $ raco profile-imports -l -P 0 qi
 ```
 ... profiles only phase 0 imports and only the "leaf" nodes in the dependency graph, and sorts the output in descending order of proportion of time contributed.
 - Michael discovered that the majority of the latency contribution from bindingspec came from _loading_ rather than _instantiating_ the module, and additionally that require latency varied significantly as a function of already-loaded modules (e.g. racket/base vs racket).
-- Sid improved the [require-latency tool](https://github.com/countvajhula/require-latency) to use a [more tractable method of measurement](https://github.com/countvajhula/qi/wiki/Qi-Compiler-Sync-Sept-16-2022#investigation), and also to support being able to specify a "modulus" -- that is, a set of modules to be loaded beforehand that should be factored out in estimating the remainder of the require latency contributed by a particular module. E.g.
+- Sid improved the [require-latency tool](https://github.com/countvajhula/require-latency) to use a [more tractable method of measurement](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Sept-16-2022#investigation), and also to support being able to specify a "modulus" -- that is, a set of modules to be loaded beforehand that should be factored out in estimating the remainder of the require latency contributed by a particular module. E.g.
 ```
 $ raco require-latency -m racket qi
 ```
@@ -51,11 +51,11 @@ Only modules required at phase 0 (i.e. simply as `(require module)`) are instant
 
 ### Typed Stack?
 
-In the lead-up to the Qi 3.0 release, the require latency from `(require qi)` was reduced [by a factor of 3](https://github.com/countvajhula/qi/pull/51) (~330 ms). The gain came predominantly from removing the `typed-stack` dependency, which is a perfectly reasonable implementation of the stack data structure in (typed) Racket. We wanted to understand why it contributed a high latency. By using the tools above, we were able to determine that the cause is that `(require typed/racket)` doesn't overlap much with regular `(require racket)`. As a result, the majority of imports from typed racket are not shared with untyped dependencies used by untyped client libraries. In other words, using dependencies across the typed/untyped boundary comes with a standard cost that would be "amortized" if there were multiple typed modules being depended upon, but in this case as there was only one, the cost was reflected entirely in a single dependency -- and this cost doesn't have to do with the specific dependency (`typed-stack`) but with _requiring typed modules in untyped code_.
+In the lead-up to the Qi 3.0 release, the require latency from `(require qi)` was reduced [by a factor of 3](https://github.com/drym-org/qi/pull/51) (~330 ms). The gain came predominantly from removing the `typed-stack` dependency, which is a perfectly reasonable implementation of the stack data structure in (typed) Racket. We wanted to understand why it contributed a high latency. By using the tools above, we were able to determine that the cause is that `(require typed/racket)` doesn't overlap much with regular `(require racket)`. As a result, the majority of imports from typed racket are not shared with untyped dependencies used by untyped client libraries. In other words, using dependencies across the typed/untyped boundary comes with a standard cost that would be "amortized" if there were multiple typed modules being depended upon, but in this case as there was only one, the cost was reflected entirely in a single dependency -- and this cost doesn't have to do with the specific dependency (`typed-stack`) but with _requiring typed modules in untyped code_.
 
 ### "Report Benchmarks" module
 
-The module [`qi-sdk/profile/report.rkt`](https://github.com/countvajhula/qi/blob/main/qi-sdk/profile/report.rkt) has a require latency of ~1800ms. This is very much an outlier, as for most Racket libraries the latency varies from 100ms to 500ms (on the same hardware). We found that about half of this latency was contributed by the `math` dependency, which, once again, is a typed module. Still, we weren't sure what the remainder of the time was attributable to. One theory was that as the file contains numerous lines like these (probably about 50-60 such lines):
+The module [`qi-sdk/profile/report.rkt`](https://github.com/drym-org/qi/blob/main/qi-sdk/profile/report.rkt) has a require latency of ~1800ms. This is very much an outlier, as for most Racket libraries the latency varies from 100ms to 500ms (on the same hardware). We found that about half of this latency was contributed by the `math` dependency, which, once again, is a typed module. Still, we weren't sure what the remainder of the time was attributable to. One theory was that as the file contains numerous lines like these (probably about 50-60 such lines):
 
 ```
 (require
@@ -65,7 +65,7 @@ The module [`qi-sdk/profile/report.rkt`](https://github.com/countvajhula/qi/blob
  ...
 ```
 
-... that, possibly, even though the submodules here are all contained in the same file (forms.rkt), that the module `forms.rkt` was being loaded afresh each time. The [output from the current load handler](https://github.com/countvajhula/qi/wiki/Qi-Compiler-Sync-Sept-16-2022#using-the-current-load-handler-to-track-loaded-modules) showed forms.rkt appear dozens of times, but it seemed plausible that, nevertheless, Racket would use a cached version at the next step rather than load from disk each time.
+... that, possibly, even though the submodules here are all contained in the same file (forms.rkt), that the module `forms.rkt` was being loaded afresh each time. The [output from the current load handler](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Sept-16-2022#using-the-current-load-handler-to-track-loaded-modules) showed forms.rkt appear dozens of times, but it seemed plausible that, nevertheless, Racket would use a cached version at the next step rather than load from disk each time.
 
 So, for this example, it could be the dependencies, or it could be (in principle avoidable, optimizable) load times, or perhaps something else.
 
@@ -258,8 +258,8 @@ Some of the slowness at load time is due to Racket's providing strong guarantees
 
 We've convincingly established that require latency is not a concern as far as adding the bindingspec dependency to Qi, and aside from pathological cases, load times are an ecosystem issue that would need to be addressed at the VM level. So we can now return to the compiler work proper for next time. Some specific items:
 
-- Experiment with adding binding forms to Qi ([prototype PR](https://github.com/countvajhula/qi/pull/75)).
-- Investigate why datum matching doesn't match expander-produced core Qi in the [initial compiler optimizations](https://github.com/countvajhula/qi/pull/76) that we tried.
+- Experiment with adding binding forms to Qi ([prototype PR](https://github.com/drym-org/qi/pull/75)).
+- Investigate why datum matching doesn't match expander-produced core Qi in the [initial compiler optimizations](https://github.com/drym-org/qi/pull/76) that we tried.
 - Write more compiler optimizations.
 
 # Further Reading
