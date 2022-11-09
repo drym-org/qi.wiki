@@ -4,7 +4,7 @@ We discussed some issues encountered during testing of the current compiler bran
 
 # Background
 
-Previously, we [achieved end-to-end functionality](https://github.com/countvajhula/qi/wiki/Qi-Compiler-Sync-Sept-2-2022) with the expander being cleanly separated out and implemented using bindingspec, instead of being conflated with core form expansion in the compiler as it was formerly. All the tests were passing, and docs were building, too.
+Previously, we [achieved end-to-end functionality](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Sept-2-2022) with the expander being cleanly separated out and implemented using bindingspec, instead of being conflated with core form expansion in the compiler as it was formerly. All the tests were passing, and docs were building, too.
 
 In the interim, we tried out the new code and ran some benchmarks to see how things looked.
 
@@ -29,7 +29,7 @@ profile/forms.rkt:614:35: count: unbound identifier
 [...]
 ```
 
-This turned out to be because of the binding spaces "quirk" [discussed at length last time](https://github.com/countvajhula/qi/wiki/Qi-Compiler-Sync-Sept-2-2022#binding-spaces-quirk). Most of the submodules used for the microbenchmarks in `profile/forms.rkt` use the same names for the test runner as the Qi form being benchmarked. As a result, by virtue of the name collision, they were each failing in unexpected ways since the input syntax was being treated as Racket code rather than Qi code, and the ways in which those were ending up being evaluated varied from case to case. For instance, while some caused the `unbound identifier` failure encountered above, others failed with `bad syntax`, and in other cases it simply caused an infinite loop during the module compilation phase. These will be fixed by renaming all of the Racket-level identifiers to avoid the collision, for next time.
+This turned out to be because of the binding spaces "quirk" [discussed at length last time](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Sept-2-2022#binding-spaces-quirk). Most of the submodules used for the microbenchmarks in `profile/forms.rkt` use the same names for the test runner as the Qi form being benchmarked. As a result, by virtue of the name collision, they were each failing in unexpected ways since the input syntax was being treated as Racket code rather than Qi code, and the ways in which those were ending up being evaluated varied from case to case. For instance, while some caused the `unbound identifier` failure encountered above, others failed with `bad syntax`, and in other cases it simply caused an infinite loop during the module compilation phase. These will be fixed by renaming all of the Racket-level identifiers to avoid the collision, for next time.
 
 In addition, it may be possible for bindingspec to detect this kind of inter-space name collision and provide a helpful error message (e.g. "ambiguous binding") before it falls through and is interpreted in some unpredictable way.
 
@@ -91,7 +91,7 @@ The latency when invoking `(require qi)`:
 
 ### Assessment
 
-The new architecture of the code including the bindingspec dependency increased the require latency by around 37%. At 250ms, it is still well within the normal range for Racket packages, which [empirically vary from 0 - 500ms](https://github.com/countvajhula/qi/pull/51#issuecomment-1181181956). Still, we [recorded an issue](https://github.com/michaelballantyne/bindingspec/issues/1) in case this can be improved down the line.
+The new architecture of the code including the bindingspec dependency increased the require latency by around 37%. At 250ms, it is still well within the normal range for Racket packages, which [empirically vary from 0 - 500ms](https://github.com/drym-org/qi/pull/51#issuecomment-1181181956). Still, we [recorded an issue](https://github.com/michaelballantyne/bindingspec/issues/1) in case this can be improved down the line.
 
 # Compiler Implementation Approaches
 
