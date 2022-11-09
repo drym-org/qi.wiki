@@ -4,9 +4,9 @@ We picked up where we left off last week and achieved end-to-end functionality w
 
 # Background
 
-[Previously](https://github.com/countvajhula/qi/wiki/Qi-Compiler-Sync-Aug-26-2022), we began incorporating the bindingspec meta DSL to abstract the DSL expander, to outsource Qi's expander and to benefit from formal robustness properties that would give us good error messages for free. When we last left off, the package was building correctly, but there were a few test failures that were caused by syntax properties employed in Qi macros that were not copied over during the expansion by bindingspec.
+[Previously](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Aug-26-2022), we began incorporating the bindingspec meta DSL to abstract the DSL expander, to outsource Qi's expander and to benefit from formal robustness properties that would give us good error messages for free. When we last left off, the package was building correctly, but there were a few test failures that were caused by syntax properties employed in Qi macros that were not copied over during the expansion by bindingspec.
 
-Even prior to starting the integration with bindingspec, we'd noticed that while Qi was building locally and tests were passing, dependent packages were [failing to build](https://github.com/countvajhula/qi/runs/8029170061?check_suite_focus=true).
+Even prior to starting the integration with bindingspec, we'd noticed that while Qi was building locally and tests were passing, dependent packages were [failing to build](https://github.com/drym-org/qi/runs/8029170061?check_suite_focus=true).
 
 Another minor issue encountered last time was that Qi's `report-syntax-error` utility did not correctly report the source line of code.
 
@@ -38,7 +38,7 @@ With that, there were no remaining issues!
 
 # Binding spaces "quirk"
 
-As mentioned earlier, all of the interface macros that share names with Qi forms (i.e. `switch`, `~>`, `~>>`) needed to be renamed internally and [renamed-out with their original names](https://github.com/countvajhula/qi/blob/09bbec369328f26c204569e01d1811d90521d329/qi-lib/threading.rkt#L3-L4), in order to avoid a certain quirk in the implementation of binding spaces. That quirk is explained below.
+As mentioned earlier, all of the interface macros that share names with Qi forms (i.e. `switch`, `~>`, `~>>`) needed to be renamed internally and [renamed-out with their original names](https://github.com/drym-org/qi/blob/09bbec369328f26c204569e01d1811d90521d329/qi-lib/threading.rkt#L3-L4), in order to avoid a certain quirk in the implementation of binding spaces. That quirk is explained below.
 
 To understand the issue, it's helpful to think about two different idealized ways in which a binding space could be thought of.
 
