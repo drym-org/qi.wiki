@@ -84,13 +84,13 @@ We agreed that it would be good to continue with the ANF/lifting lets approach s
 
 # Deforestation
 
-We discussed a [possible approach to deforestation](https://github.com/countvajhula/qi/issues/77) that recently came up. We agreed that it would perhaps be best to treat `map` and `filter` as primitives as far as optimization rules are concerned since it may not be possible to compose `folds` in the general case.
+We discussed a [possible approach to deforestation](https://github.com/drym-org/qi/issues/77) that recently came up. We agreed that it would perhaps be best to treat `map` and `filter` as primitives as far as optimization rules are concerned since it may not be possible to compose `folds` in the general case.
 
 # Next Steps
 
-- [Continue implementing bindings](https://github.com/countvajhula/qi/pull/75) in the compiler using the ANF approach
+- [Continue implementing bindings](https://github.com/drym-org/qi/pull/75) in the compiler using the ANF approach
 - Notate the binding specification in the expander
-- Define the overall structure of compiler passes and continue [experimenting with some initial optimizations](https://github.com/countvajhula/qi/pull/76)
+- Define the overall structure of compiler passes and continue [experimenting with some initial optimizations](https://github.com/drym-org/qi/pull/76)
 
 # Appendix - Code Illustrating the Difference between the ANF and CPS Approaches
 
