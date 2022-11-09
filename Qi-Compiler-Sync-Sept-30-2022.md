@@ -41,7 +41,7 @@ In this example, we perform a series of operations on an input number, while als
 ;=> 26, '(5, 25, 26)
 ```
 
-More examples we didn't talk about are in [Add the ability to define bindings](https://github.com/countvajhula/qi/issues/36).
+More examples we didn't talk about are in [Add the ability to define bindings](https://github.com/drym-org/qi/issues/36).
 
 # Initial Design Goals
 
