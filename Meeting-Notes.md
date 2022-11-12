@@ -1,5 +1,6 @@
 # Qi Compiler
 
+* [[Nov 11 2022 (The Artist Formerly Known as Bindingspec)|Qi Compiler Sync Nov 11 2022]]
 * [[Nov 4 2022 (E-Graph Special)|Qi Compiler Sync Nov 4 2022]]
 * [[Oct 14 2022 (Compiler Planning and Bindings Implementation)|Qi Compiler Sync Oct 14 2022]]
 * [[Oct 6 2022 (Alternative Compiler Strategies to Support Bindings)|Qi Compiler Sync Oct 6 2022]]
