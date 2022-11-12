@@ -25,7 +25,6 @@ Currently, specifying the host interface (i.e. interface macro like `flow`) is d
 # Next Steps
 
 - Address the unbounded nesting problem
-- Confirm that keyword argument handling doesn't have any regressions (e.g. handling of runtime keyword arguments - and is that an important case to preserve? Probably not)
 - Migrate to the new syntax-spec syntax whenever that's ready
 
 # Attendees
