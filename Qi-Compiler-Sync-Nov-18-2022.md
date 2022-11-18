@@ -4,7 +4,7 @@ We discussed some options for scoping rules for the `as` binding form, and ways 
 
 # Background
 
-[[Last time|Qi Compiler Sync Nov 11 2022]], we completed an initial implementation of bindings in the compiler (with a remaining issues noted). It remained to declare the scoping rules at the expander level so that some inappropriate uses of bindings or references to bindings can be caught at the expander level.
+[[Last time|Qi Compiler Sync Nov 11 2022]], we completed an initial implementation of bindings in the compiler (with remaining issues noted). It remained to declare the scoping rules at the expander level so that some inappropriate uses of bindings or references to bindings can be caught at compile time.
 
 # Declaring Scoping Rules
 
