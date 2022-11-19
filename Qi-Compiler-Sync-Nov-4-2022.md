@@ -6,11 +6,11 @@ Due to a Daylight Saving scheduling debacle, the event scheduled at 10am Pacific
 
 # Background
 
-[[Last time|Qi Compiler Sync Oct 14 2022]], Micheal brought up e-graphs as a potentially interesting data structure to consider for structuring compiler passes in an optimal way. This came up on Discord and then, one thing led to another and before we knew it, it had turned into a giant e-graphs party. Evidently, a lot of people are interested in this data structure and its potential to help with optimizing compilers and related technologies, so this time's meetup was geared towards understanding e-graphs and what provisions Racket has for working with them.
+[[Last time|Qi Compiler Sync Oct 14 2022]], Micheal brought up e-graphs as a potentially interesting data structure to consider for structuring compiler passes in an optimal way. Ben brought this up on Discord and then one thing led to another and before we knew it, it had turned into a giant e-graphs party. Evidently, a lot of people are interested in this data structure and its potential to help with optimizing compilers and related technologies, so this time's meetup was geared towards understanding e-graphs and what provisions Racket has for working with them.
 
 # E-graphs
 
-An E-graph is a data structure that represents equivalences between terms of a language, allowing selection of "optimal" terms with respect to an arbitrary cost function. The storage of terms is efficient in that there are no duplicates, and the computation of equivalence on adding fresh term rewrite rules is done in such a way that it preserves "congruence."
+An E-graph is a data structure that represents equivalences between terms of a language, allowing selection of "optimal" terms with respect to an arbitrary cost function. The storage of terms is efficient in that there are no duplicates. Additionally, the computation of equivalence on adding fresh term rewrite rules is done in such a way that it preserves "congruence," that is, it infers equivalence of terms in the entire data structure that are implied by such newly declared equivalences.
 
 More detailed and clear descriptions can be found in the [Egg tutorial](https://docs.rs/egg/latest/egg/tutorials/_01_background/index.html).
 
@@ -79,7 +79,7 @@ In theory, e-graphs could allow us to avoid a fixed ordering of compiler passes 
 
 # Attendees
 
-Cohort 1: Chris, Han, Jair, Jason, Michael, Oliver, Sid
+Cohort 1: Chris, Hans, Jair, Jason, Michael, Oliver, Sid
 
 Cohort 2: Julia, Ryan, Sid
 
