@@ -4,7 +4,7 @@ We discussed two different ways in which bindings could be implemented in the co
 
 # Background
 
-[[Last time|Qi Compiler Sync Sept 9 2022]], we talked about possible binding and scoping rules in Qi, and settled on a design. Briefly:
+[[Last time|Qi Compiler Sync Sept 30 2022]], we talked about possible binding and scoping rules in Qi, and settled on a design. Briefly:
 
 - bindings are scoped to the outermost containing threading form (i.e. `~>` or `~>>`)
 - in the case of bindings appearing in a tee junction, earlier tines bind later tines
