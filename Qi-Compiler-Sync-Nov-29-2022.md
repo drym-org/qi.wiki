@@ -17,6 +17,10 @@ We declared the rules in Qi's syntaxspec (the artist formerly known as bindingsp
 - Michael will be adding a new `(host ...)` form to syntaxspec to declare subexpressions in the DSL that are host language expressions. This will allow us to leverage this information in the compiler to solve the "unbounded nesting" problem (mentioned in previous meeting notes).
 - Implement support in the compiler for binding multiple values using the `as` form.
 
+# Notes
+
+This was moved to Tuesday from the usual Friday meeting time to accommodate schedules. We return to the usual Friday meeting time next week.
+
 # Attendees
 
 Michael, Sid
