@@ -1,5 +1,6 @@
 # Qi Compiler
 
+* [[Nov 29 2022 (Declaring Binding Rules)|Qi Compiler Sync Nov 29 2022]]
 * [[Nov 18 2022 (Expansion Continuations and Other Creeping Things)|Qi Compiler Sync Nov 18 2022]]
 * [[Nov 11 2022 (The Artist Formerly Known as Bindingspec)|Qi Compiler Sync Nov 11 2022]]
 * [[Nov 4 2022 (E-Graph Special)|Qi Compiler Sync Nov 4 2022]]
