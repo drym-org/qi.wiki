@@ -30,7 +30,7 @@ This completes the initial proof-of-concept support for bindings in Qi (pending 
 - Add docs for syntax-spec, now that it has a name and its syntax has begun to exhibit a certain unity. Michael on the current state of docs: "There are some docs, just no English." [There are formal grammars for various forms 😄]
 - Get the [bindings PR](https://github.com/drym-org/qi/pull/75) ready for review towards merging it into the [compiler integration branch](https://github.com/drym-org/qi/pull/74).
 - Review the [initial design for bindings](https://github.com/drym-org/qi/issues/36) and see what other bindings cases we could support next.
-- Re-generate the benchmarks showing the performance difference of each Qi form with respect to the main branch, so that we can take stock and start restoring parity towards merging back to main.
+- [Re-generate the benchmarks](https://github.com/drym-org/qi/pull/63#issuecomment-1220082611) showing the performance difference of each Qi form with respect to the main branch, so that we can take stock and start restoring parity towards merging back to main.
 
 # Attendees
 
