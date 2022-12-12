@@ -1,3 +1,9 @@
+# Lessons from Analyzing Require Latency
+
+***Qi Compiler Sync Sept 23 2022***
+
+**Adjacent meetings:** [[Previous|Qi Compiler Sync Sept 16 2022]] | [[Next|Qi Compiler Sync Sept 30 2022]]
+
 # Summary
 
 We reviewed our findings on the subject of require latency (that is, the cost of `(require module)`, in general), and came to conclusions on:
