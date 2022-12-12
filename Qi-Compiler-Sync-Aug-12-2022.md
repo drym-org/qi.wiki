@@ -1,3 +1,9 @@
+# Compiler Goals and Approaches
+
+***Qi Compiler Sync Aug 12 2022***
+
+**Adjacent meetings:** Previous [None] | [[Next|Qi Compiler Sync Aug 19 2022]]
+
 # Goals for the compiler
 
 How much does performance matter for the usecases Qi is concerned with? Probably the important thing is just to have all the pieces in place so that optimizations could be written over time, i.e. the scaffolding should be there. Initially, these may just restore performance to pre-core-language / pre-compiler levels.
