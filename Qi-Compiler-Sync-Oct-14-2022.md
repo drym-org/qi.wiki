@@ -1,3 +1,9 @@
+# Compiler Planning and Bindings Implementation
+
+***Qi Compiler Sync Oct 14 2022***
+
+**Adjacent meetings:** [[Previous|Qi Compiler Sync Oct 6 2022]] | [[Next|Qi Compiler Sync Nov 4 2022]]
+
 # Summary
 
 We discussed some high level goals and approaches for the compiler and also made some progress implementing bindings at the compiler level.
