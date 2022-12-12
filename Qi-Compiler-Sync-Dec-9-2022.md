@@ -1,3 +1,9 @@
+# Completed Initial Bindings Support
+
+***Qi Compiler Sync Dec 9 2022***
+
+**Adjacent meetings:** [[Previous|Qi Compiler Sync Nov 29 2022]] | Next [None]
+
 # Summary
 
 We completed initial support for binding single and multiple values in Qi!
