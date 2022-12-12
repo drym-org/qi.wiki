@@ -1,4 +1,4 @@
-# Compiler Goals and Approaches
+# Bindingspec Meta-DSL Intro
 
 ***Qi Compiler Sync Aug 19 2022***
 
