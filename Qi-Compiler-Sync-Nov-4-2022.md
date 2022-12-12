@@ -1,3 +1,9 @@
+# E-Graph Special
+
+***Qi Compiler Sync Nov 4 2022***
+
+**Adjacent meetings:** [[Previous|Qi Compiler Sync Oct 14 2022]] | [[Next|Qi Compiler Sync Nov 11 2022]]
+
 # Summary
 
 We discussed e-graphs! Oliver Flatt from the Herbie/Egg team was kind enough to join us and share some thoughts and advice.
