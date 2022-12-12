@@ -1,3 +1,9 @@
+# Designing Bindings for Qi and Bindingspec Syntax
+
+***Qi Compiler Sync Sept 30 2022***
+
+**Adjacent meetings:** [[Previous|Qi Compiler Sync Sept 23 2022]] | [[Next|Qi Compiler Sync Oct 6 2022]]
+
 # Summary
 
 We discussed some examples for bindings in Qi, considered the binding model they each implied, and seemed to converge on a design. We also discussed Bindingspec syntax and how the expander is implemented at a high level.
