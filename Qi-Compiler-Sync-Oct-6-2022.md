@@ -1,3 +1,9 @@
+# Alternative Compiler Strategies to Support Bindings
+
+***Qi Compiler Sync Oct 6 2022***
+
+**Adjacent meetings:** [[Previous|Qi Compiler Sync Sept 30 2022]] | [[Next|Qi Compiler Sync Oct 14 2022]]
+
 # Summary
 
 We discussed two different ways in which bindings could be implemented in the compiler -- a "lifting lets" (ANF) approach and a "continuation passing" (CPS) approach. We also briefly discussed a possible approach to "deforestation" (a compiler optimization) that recently came up.
