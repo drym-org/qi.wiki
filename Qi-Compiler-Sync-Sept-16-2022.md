@@ -1,3 +1,9 @@
+# Scrutinizing Dependencies to Minimize Require Latency
+
+***Qi Compiler Sync Sept 16 2022***
+
+**Adjacent meetings:** [[Previous|Qi Compiler Sync Sept 9 2022]] | [[Next|Qi Compiler Sync Sept 23 2022]]
+
 # Summary
 
 We scrutinized the dependencies in the [bindingspec](https://github.com/michaelballantyne/bindingspec) library to see if the require latency (that is, the time taken on `(require bindingspec)`) could be reduced, and found some quick wins. We explored a number of tools to help with this along the way.
