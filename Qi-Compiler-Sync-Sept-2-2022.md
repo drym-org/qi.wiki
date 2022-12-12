@@ -1,3 +1,9 @@
+# Achieved End to End Functionality and Compiler Ideas
+
+***Qi Compiler Sync Sept 2 2022***
+
+**Adjacent meetings:** [[Previous|Qi Compiler Sync Aug 26 2022]] | [[Next|Qi Compiler Sync Sept 9 2022]]
+
 # Summary
 
 We picked up where we left off last week and achieved end-to-end functionality with [bindingspec](https://github.com/michaelballantyne/bindingspec) integration! We also discussed compiler optimization and implementation ideas at a high level. Since things are working end-to-end now, we should be able to start exploring optimizations. We also talked about the nature of the binding spaces "quirk" that we encountered last time.
