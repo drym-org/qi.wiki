@@ -1,4 +1,4 @@
-# Expansion Continuations and Other Creeping Things
+# Declaring Binding Rules
 
 ***Qi Compiler Sync Nov 29 2022***
 
