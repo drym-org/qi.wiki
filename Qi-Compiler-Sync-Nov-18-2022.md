@@ -1,3 +1,9 @@
+# Expansion Continuations and Other Creeping Things
+
+***Qi Compiler Sync Nov 18 2022***
+
+**Adjacent meetings:** [[Previous|Qi Compiler Sync Nov 11 2022]] | [[Next|Qi Compiler Sync Nov 29 2022]]
+
 # Summary
 
 We discussed some options for scoping rules for the `as` binding form, and ways to declare that in the syntax-spec (the artist formerly known as bindingspec) meta-DSL.
