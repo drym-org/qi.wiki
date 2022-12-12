@@ -1,3 +1,9 @@
+# Expansion Continuations and Other Creeping Things
+
+***Qi Compiler Sync Nov 29 2022***
+
+**Adjacent meetings:** [[Previous|Qi Compiler Sync Nov 18 2022]] | [[Next|Qi Compiler Sync Dec 9 2022]]
+
 # Summary
 
 We declared some scoping rules for bindings in the expander.
