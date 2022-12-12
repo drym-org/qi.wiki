@@ -1,3 +1,9 @@
+# Compiler Goals and Approaches
+
+***Qi Compiler Sync Sept 9 2022***
+
+**Adjacent meetings:** Previous [None] | [[Next|Qi Compiler Sync Aug 19 2022]]
+
 # Summary
 
 We discussed some issues encountered during testing of the current compiler branch, and some before/after performance data for the bindingspec integration. We also discussed some compiler implementation approaches at a high level. 
