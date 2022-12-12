@@ -1,3 +1,9 @@
+# The Artist Formerly Known as Bindingspec
+
+***Qi Compiler Sync Nov 11 2022***
+
+**Adjacent meetings:** [[Previous|Qi Compiler Sync Nov 4 2022]] | [[Next|Qi Compiler Sync Nov 18 2022]]
+
 # Summary
 
 We picked up on the implementation of bindings in the compiler, and discussed some syntax considerations in syntax-spec (i.e. the meta-DSL formerly known as bindingspec).
