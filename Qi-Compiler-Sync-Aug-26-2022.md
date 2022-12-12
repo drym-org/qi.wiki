@@ -1,3 +1,9 @@
+# Core Stratification and Bindingspec Hacking
+
+***Qi Compiler Sync Aug 26 2022***
+
+**Adjacent meetings:** [[Previous|Qi Compiler Sync Aug 19 2022]] | [[Next|Qi Compiler Sync Sept 2 2022]]
+
 # Summary
 
 We spent our time (about 4 hours!) almost entirely on pair programming to incorporate the [bindingspec meta-DSL](https://github.com/michaelballantyne/bindingspec) into the Qi source ([WIP Pull Request](https://github.com/drym-org/qi/pull/68)). Along the way, we made the distinction between core and non-core forms of the language more clear, introduced some new ways to handle certain core forms, and uncovered some issues that we had to work around which may warrant additional consideration down the line.
