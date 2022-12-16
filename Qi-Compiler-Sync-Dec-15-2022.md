@@ -10,7 +10,7 @@ We fixed the existing binding scoping rules to match the design for bindings in 
 
 # Background
 
-[[Last time|Qi Compiler Sync Dec 9 2022]], we completed the initial implementation of bindings. We didn't have a lot of tests for it so these were added in the interim and uncovered some problems and some deviations from the initial specification. In adding these, we reviewed some aspects of the design of the syntax-spec language.
+[[Last time|Qi Compiler Sync Dec 9 2022]], we completed the initial implementation of bindings. We didn't have a lot of tests for it so these were added in the interim and uncovered some problems and some deviations from the initial specification.
 
 # Unbinding Bindings
 
@@ -192,12 +192,11 @@ It will be some time before the ideal relationship to syntax-parse becomes clear
 
 # Next Steps
 
-This completes the initial proof-of-concept support for bindings in Qi (pending review and testing, of course)! Next:
-
-- Add docs for syntax-spec, now that it has a name and its syntax has begun to exhibit a certain unity. Michael on the current state of docs: "There are some docs, just no English." [There are formal grammars for various forms 😄]
-- Get the [bindings PR](https://github.com/drym-org/qi/pull/75) ready for review towards merging it into the [compiler integration branch](https://github.com/drym-org/qi/pull/74).
+- Add docs for syntax-spec
+- Review the [bindings PR](https://github.com/drym-org/qi/pull/75) towards merging it into the [compiler integration branch](https://github.com/drym-org/qi/pull/74).
 - Review the [initial design for bindings](https://github.com/drym-org/qi/issues/36) and see what other bindings cases we could support next.
 - [Re-generate the benchmarks](https://github.com/drym-org/qi/pull/63#issuecomment-1220082611) showing the performance difference of each Qi form with respect to the main branch, so that we can take stock and start restoring parity towards merging back to main.
+- Discuss how to, and then put syntax-spec on the package index
 
 # Notes
 
