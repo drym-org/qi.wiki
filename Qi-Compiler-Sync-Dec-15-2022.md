@@ -81,9 +81,21 @@ Using a bound value in the specification of a feedback loop wasn't working:
 ```
 ((☯ (~> (as n) 5 (feedback n add1)))
  3)
+; make-list: contract violation
+;   expected: exact-nonnegative-integer?
+;   given: #<undefined>
+;   argument position: 1st
+;   other arguments...:
+;    #<procedure:add1>
 ```
 
 This turned out to be because the implementation of `feedback` in the compiler evaluated the value `n` at compile-time. We wrapped the implementation in a lambda to allow evaluation to be delayed until the binding is available, that is, this was the same as the ["anaphoric references"](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Nov-11-2022#anaphoric-references) problem that was addressed earlier in the context of partial application.
+
+```
+((☯ (~> (as n) 5 (feedback n add1)))
+ 3)
+8
+```
 
 # Syntax Spec Design Considerations
 
