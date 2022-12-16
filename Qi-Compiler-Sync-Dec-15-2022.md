@@ -179,7 +179,7 @@ But this isn't supported at the moment since the syntax-spec implementation does
 Backtracking may be added in the future, but it doesn't appear to add any functionality that cannot be achieved without it (though in an aesthetically less modular way). The reason it isn't currently implemented is that it introduces a large space of problems that haven't yet been addressed. For instance:
 
 - How should errors be reported when an error has been encountered deep in the nonterminal tree? Which nonterminal is the most relevant?
-- Since each nonterminal may be extended using a macroexpansion form, how should syntax errors in such macros be handled, in the case where the extension form is the same as that of a nonterminal at a higher hierarchy level (e.g. `floe`) vs the present hierarchy level (e.g. `feedback-floe`?
+- Since each nonterminal may be extended using a macroexpansion form, how should syntax errors in such macros be handled, in the case where the extension form is the same as that of a nonterminal at a higher hierarchy level (e.g. `floe`) vs the present hierarchy level (e.g. `feedback-floe`)?
 
 ## Relationship to Syntax-Parse
 
