@@ -1,5 +1,6 @@
 # Qi Compiler
 
+* [[Dec 23 2022 (Taking Stock)|Qi Compiler Sync Dec 23 2022]]
 * [[Dec 15 2022 (Bindings Fixes and Syntax Spec Design)|Qi Compiler Sync Dec 15 2022]]
 * [[Dec 9 2022 (Completed Initial Bindings Support)|Qi Compiler Sync Dec 9 2022]]
 * [[Nov 29 2022 (Declaring Binding Rules)|Qi Compiler Sync Nov 29 2022]]
