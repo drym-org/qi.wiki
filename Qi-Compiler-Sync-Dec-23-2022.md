@@ -42,7 +42,7 @@ While bindings are unlikely to be a dominant pattern in Qi, they help in two way
 For the second, we can see this in the example of a "state monad." That is, suppose we have a computation that happens in many stages, like this one:
 
 ```
-(~> (5) sqr add1)
+(~> (5) sqr add1) ; => 26
 ```
 What if we wanted to get not only the output, but also the history of intermediate values on the way to the result? Without bindings, we could do it this way:
 
@@ -53,6 +53,8 @@ What if we wanted to get not only the output, but also the history of intermedia
     (group 2 append _)
     (== _ (~> add1 (-< list _)))
     (group 2 append _))
+
+; => '(5 25 26), 26
 ```
 
 This works, but it doesn't preserve the form of the original computation, which, nevertheless, is still the essential computation we are performing here. With bindings, we can do it this way:
@@ -63,6 +65,8 @@ This works, but it doesn't preserve the form of the original computation, which,
     (-< add1 (~>> list (append S) (as S)))
     (-< _ (~>> list (append S) (as S)))
     (-< _ (gen S)))
+
+; => 26, '(5 25 26)
 ```
 
 ... which is much more clear, since the main computation can be seen in the column on the left, with the "monadic" layer in the right column.
@@ -92,6 +96,8 @@ The difference becomes even more stark with more state variables:
                 3>)
             X
             append)))
+
+;=> 26, '(5 25 26), '(5 25 26)
 ```
 
 whereas with bindings:
@@ -102,6 +108,8 @@ whereas with bindings:
     (-< sqr (~>> list (append S1) (as S1)) (~>> list (append S2) (as S2)))
     (-< add1 (~>> list (append S1) (as S1)) (~>> list (append S2) (as S2)))
     (-< _ (gen S1) (gen S2)))
+
+;=> 26, '(5 25 26), '(5 25 26)
 ```
 
 ... where, once again, the columns of orthogonal computations are clearly visible.
@@ -114,7 +122,9 @@ It's [syntax-spec](https://github.com/michaelballantyne/syntax-spec), and it cou
 
 Early Lisp macros allowed us to write syntactic transformations to extend the language, but these weren't robust in the sense that their behavior was dependent on the programs in which they were used. Specifically, any bindings defined or used in the macro could interfere with those defined in the use-site code, changing the meaning of the macro depending on its use.
 
-Macro hygiene allowed macro semantics to be clearly differentiated from use-site semantics, allowing macros to compose cleanly with other code. Another advance was the set-of-scopes model for bindings, which is a more robust and general way to implement scoping rules than the "variable renaming" that was used formerly. Racket's `syntax-parse` library leverages these technologies to provide an industrial-strength language for writing macros with an expressive vocabulary of syntax classes and patterns.
+Macro hygiene allowed macro semantics to be clearly differentiated from use-site semantics, allowing macros to compose cleanly with other code. Another advance was the set-of-scopes model for bindings, which is a more robust and general way to implement scoping rules than the "variable renaming" that was used formerly.
+
+Racket's [`syntax-parse`](https://docs.racket-lang.org/syntax/stxparse.html) library leverages these technologies to provide an industrial-strength language for writing macros with an expressive vocabulary of syntax classes and patterns.
 
 Even with syntax-parse, though, if you are writing a language, there will be a lot of incidental complexity in your implementation addressing problems that will also need to be solved in the implementation of another language. That is, these problems are generic and not specific to your language, and additionally, they only arise at the level of abstraction of a language, not at the lower level of parsing specific syntax. One such problem is scoping rules for bindings.
 
