@@ -131,13 +131,16 @@ Even with syntax-parse, though, if you are writing a language, there will be a l
 For instance, in an expression like this one:
 
 ```
-(~> ... (-< blah blah (as my-var))
+(~> ... 
+    (bad-use my-var)
+    ...
+    (-< blah blah (as my-var))
     etc
     etc
     (use my-var))
 ```
 
-... as part of our language design, we want the variable `my-var` to be in scope when it is used in `(use my-var)`. Implementing the `as` binding form and its scoping rules to match this design would take a lot of low level knowledge of macro hygiene and the set-of-scopes model in order to do it reliably and provide useful error messages.
+... as part of our language design, we want the variable `my-var` defined in `(as my-var)` to be in scope when it is used in `(use my-var)` but not in `(bad-use my-var)`. Implementing the `as` binding form and its scoping rules to match this design would take a lot of low level knowledge of macro hygiene and the set-of-scopes model in order to do it reliably and provide useful error messages.
 
 On the other hand, syntax-spec recognizes this as one of many general problems that would need to be solved in languages, and so it provides us a way to specify these scoping rules declaratively, allowing language authors to define the language and its scoping rules at the level of abstraction we care about.
 
