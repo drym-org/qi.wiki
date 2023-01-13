@@ -1,5 +1,6 @@
 # Qi Compiler
 
+* [[Jan 13 2023 (A Mystery and a Wild Goose Chase)|Qi Compiler Sync Jan 13 2023]]
 * [[Jan 6 2023 (A Core Performance Issue Identified)|Qi Compiler Sync Jan 6 2023]]
 * [[Dec 23 2022 (Taking Stock)|Qi Compiler Sync Dec 23 2022]]
 * [[Dec 15 2022 (Bindings Fixes and Syntax Spec Design)|Qi Compiler Sync Dec 15 2022]]
