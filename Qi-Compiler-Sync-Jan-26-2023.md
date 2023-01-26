@@ -10,7 +10,7 @@ We continued restoring the performance of Qi forms to pre-stratification levels,
 
 # Background
 
-Some Qi forms are still slower than they were prior to stratifying the implementation into separate expansion and compilation stages. We are interested in restoring their performance prior to merging the compiler work to the main line of development. To aid in assessing performance regression, the form benchmark reporting script was modified to accept a file representing reference results to compare against, and return relative performance instead of absolute time values.
+Some Qi forms are still slower than they were prior to stratifying the implementation into separate expansion and compilation stages. We are interested in restoring their performance prior to merging the compiler work to the main line of development. To aid in assessing performance regression, [the form benchmark reporting script was modified](https://github.com/drym-org/qi/pull/89/commits/651e8c20f9d9715964cc69fbf38428c41c840b75) to accept a file representing reference results to compare against, and return relative performance instead of absolute time values.
 
 # Amp
 
