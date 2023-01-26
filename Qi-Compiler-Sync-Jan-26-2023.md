@@ -14,7 +14,7 @@ Some Qi forms are still slower than they were prior to stratifying the implement
 
 # Amp
 
-[[Last time|Qi Compiler Sync Jan 13 2023]], we found that `amp`, while being a core (rather than extended) form, and while having an implementation identical to the original one, was still slower. Upon further investigation, this turned out to be statistical, and the performance is actually the same as a priori performance.
+[[Last time|Qi Compiler Sync Jan 13 2023]], we found that `amp`, while being a core (rather than extended) form, and while having an implementation identical to the original one, was still slower. Upon further investigation, this turned out to be statistical, and the performance is actually the same as a priori performance. So it turns out there were two wild geese running amok last time.
 
 # count and live?
 
