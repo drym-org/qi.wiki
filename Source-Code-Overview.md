@@ -19,10 +19,11 @@ qi-lib
 │   │   ├── impl.rkt
 │   │   └── syntax.rkt
 │   └── extended
-│       ├── expander.rkt
-│       ├── forms.rkt
-│       ├── impl.rkt
-│       └── syntax.rkt
+│   │   ├── expander.rkt
+│   │   ├── forms.rkt
+│   │   ├── impl.rkt
+│   │   └── syntax.rkt
+│   └── space.rkt
 ├── flow.rkt
 ├── info.rkt
 ├── macro.rkt
@@ -41,5 +42,7 @@ The `syntax.rkt` file in each of `core` and `extended` contains syntax classes t
 The `impl.rkt` file in each of `core` and `extended` contains the actual implementations (including helper code) for core and non-core forms, respectively.
 
 `aux-syntax.rkt` contains "auxiliary" syntax classes used in both `core` and `extended` forms.
+
+`space.rkt` contains provisions for using the Qi binding space, for instance, defining functions in the Qi binding space.
 
 `private/util.rkt` contains non-implementation-related utilities used anywhere.
