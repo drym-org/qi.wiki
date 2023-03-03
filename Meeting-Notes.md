@@ -1,5 +1,6 @@
 # Qi Compiler
 
+* [[Mar 2 2023 (Return to Baseline Performance)|Qi Compiler Sync Mar 2 2023]]
 * [[Jan 26 2023 (A Loophole in Qi Space)|Qi Compiler Sync Jan 26 2023]]
 * [[Jan 13 2023 (A Mystery and a Wild Goose Chase)|Qi Compiler Sync Jan 13 2023]]
 * [[Jan 6 2023 (A Core Performance Issue Identified)|Qi Compiler Sync Jan 6 2023]]
