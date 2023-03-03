@@ -95,7 +95,7 @@ The main change in the implementation of feedback was from this:
     (apply (feedback-times (qi0->racket onex) n (qi0->racket thenex))
            args))
 ```
-... in order to delay the resolution of bindings until after compilation.
+... in order to [delay the resolution of bindings until after compilation](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Dec-15-2022#using-a-bound-identifier-in-a-flow-specification).
 
 This involves an extra conversion of values to lists and then back to values again, but it is necessary as bindings would otherwise cause an error as being unresolved at compile time.
 
