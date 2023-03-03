@@ -10,7 +10,7 @@ We reviewed the latest performance regression profile and made the necessary cha
 
 # Background
 
-After the recent discovery of the loophole in Qi space, many forms were reimplemented to take advantage of it, so that forms that don't need to be part of the core language may nevertheless have custom, optimized Racket implementations. A few other forms were simply promoted back to being core forms. After these changes, the latest performance regression profile looked like this:
+After the recent discovery of the [[loophole in Qi space|Qi Compiler Sync Jan 26 2023]], many forms were reimplemented to take advantage of it, so that forms that don't need to be part of the core language may nevertheless have custom, optimized Racket implementations. A few other forms were simply promoted back to being core forms. After these changes, the latest performance regression profile looked like this:
 
 ```
 $ cd qi-sdk/profile
