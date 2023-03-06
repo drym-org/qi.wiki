@@ -42,7 +42,7 @@ This loop may be employed while making changes to the documentation. The docs ar
   make docs
 ```
 
-# Perf Loop
+# Performance Loop
 
 You'd typically only use these when you're optimizing performance in general or modifying the implementation of a particular form.
 
