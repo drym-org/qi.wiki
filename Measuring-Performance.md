@@ -6,9 +6,9 @@ You can also generate a performance regression report (currently only on the com
 
 1. Check out the reference version of the code.
 2. `cd qi-sdk/profile`
-3. `./report.rkt > /path/to/before.json
+3. `./report.rkt > /path/to/before.json`
 4. Check out the version of the code that you'd like to measure relative to that reference.
-5. `./report.rkt -r /path/to/before.json
+5. `./report.rkt -r /path/to/before.json`
 
 TODO: Add Makefile targets for this.
 
