@@ -31,7 +31,7 @@ For an identifier `id` bound by A,
 
 ## Implemented Rules
 
-The proposed rules imply a DAG (acyclic graph) scoping model rather than the more common tree model (e.g. binding precedence rules in `let`-style nested scopes are tree-structured). Since syntax-spec currently only supports tree-structured scope, we adopted the following rules instead:
+The proposed rules imply a [DAG (acyclic graph) scoping model](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Sept-30-2022#tree-vs-dag-binding-models) rather than the more common tree model (e.g. binding precedence rules in `let`-style nested scopes are tree-structured). Since syntax-spec currently only supports tree-structured scope, we adopted the following rules instead:
 
 ```
 (~> A (-< B₁
