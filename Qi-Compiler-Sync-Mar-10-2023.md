@@ -69,7 +69,7 @@ This names the inputs before performing some operation on them, and finally repo
 ## Root-mean-square
 
 ```
-(define rms
+(define-flow rms
   (-< (~> count (as l))
       (~> (>< sqr) + (/ l) sqrt)))
 ```
