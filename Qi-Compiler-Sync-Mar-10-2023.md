@@ -52,6 +52,20 @@ Yet, there are some less common cases we considered where it's possible that the
 
 # Examples
 
+## Basic binding
+
+This shows a simple example of using bindings in Qi.
+
+```
+(~> (1 2)
+    (-< (~> list (as vs))
+        +)
+    (~a "The sum of " vs " is " _))
+;=> "The sum of (1 2) is 3"
+```
+
+This names the inputs before performing some operation on them, and finally reports on the calculation in a user-friendly way. This example demonstrates how earlier flows bind later flows, but it doesn't touch upon any considerations re: DAG vs tree structure. It also isn't a case that presents any problems for Qi without bindings.
+
 ## Root-mean-square
 
 ```
@@ -101,7 +115,7 @@ Flows entail a clear notion of indexing. Values occupy certain positions as inpu
 
 Given this nature, one thing that is hard to do in Qi is join outputs together downstream in a way that can't be accomplished by simple concatenation but instead involves some multiplexing. That is, as long as the "wires" are all non-intersecting, things are easy. But as soon as we want to "cross wires," it becomes hard.
 
-Here is a simple example. Say we want to compute the sum and product of a pair of numbers and display the results as "The sum of (a b) is c and the product of (a b) is d." An interesting feature of this example is that the input `(a b)` features twice in the output and these occurrences aren't next to each other. Qi's `select` form could be used to achieve this kind of crossing of wires.
+To illustrate, here is a modified version of the simple example used earlier. Say we want to compute the sum and product of a pair of numbers and display the results as "The sum of (a b) is c and the product of (a b) is d." An interesting feature of this example is that the input `(a b)` features twice in the output and these occurrences aren't next to each other. Qi's `select` form could be used to achieve this kind of crossing of wires.
 
 ```
 (~> (2 3)
