@@ -2,11 +2,11 @@ See the [Performance Loop](https://github.com/drym-org/qi/wiki/Development-Workf
 
 # Regression Report
 
-You can also generate a performance regression report (currently only on the compiler branch in #74) on all forms of the language as follows:
+You can also generate a performance regression report (currently only on the compiler branch in #74) on any aspect of the language as follows:
 
 1. Check out the reference version of the code.
-2. `cd qi-sdk/profile`
-3. `./report.rkt > /path/to/before.json`
+2. `cd qi-sdk/profile/<benchmark_folder>` (where benchmark_folder could be `local`, `nonlocal` or `loading`, depending on whether you're interested in local benchmarks (i.e. individual forms), nonlocal benchmarks (i.e. tasks exercising many parts of the language) or module load times).
+3. `./report.rkt -f json > /path/to/before.json`
 4. Check out the version of the code that you'd like to measure relative to that reference.
 5. `./report.rkt -r /path/to/before.json`
 
