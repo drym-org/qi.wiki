@@ -1,5 +1,6 @@
 # Qi Compiler
 
+* [[Aug 4 2023 (A Chain Reaction for Stream Fusion)|Qi Compiler Sync Aug 4 2023]]
 * [[July 28 2023 (Deforestation)|Qi Compiler Sync July 28 2023]]
 * [[Mar 10 2023 (Seek and Ye Shall Bind)|Qi Compiler Sync Mar 10 2023]]
 * [[Mar 2 2023 (Return to Baseline Performance)|Qi Compiler Sync Mar 2 2023]]
