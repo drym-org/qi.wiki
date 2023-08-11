@@ -238,8 +238,8 @@ By ["playing to Racket's strengths"](https://github.com/drym-org/qi/wiki/Qi-Comp
 (Some of these are carried over from last time)
 
 - Add another nonlocal benchmark: `sum (map square (upto 1 n))` (example from St-Amour's writeup).
-- Decide on the implementation.
 - Implement stream fusion in the compiler for all of the cases described in St-Amour's writeup (i.e. `unfoldr` `foldr` `map` `filter` `foldl` `zip` `average`).
+- Add additional nonlocal benchmarks to validate all cases optimized by stream fusion.
 - Add docs for `syntax-spec` and put it on the package index.
 - Review other bindings cases that we could support next (e.g. selective binding, packing values, and binding exceptions in `try`).
 
