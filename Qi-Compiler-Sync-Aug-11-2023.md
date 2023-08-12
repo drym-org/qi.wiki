@@ -6,7 +6,7 @@
 
 # Summary
 
-We continued exploring the stream fusion compiler optimization and were able to achieve ["ignition,"](https://www.llnl.gov/news/lawrence-livermore-national-laboratory-achieves-fusion-ignition) where the performance was able to break even and exceed Racket's (by almost 5x!).
+We continued exploring the stream fusion compiler optimization and were able to achieve ["ignition,"](https://www.llnl.gov/news/lawrence-livermore-national-laboratory-achieves-fusion-ignition) where the performance was able to break even and exceed Racket's (by almost 3x!).
 
 # Background
 
@@ -203,7 +203,7 @@ Performance relative to baseline:
 ((filter-map (large list) 1) (filter-map 0.44))
 ```
 
-... a speedup of about **2-3x**!
+... a speedup of around **2x**!
 
 ## Continuation-passing style
 
@@ -274,7 +274,7 @@ Performance relative to baseline:
 ((filter-map (large list) 0.43) (filter-map 0.27))
 ```
 
-... a speedup of **3-5x**!
+... a speedup of **2-4x**!
 
 This is possible because Racket (and Chez Scheme) are good at treating "lambdas that do not escape" as being "equivalent to a goto." I'm not entirely sure what this means, but the paper [Lambda: The Ultimate GOTO by Guy Steele](https://www2.cs.sfu.ca/CourseCentral/383/havens/pubs/lambda-the-ultimate-goto.pdf) explains this, apparently. The idea seems to be that lambdas in general can be rewritten procedurally by the compiler, and, evidently, Racket / Chez Scheme are good at this particular optimization.
 
