@@ -82,6 +82,55 @@ Performance relative to baseline:
 
 So, we had just about **broken even** with Racket.
 
+## More Partial Evaluation
+
+[Independently](https://github.com/drym-org/qi/pull/76#discussion_r1285860711), we also continued on the partial evaluation optimization from last time, and that also was found to break even with Racket:
+
+```
+;; partially evaluate match on known argument
+(define (filter-map lst)
+  (define (next-list->stream state)
+    (cond [(null? state) 'done]
+          [else (list 'yield (car state) (cdr state))]))
+  (define (next-filter-stream state)
+    (cond [(null? state) 'done]
+          [else
+            (let ([value (car state)]
+                  [new-state (cdr state)])
+              (if (odd? value)
+                (list 'yield value new-state)
+                (cons 'skip new-state)))]))
+  (define (next-map-stream state)
+    (match (next-filter-stream state)
+      ['done 'done]
+      [(cons 'skip new-state) (cons 'skip new-state)]
+      [(list 'yield value new-state)
+       (list 'yield (sqr value) new-state)]))
+  (let ([s (stream next-map-stream lst)])
+    (stream->list s)))
+```
+
+```
+$ ./report-competitive.rkt -s "filter-map" -s "filter-map (large list)"
+
+Running competitive benchmarks...
+
+Running Racket benchmarks...
+filter-map:
+132 ms
+filter-map (large list):
+577 ms
+
+Running Qi benchmarks...
+filter-map:
+121 ms
+filter-map (large list):
+801 ms
+
+Performance relative to baseline:
+((filter-map 1) (filter-map (large list) 1))
+```
+
 ## Leveraging multiple values
 
 The stream implementation above returns values like `(list 'yield value new-state)` and `(cons 'skip new-state)`. As these are cons pairs, they incur a cost of allocation on each recursion. Instead, we considered returning and passing around multiple values -- a fixed number of them -- so that they can be passed in directly as arguments and thereby not incur an allocation cost. This would also make it easier for the Chez Scheme compiler to optimize in the "CP0" optimization pass. We didn't have time to try out this approach live, but implemented it after the meeting:
