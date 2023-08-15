@@ -278,6 +278,47 @@ Performance relative to baseline:
 
 This is possible because Racket (and Chez Scheme) are good at treating "lambdas that do not escape" as being "equivalent to a goto." I'm not entirely sure what this means, but the paper [Lambda: The Ultimate GOTO by Guy Steele](https://www2.cs.sfu.ca/CourseCentral/383/havens/pubs/lambda-the-ultimate-goto.pdf) explains this, apparently. The idea seems to be that lambdas in general can be rewritten procedurally by the compiler, and, evidently, Racket / Chez Scheme are good at this particular optimization.
 
+# The True Upper Bound
+
+Hand-coding the desired computation without using functional sequences or folds looks something like this:
+
+```
+(define (filter-map lst)
+  (if (null? lst)
+      '()
+      (let ([v (car lst)])
+        (if (odd? v)
+            (cons (sqr v) (filter-map (cdr lst)))
+            (filter-map (cdr lst))))))
+```
+
+Benchmarking reveals:
+
+```
+[samsara 23:57:42 88] nonlocal $ ./report-competitive.rkt -s "filter-map" -s "filter-map (large list)"
+
+Running competitive benchmarks...
+
+Running Racket benchmarks...
+filter-map:
+167 ms
+filter-map (large list):
+596 ms
+
+Running Qi benchmarks...
+filter-map:
+34 ms
+filter-map (large list):
+252 ms
+
+Performance relative to baseline:
+((filter-map (large list) 0.42) (filter-map 0.2))
+```
+
+... which is about the same as the "continuation"-based version, suggesting that we have indeed reached the true upper bound!
+
+This is faster than the "expected upper bound" we identified earlier partially because we had to use a `foldr` there instead of a `foldl`, and that incurs an extra linear cost in traversing the list the first time since the iteration happens right-to-left. We couldn't use a `foldl` because that ends up reversing the result. This doesn't fully account for the difference, though, since using a `foldl` (with the reversed result) is still slower than this hand-coded iteration. This is probably because folds can be fairly general and the Racket compiler may not be able to optimize it to the hand coded version here in the general case.
+
 # Outlook
 
 By ["playing to Racket's strengths"](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Aug-4-2023#playing-to-rackets-strengths) and leveraging chains of lambdas, explicitly employing compiler hooks provided by Racket, and avoiding allocation, it seems we are able to make stream fusion feasible and get fairly significant gains without triggering the "chain reaction" that we feared last time. So, it looks like we _will_ be able to implement this optimization in the Qi compiler after all.
