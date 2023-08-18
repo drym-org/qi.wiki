@@ -14,7 +14,7 @@ Last time, [we reached faster-than-Racket performance](https://github.com/drym-o
 
 # Visualizing Flows
 
-Having graphical visualizations for flows has always been an interesting avenue for exploration, and Dominik has been working on just that for the Actor Basic language. It uses [Graphviz](https://graphviz.org/) under the hood and uses submodules to define the graph in a similar way to how `scribble/srcdoc` allows you to define docs alongside the code that are built in a separate phase. The [Racket-Graphviz](https://github.com/pykello/racket-graphviz) package came up as something that would simplify the implementation, but it is currently [showing an error](https://pkg-build.racket-lang.org/server/built/fail/racket-graphviz.txt) on the package index. It would be worthwhile to see what it would take to use such visualizations with Qi.
+Having graphical visualizations for flows has always been an interesting avenue for exploration, and Dominik has been working on just that for the Actor Basic language. It uses [Graphviz](https://graphviz.org/) under the hood and uses submodules to define the graph in a similar way to how `scribble/srcdoc` allows you to define docs alongside the code that are built in a separate phase. The [Racket-Graphviz](https://github.com/pykello/racket-graphviz) package came up as something that would simplify the implementation, but it is currently [showing an error](https://pkg-build.racket-lang.org/server/built/fail/racket-graphviz.txt) on the package index. It would be worthwhile to see what it would take to use such visualizations with Qi. We also discussed the possibility of using [`syntax-spec`](https://github.com/michaelballantyne/syntax-spec) to add macros to Actor Basic.
 
 # Inspecting compiler output
 
