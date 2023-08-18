@@ -1,5 +1,6 @@
 # Qi Compiler
 
+* [[Aug 18 2023 (Harnessing Fusion)|Qi Compiler Sync Aug 18 2023]]
 * [[Aug 11 2023 (Ignition!)|Qi Compiler Sync Aug 11 2023]]
 * [[Aug 4 2023 (A Chain Reaction for Stream Fusion)|Qi Compiler Sync Aug 4 2023]]
 * [[July 28 2023 (Deforestation)|Qi Compiler Sync July 28 2023]]
