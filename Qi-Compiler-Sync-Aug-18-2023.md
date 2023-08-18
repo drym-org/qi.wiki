@@ -6,7 +6,7 @@
 
 # Summary
 
-Dominik gave a demo of visualizing flows using flow graphs for the [Actor Basic](https://gitlab.com/racketeer/actor-basic-example) language. We resumed working on stream fusion and incorporating it into the compiler in a minimal way to prove that it works end-to-end, and discussed high level considerations regarding the structure of the compiler.
+Dominik gave a demo of visualizing flows using flow graphs for the [Actor Basic](https://gitlab.com/racketeer/actor-basic-example) language. We resumed working on stream fusion and incorporating it into the compiler in a minimal way to prove that it works end-to-end, and discussed high level considerations regarding the structure of the compiler. So far, we have yet to attain the performance in practice that we saw in isolated benchmarks.
 
 # Background
 
