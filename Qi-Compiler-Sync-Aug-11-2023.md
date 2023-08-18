@@ -317,7 +317,13 @@ Performance relative to baseline:
 
 ... which is about the same as the "continuation"-based version, suggesting that we have indeed reached the true upper bound!
 
-This is faster than the "expected upper bound" we identified earlier partially because we had to use a `foldr` there instead of a `foldl`, and that incurs an extra linear cost in traversing the list the first time since the iteration happens right-to-left. We couldn't use a `foldl` because that ends up reversing the result. This doesn't fully account for the difference, though, since using a `foldl` (with the reversed result) is still slower than this hand-coded iteration. This is probably because folds can be fairly general and the Racket compiler may not be able to optimize it to the hand coded version here in the general case.
+This is faster than the ["expected upper bound"](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Aug-11-2023#an-expected-upper-bound) we identified earlier probably because:
+
+1. it's inlined, so there are no closure allocations or indirect calls
+2. it doesn't have some of the additional code for error handling `foldr` does
+3. `foldr` can iterate over multiple lists passed as additional arguments, so
+it has extra code for that purpose (that could be optimized away if
+inlined, but without inlining adds cost)
 
 # Outlook
 
