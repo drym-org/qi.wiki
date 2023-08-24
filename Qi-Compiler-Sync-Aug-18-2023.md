@@ -71,8 +71,9 @@ The ideal overall layout of the compiler is as yet unclear, but we were able to 
 
 (Some of these are carried over from last time)
 
-- Implement streams for the other list operations described in St-Amour's writeup (i.e. `unfoldr` `foldr` `map` `filter` `foldl` `zip` `average`)
-- Agree on the high level layout of compiler passes
+- Understand why fusion performance in the compiler is lower than clean room performance, and attempt to recover some gains.
+- Implement streams for the other list operations described in St-Amour's writeup (i.e. `unfoldr` `foldr` `map` `filter` `foldl` `zip` `average`).
+- Agree on the high level layout of compiler passes and implement that structure.
 - Add additional nonlocal benchmarks to validate all cases optimized by stream fusion.
 - Add docs for `syntax-spec` and put it on the package index.
 - Review other bindings cases that we could support next (e.g. selective binding, packing values, and binding exceptions in `try`).
