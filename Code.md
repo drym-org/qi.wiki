@@ -4,3 +4,8 @@
 * [[Installing Qi for Development]]
 * [[Installing the SDK]]
 * [[Development Workflows]]
+* [[Collaboration Workflows]]
+* [[Writing Qi Docs]]
+* [[Making Code Contributions]]
+* [[Creating Libraries for Qi]]
+* [[Measuring Performance]]
