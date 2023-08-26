@@ -3,4 +3,3 @@ This is intended to serve as a comprehensive resource for contributing to Qi. Yo
 * [[Getting Started]]
 * [[Code]]
 * [[Infrastructure]]
-* [[Contributing]]
