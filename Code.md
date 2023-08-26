@@ -9,3 +9,4 @@
 * [[Making Code Contributions]]
 * [[Creating Libraries for Qi]]
 * [[Measuring Performance]]
+* [[The Compiler]]
