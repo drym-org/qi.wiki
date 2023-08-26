@@ -36,7 +36,6 @@ And that's it! You're well on your way.
 
 By way of introducing the rest of these developer docs:
 
-- [[Code]] contains information about the codebase, directory structure, module contents, development workflows, etc.
+- [[Code]] contains information about the codebase, directory structure, module contents, development workflows, guidelines on making contributions, etc.
 - [[Infrastructure]] contains information about CI, and administrative info like making new releases.
-- [[Contributing]] contains guidelines on making contributions - how to structure Pull Requests, how to make documentation improvements, writing libraries, etc.
 
