@@ -305,6 +305,10 @@ CP0 refers to the first pass of the Chez scheme compiler, which happens right af
 
 Qi primitive implements are Values → Values, but that's not efficient for cases where the number of values is arbitrary or unknown. So in general, it may make sense to make these operations List → List instead, and convert to and from lists on either end at the interface macro level (e.g. in the `~>` _Racket_ macro). This could also be done in cases where there is a host (Racket) expression embedded inside a Qi expression. Note that this approach is orthogonal to stream fusion and is just about operating on lists in the Qi core rather than values.
 
+# Next week's meeting
+
+We're moving next week's meeting forward by two hours, i.e. to 7pm UTC instead of 5pm UTC, since Dominik is attending the quarterly meetup of the [2600 club](https://www.2600.com/).
+
 # Next Steps
 
 (Some of these are carried over from last time)
