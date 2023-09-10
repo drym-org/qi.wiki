@@ -44,13 +44,15 @@ We implemented it in a similar way to `cstream->list`:
        state))))
 ```
 
-# Other possible optimizations
+# Other ideas and possible optimizations
 
 We could have a pass that infers types, and that could allow us to employ type-specific operations. This could be connected to the ["arity inference"](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Sept-2-2022#compiler-optimizations) pass we've talked about before.
 
+The possibility of a "splicing" macro was brought up, that could be useful to allow users to generate multiple syntax objects spliced together, which doesn't seem to be easy to do in Racket. We may look at some examples of intended use next time.
+
 # Sidetracks
 
-We also discussed Sokoban, computer games from the 90s, and other fun diversions.
+We also discussed Sokoban, computer games from the 90s, Atlantis, and other fun diversions.
 
 # Next Steps
 
