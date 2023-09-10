@@ -1,5 +1,6 @@
 # Qi Compiler
 
+* [[Sept 8 2023 (Implementing More Fusable Streams)|Qi Compiler Sync Sept 8 2023]]
 * [[Sept 1 2023 (Sweet Optimizations O' Mine)|Qi Compiler Sync Sept 1 2023]]
 * [[Aug 25 2023 (Smashing the Upper Bound for Fun and Profit)|Qi Compiler Sync Aug 25 2023]]
 * [[Aug 18 2023 (Harnessing Fusion)|Qi Compiler Sync Aug 18 2023]]
