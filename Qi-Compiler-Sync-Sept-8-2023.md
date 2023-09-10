@@ -52,7 +52,9 @@ The possibility of a "splicing" macro was brought up, that could be useful to al
 
 # Sidetracks
 
-We also discussed Sokoban, computer games from the 90s, Atlantis, and other fun diversions.
+We also discussed Sokoban, computer games from the 90s, Atlantis, Riemannian geometry and the flat Earth, topological manifolds and infinite time zones, and other fun diversions.
+
+Ferdinand the cat has also been outfitted with cyborg enhancements (an insulin monitor for diabetes) and he demonstrated these enhanced abilities.
 
 # Next Steps
 
@@ -71,4 +73,4 @@ We also discussed Sokoban, computer games from the 90s, Atlantis, and other fun 
 
 # Attendees
 
-Dominik, Sid, Stephen
+Dominik, Ferdinand, Sid, Stephen
