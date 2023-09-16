@@ -167,7 +167,7 @@ The reference compiler for the most part is simply the one derived from what's i
 
 The optimizing compiler is the one currently being developed on the `lets-write-a-qi-compiler` branch. We need to ensure that transformations we perform preserve the reference semantics. Currently, the only safeguard we have here is unit tests, but unit tests are something like sanity checks with regard to correctness, rather than proof. [Ben has also talked about the need for proofs](https://github.com/drym-org/qi/issues/77) before. Some tools that might be relevant here are Coq, Rosette and Redex.
 
-It will likely be simplest to prove results terms of expressions in their reduced QNF representations as they would be compiled by the two compilers.
+It will likely be simplest to prove results in terms of expressions in their reduced QNF representations as they would be compiled by the two compilers.
 
 # Eager beaver deforestation!
 
