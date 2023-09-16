@@ -6,7 +6,7 @@
 
 # Summary
 
-We discussed some useful research projects that could be done around Qi such as proofs of correctness of compiler transformations, looked at some examples of syntactically "splicing" cases into conditional expressions, and also some previews of adding visualizations to flows (already implemented for [Actor Basic](https://gitlab.com/racketeer/actor-basic-example)). We resumed working on deforestation and completed the incorporation of `foldr` as a fusable stream terminator and saw good performance. In general, we expect that longer streams will increasingly benefit from deforestation. We also found a problem where the deforestation optimization is being applied in a case where it shouldn't be.
+We discussed some useful research projects that could be done around Qi such as proofs of correctness of compiler transformations, and resumed working on deforestation and completed the incorporation of `foldr` as a fusable stream terminator and saw good performance. In general, we expect that longer streams will increasingly benefit from deforestation. We also found a problem where the deforestation optimization is being applied in a case where it shouldn't be. We also looked at some examples of syntactically "splicing" cases into conditional expressions, and also some previews of adding visualizations to flows (already implemented for [Actor Basic](https://gitlab.com/racketeer/actor-basic-example)).
 
 # Background
 
@@ -167,7 +167,7 @@ The reference compiler for the most part is simply the one derived from what's i
 
 The optimizing compiler is the one currently being developed on the `lets-write-a-qi-compiler` branch. We need to ensure that transformations we perform preserve the reference semantics. Currently, the only safeguard we have here is unit tests, but unit tests are something like sanity checks with regard to correctness, rather than proof. [Ben has also talked about the need for proofs](https://github.com/drym-org/qi/issues/77) before. Some tools that might be relevant here are Coq, Rosette and Redex.
 
-It will likely be simplest to prove results in terms of expressions in their reduced QNF representations as they would be compiled by the two compilers.
+It will likely be simplest to prove results in terms of expressions in their reduced QNF representations as they would be compiled by the two compilers. Such results could include, for example, proofs of (1) correctness of individual rewrite rules, and (2) termination of sequences of rewrite rules.
 
 # Eager beaver deforestation!
 
