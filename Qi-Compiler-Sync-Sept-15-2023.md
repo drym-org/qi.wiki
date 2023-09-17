@@ -6,7 +6,7 @@
 
 # Summary
 
-We discussed some useful research projects that could be done around Qi such as proofs of correctness of compiler transformations, and resumed working on deforestation and completed the incorporation of `foldr` as a fusable stream terminator and saw good performance. In general, we expect that longer streams will increasingly benefit from deforestation. We also found a problem where the deforestation optimization is being applied in a case where it shouldn't be. We also looked at some examples of syntactically "splicing" cases into conditional expressions, and also some previews of adding visualizations to flows (already implemented for [Actor Basic](https://gitlab.com/racketeer/actor-basic-example)).
+We discussed some useful research projects that could be done around Qi such as proofs of correctness of compiler transformations, and resumed working on deforestation and completed the incorporation of `foldr` as a fusable stream terminator and saw good performance. In general, we expect that the longer the stream, the greater will be the benefit from deforestation. We also found a problem where the deforestation optimization is being applied in a case where it shouldn't be. We also looked at some examples of syntactically "splicing" cases into conditional expressions, and also some previews of adding visualizations to flows (already implemented for [Actor Basic](https://gitlab.com/racketeer/actor-basic-example)).
 
 # Background
 
