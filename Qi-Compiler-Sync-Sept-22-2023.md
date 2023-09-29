@@ -303,6 +303,8 @@ There was a broad sentiment expressed that Qi makes it easy for interested parti
 (Some of these are carried over from last time)
 
 - Improve the normalization pass to only apply [threading identities](https://docs.racket-lang.org/qi/Principles_of_Qi.html#%28part._.Identities%29) when the chiralities of the components match.
+- Validate that optimization passes can prematurely terminate if they don't return false when they don't transform the input (and then fix it).
+- Contact other people working on compilers (e.g. LLVM, Racket/Chez) to get an idea of best practices on testing optimizations.
 - Implement streams for the other list operations described in St-Amour's writeup (i.e. `unfoldr` `map` `filter` `foldl` `zip` `average` `upto`). Note: implementing `average` might benefit from having "multi-valued CPS" for deforestation.
 - Write unit tests for more compiler rewrite rules.
 - Find a way to reliably detect list-like operations on values.
