@@ -1,5 +1,6 @@
 # Qi Compiler
 
+* [[Sept 29 2023 (Start Somewhere, and then, Continue)|Qi Compiler Sync Sept 29 2023]]
 * [[Sept 22 2023 (Threading a Needle in a Haystack)|Qi Compiler Sync Sept 22 2023]]
 * [[Sept 15 2023 (A Long Stream is Not Easily Exhausted)|Qi Compiler Sync Sept 15 2023]]
 * [[Sept 8 2023 (Implementing More Fusable Streams)|Qi Compiler Sync Sept 8 2023]]
