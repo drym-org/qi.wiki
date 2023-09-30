@@ -82,7 +82,7 @@ We copy-pasted the implementation of matching the `foldr` pattern, changing it t
 
 ... comparing it with St-Amour's implementation. We realized that St-Amour's implementation assumes Haskell's order of arguments (`bab`) instead of Racket's (`abb`). We made the necessary changes to attempt to get it to work.
 
-Initially, this wasn't being matched at all, and the tests were passing even when the implementation was wrong (since it would just fall through to being handled as Racket's built-in `foldl`). For some reason, the syntax pattern wasn't matching `foldl` even though we simply changed `foldr` to `foldl` and it had been working correctly for `foldl`.
+Initially, this wasn't being matched at all, and the tests were passing even when the implementation was wrong (since it would just fall through to being handled as Racket's built-in `foldl`). For some reason, the syntax pattern wasn't matching `foldl` even though we simply changed `foldr` to `foldl` and it had been working correctly for `foldr`.
 
 ## IDE Support for Compilation Passes
 
