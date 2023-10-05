@@ -219,6 +219,7 @@ It would also be desirable to support multiple _output_ values, in order to be a
 - Review other core Qi combinators besides `~>` (e.g. `-<`, `==` and `><`, maybe `if` and `pass`) and see whether it would make sense to extend fusion to them.
 - Should Qi provide a `map` utility (overriding the default one) that supports "0 or more" values (as was discussed in the RacketCon talk)?
 - Describe the sequence of compilation for input expressions with the optimizing compiler against the reference compiler, showing cases in which these do not terminate.
+- Design a core continuation form(s?) for Qi, and show how `try` can be implemented in terms of it.
 - Review other bindings cases that we could support next (e.g. selective binding, packing values, and binding exceptions in `try`).
 
 # Attendees
