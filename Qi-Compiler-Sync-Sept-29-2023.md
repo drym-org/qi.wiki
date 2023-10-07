@@ -2,7 +2,7 @@
 
 ***Qi Compiler Sync Sept 29 2023***
 
-**Adjacent meetings:** [[Previous|Qi Compiler Sync Sept 22 2023]] | [[Up|Meeting Notes]] | Next [None]
+**Adjacent meetings:** [[Previous|Qi Compiler Sync Sept 22 2023]] | [[Up|Meeting Notes]] | [[Next|Qi Compiler Sync Oct 6 2023]]
 
 # Summary
 
