@@ -6,7 +6,7 @@
 
 # Summary
 
-We discussed theoretical and practical approaches to testing the Qi compiler, and ways to expose optimization passes to IDE tools for ease of debugging. We also came up with organizing ideas for deforestation, and triaged remaining issues to identify blockers for merging the compiler work into the main branch of development.
+We discussed theoretical and practical approaches to testing the Qi compiler, and ways to expose optimization passes to IDE tools for ease of debugging. We also came up with organizing ideas for deforestation, and triaged remaining issues to identify blockers for merging the initial compiler work into the main branch of development (we're close but we've still a little ways to go!).
 
 # Background
 
