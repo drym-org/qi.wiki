@@ -132,7 +132,7 @@ One would hope so, but sadly, the spectre of Friday the Thirteenth loomed large 
 
 ## There's no escape
 
-We first got distracted by the appearance of `esc` during expansion, which we soon remembered is a rewrite rule in the expander (implemented using `syntax-spec`), to ensure that unadorned function identifiers are rewritten explicitly to a core language form (i.e. `esc`) so that it can be reasoned about unambiguously in the compiler:
+We first got distracted by the appearance of `esc` during expansion, which we soon remembered is a rewrite rule in the expander (implemented using [`syntax-spec`](https://github.com/michaelballantyne/syntax-spec)), to ensure that unadorned function identifiers are rewritten explicitly to a core language form (i.e. `esc`) so that it can be reasoned about unambiguously in the compiler:
 
 ```
 (syntax-spec
@@ -223,7 +223,7 @@ Many of the events that serve to form this tree-structured context of expansion 
 
 Another way could be potentially exposing some of those other macro debugger hooks publicly that are currently private.
 
-Another option could be for `syntax-spec` to provide APIs resembling `define-qi-expansion-step`, maybe "`define-compile-step`", which could manage the generation of events to allow the expander to parse the tree structure of expansion that it does for the regular expansion phase.
+Another option could be for [`syntax-spec`](https://github.com/michaelballantyne/syntax-spec) to provide APIs resembling `define-qi-expansion-step`, maybe "`define-compile-step`", which could manage the generation of events to allow the expander to parse the tree structure of expansion that it does for the regular expansion phase.
 
 # Next Steps
 
