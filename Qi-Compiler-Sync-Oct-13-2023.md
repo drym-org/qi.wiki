@@ -12,7 +12,7 @@ We succeeded at integrating Dominik's proof-of-concept providing visibility into
 
 # Background
 
-Last time, we discussed issues in debugging and testing the Qi compiler, and came up with the classification of deforestation optimization in terms of stream producers, transformers and consumers. In the interim, Dominik wrote a proof of concept showing how expansion events can be used to expose syntactic transformations to the macro stepper. This time, we started to integrate this into the compiler.
+Last time, we discussed issues in debugging and testing the Qi compiler, and came up with the classification of the deforestation optimization in terms of stream producers, transformers and consumers. In the interim, Dominik wrote a proof of concept showing how expansion events can be used to expose syntactic transformations to the macro stepper. This time, we started to integrate this into the compiler.
 
 # Seeing the Unseen
 
