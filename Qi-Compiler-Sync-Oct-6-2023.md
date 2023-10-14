@@ -68,8 +68,9 @@ We agreed that the following are the blockers that should be completed before we
 
 1. Implementing at least one fusable stream producer.
 2. Supporting multiple input values in fusable streams.
-3. Documenting the new work (both for [users](https://docs.racket-lang.org/qi/index.html) as well as [developers](https://github.com/drym-org/qi/wiki/Developer%27s-Guide)), including the modified [semantic guarantees](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Sept-29-2023#semantic-guarantees).
-4. Validating that optimization passes don't prematurely terminate during tree traversal.
+3. Provide good error messages.
+4. Documenting the new work (both for [users](https://docs.racket-lang.org/qi/index.html) as well as [developers](https://github.com/drym-org/qi/wiki/Developer%27s-Guide)), including the modified [semantic guarantees](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Sept-29-2023#semantic-guarantees).
+5. Validating that optimization passes don't prematurely terminate during tree traversal.
 
 We agreed that [adding continuations as a new core form(s)](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Sept-29-2023#continuations-as-a-core-form) is not a requirement for release since it could get complicated and we don't have a clear usecase in mind yet, besides conceptual simplicity of having a primitive dynamic control mechanism as a core form (instead of `try` which feels more high-level).
 
@@ -78,6 +79,7 @@ We agreed that [adding continuations as a new core form(s)](https://github.com/d
 (Some of these are carried over from last time)
 
 - Attempt to rewrite compiler passes to macros to afford visibility in e.g. the Macro Stepper.
+- Provide good error messages in optimized (e.g. deforested) expressions in terms of source expressions.
 - Validate that optimization passes can prematurely terminate if they don't return false when they don't transform the input (and then fix it).
 - Implement streams for the other list operations described in St-Amour's writeup (i.e. `unfoldr` `zip` `average` `upto`). Note: implementing `average` might benefit from having "multi-valued CPS" for deforestation.
 - Write unit tests for more compiler rewrite rules, as well as end-to-end tests for pairs of input expressions, and sanity tests for the expander.
