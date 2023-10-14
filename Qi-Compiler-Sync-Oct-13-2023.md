@@ -247,4 +247,4 @@ Although we had not originally identified this as being among the [must-haves fo
 
 # Attendees
 
-Dominik, Sid (featuring special appearances by Black and White, Ferdinand, Mummy, Teresa, Tomcat, a deer, a squirrel, and of course, the Spectre of Friday the Thirteenth)
+Dominik, Sid (featuring special appearances by Ben, Black and White, Ferdinand, Mummy, Teresa, Tomcat, a deer, a squirrel, and of course, the Spectre of Friday the Thirteenth)
