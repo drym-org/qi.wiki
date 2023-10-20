@@ -1,5 +1,6 @@
 # Qi Compiler
 
+* [[Oct 20 2023 (Challenges with Multiple Values in Streams)|Qi Compiler Sync Oct 20 2023]]
 * [[Oct 13 2023 (I Once Was Blind but Now I See)|Qi Compiler Sync Oct 13 2023]]
 * [[Oct 6 2023 (Validly Verifying that We're Compiling Correctly)|Qi Compiler Sync Oct 6 2023]]
 * [[Sept 29 2023 (Start Somewhere, and then, Continue)|Qi Compiler Sync Sept 29 2023]]
