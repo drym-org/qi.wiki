@@ -3,7 +3,7 @@ There are a lot of docs on this Wiki, but getting started is easy. Just follow t
 # 1. Clone the Qi repo
 
 ```
-$ git clone git@github.com:countvajhula/qi.git
+$ git clone git@github.com:drym-org/qi.git
 ```
 
 # 2. Install it for development
