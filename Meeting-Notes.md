@@ -1,6 +1,6 @@
 # Qi Compiler
 
-* [[Nov 4 2023 (Deforesting Vindaloo)|Qi Compiler Sync Nov 10 2023]]
+* [[Nov 10 2023 (Deforesting Vindaloo)|Qi Compiler Sync Nov 10 2023]]
 * [[Nov 4 2023 (Literally Causing Problems)|Qi Compiler Sync Nov 4 2023]]
 * [[Oct 20 2023 (Challenges with Multiple Values in Streams)|Qi Compiler Sync Oct 20 2023]]
 * [[Oct 13 2023 (I Once Was Blind but Now I See)|Qi Compiler Sync Oct 13 2023]]
