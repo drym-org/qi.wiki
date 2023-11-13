@@ -60,6 +60,10 @@ Racket also provides a built-in [`procedure-arity`](https://docs.racket-lang.org
 
 Generally, for each compiler pass, we could consider what information a user could conceivably provide that would help us optimize better in that pass. If such information exists, then we could provide corresponding macros to allow users to supply information relevant for that pass (e.g. `define-known-arity` above for the arity pass).
 
+# A stream producer
+
+Dominik completed the `range` stream producer that [we started on last time](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Nov-4-2023#a-stream-producer), handling cases where no arguments, some arguments, and all arguments are presupplied (`range` accepts up to 3 arguments). These arguments needed to be placed at the right positions based on the current [chirality](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Sept-22-2023#chirality-calamity), using either right or left currying, and so he named this "vindaloo" since it's a particularly spicy form of currying.
+
 # More stream consumers
 
 So far we've talked about `foldl` and `foldr` as standard stream consumers. We discussed `car` as another, more simple example (and also, more generally, `take`). Indeed, deforesting this could be accomplished by simply yielding the first value and terminating the iteration there, instead of processing the entire sequence.
