@@ -6,11 +6,11 @@
 
 # Summary
 
-We discussed various aspects of the deforestation optimization, whether there could be ways for users to extend it to custom datatypes.
+We discussed various aspects of the deforestation optimization, and whether there could be ways for users to extend it to custom datatypes.
 
 # Background
 
-We've been working on deforestation for some time now, and the implementation has gotten more nuanced over time. Since last time, Dominik got a prototype of a stream producer (`range`) working. Sam has been working on a data science module and wanted to see if deforestation could be applied there.
+We've been working on deforestation for some time now, and the implementation has gotten more nuanced over time. Since [last time](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Nov-4-2023), Dominik got a prototype of a stream producer (`range`) working. Sam has been working on a data science module and wanted to see if deforestation could be applied there.
 
 # Modular compiler passes
 
@@ -60,7 +60,7 @@ The main entry point to deforestation is the `deforest-rewrite` function. This m
     ...))
 ```
 
-We realized that the latter function could employ a single template (i.e. the first, most general, one) instead of duplicating the patterns in the former function if we ensured that there was _always_ a producer, a series of transformers, and a consumer, which could be accomplished by just annotating with dummy syntax as placeholders if these happen to be absent, and ensuring that the syntax classes supply appropriate values of attributes like `next` that are used in the template.
+We realized that if we ensured that there was _always_ a producer, a series of transformers, and a consumer, then the latter function could employ a single template (i.e. the first, most general, one) instead of duplicating the patterns in the former function. This could be accomplished by just annotating with dummy syntax as placeholders if these components happen to be absent, and ensuring that the syntax classes supply appropriate values of attributes like `next` that are used in the template.
 
 # No "Vegas Style" Error Messages
 
@@ -88,13 +88,13 @@ In a way, this idea is a generalization of things like `define-inline` and `begi
 
 Of course, allowing users to extend the compiler is in one sense nothing unusual. Macros are already effectively a way to do this. However, macros are applied prior to expansion, whereas the "compiler macros" we are talking about here are applied after expansion and in the early stages of compilation. Perhaps it would take the form of a "user" compiler pass that would be performed right after the normalization pass (and before list deforestation, and other passes that we may add in the future).
 
-Yet, it is somewhat limited in that the optimization rules would need to be specified in the normalized Qi core language, and so the user would need to know exactly what the expansion is going to look like. This may be OK in practice, but in principle, it may be vulnerable to regressions over the course of Qi development, since there could be changes in the expander or in normalization that would result in slightly different expansions over time.
+Yet, it is somewhat limited in that the optimization rules would need to be specified in terms of the normalized Qi core language, and so the user would need to know exactly what the expansion is going to look like. This may be OK in practice, but in principle, it may be vulnerable to regressions over the course of Qi development, since there could be changes in the expander or in normalization that would result in slightly different expansions over time.
 
 ## Tower of Languages
 
-Libraries desiring to use the deforestation optimization could provide a tailored implementation for their datatype, but not in the Qi compiler; instead, they would do so in their own compiler at a higher level. This would mean that the library would have a similar architecture to Qi itself (and Racket), that is, a stratified expander and compiler. The target language for this library could either be Qi or Racket. The former would be preferable if the language is flow-like, as it would then benefit from seamless integration with the rest of Qi, including any flow-specific compiler optimizations that Racket would not perform.
+Libraries desiring to use the deforestation optimization could provide a tailored implementation for their datatype, but not in the Qi compiler; instead, they would do so in their own compiler at a higher level. This would mean that the library would have a similar architecture to Qi itself (and Racket), that is, exhibiting a stratified expander and compiler. The target language for this library could either be Qi or Racket. The former would be preferable if the language is flow-like, as it would then benefit from seamless integration with the rest of Qi, including any flow-specific optimizations that Racket would not perform.
 
-This option seems the most robust and flexible. Syntax-spec is under active development (by Michael and others) and has already added functionality to support specific needs that became apparent in the course of work on the Qi compiler. Using it to implement a language on top of Qi which itself sits on top of Racket would be a very interesting success story for language oriented programming and a potentially valuable collaboration between early adopters and syntax-spec authors.
+This option seems the most robust and flexible. [Syntax-spec](https://github.com/michaelballantyne/syntax-spec) is under active development (by Michael and others) and has already added functionality to support specific needs that became apparent in the course of work on the Qi compiler. Using it to implement a language on top of Qi which itself sits on top of Racket would be a very interesting success story for language oriented programming and a potentially valuable collaboration between early adopters and syntax-spec authors.
 
 ## Assessment
 
@@ -102,7 +102,7 @@ While the "tower of languages" approach seems to be the best one, it does not ne
 
 # Other Compiler Hooks
 
-In the past, we've talked about an "arity" compiler pass, where we could maintain a table of known arities for built-in Racket functions and then annotate source expressions with this known arity so that arity-optimized versions of user code could be used instead of implementations assuming arbitrary arity (e.g. requiring packing values into a list via a "rest args" parameter).
+In the past, we've talked about an ["arity" compiler pass](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Aug-12-2022#optimizations), where we could maintain a table of known arities for built-in Racket functions and then annotate source expressions with this known arity so that arity-optimized versions of user code could be used instead of implementations assuming arbitrary arity (e.g. requiring packing values into a list via a "rest args" parameter).
 
 We discussed this time the possibility of allowing such an arity pass to be user-extensible, essentially by providing another kind of "compiler macro" like this:
 
@@ -110,22 +110,28 @@ We discussed this time the possibility of allowing such an arity pass to be user
 (define-known-arity my-function 3)
 ```
 
+Racket also provides a built-in [`procedure-arity`](https://docs.racket-lang.org/reference/procedures.html#%28def._%28%28quote._~23~25kernel%29._procedure-arity%29%29) function, but it may be that this can only operate on resolved identifiers rather than syntax. So it may be necessary to have a `define-known-arity` macro to allow us to have this information at compile time.
+
+## Designing the Compiler with Extensibility in Mind
+
+Generally, for each compiler pass, we could consider what information a user could conceivably provide that would help us optimize better in that pass. If such information exists, then we could provide corresponding macros to allow users to supply information relevant for that pass (e.g. `define-known-arity` above for the arity pass).
+
 # More stream consumers
 
 So far we've talked about `foldl` and `foldr` as standard stream consumers. We discussed `car` as another, more simple example (and also, more generally, `take`). Indeed, deforesting this could be accomplished by simply yielding the first value and terminating the iteration there, instead of processing the entire sequence.
 
 ## Novel implications for effects
 
-In the past we've said that Qi will not preserve guarantees on order of side effects, since it will assume that flows are pur (i.e. free of side effects). If a side effect is desired, it should be accomplished at the Qi level using `effect` (e.g. `(~> (effect displayln sqr) add1))`) and not hidden within a flow implementation.
+In the past we've said that Qi will not preserve guarantees on order of side effects, since it will assume that flows are pure (i.e. free of side effects). If a side effect is desired, it should be accomplished at the Qi level using `effect` (e.g. `(~> (effect displayln sqr) add1))`) and not hidden within a flow implementation.
 
 But so far, we have observed that despite this declaration regarding side effects, we still provide [a _sensible_ order of effects](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Sept-29-2023#semantic-guarantees). That changes with something like `car`, however, since in this case, we are not just exhibiting a different order of effects but in fact truncate some of those effects. Side effects of operations done on subsequent elements of the sequence would not be performed at all, rather than merely in a different order.
 
-Our guarantees are effectively boil down to:
+Our guarantees effectively boil down to:
 
 1. The effects will either be done in a different order.
 2. Or only a subset of them will be done.
 
-We still consider this "sensible" from Qi's perspective, since we do not ever produce _different_ effects than what the user intended, which we could consider a true semantic deviation from our perspective.
+We still consider this "sensible" from Qi's perspective, since we do not ever produce _different_ effects than what the user intended, which we could consider a true semantic deviation.
 
 # Miscellaneous Discussion
 
