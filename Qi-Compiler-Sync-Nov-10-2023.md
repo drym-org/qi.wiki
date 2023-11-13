@@ -12,62 +12,6 @@ We discussed various aspects of the deforestation optimization, and whether ther
 
 We've been working on deforestation for some time now, and the implementation has gotten more nuanced over time. Since [last time](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Nov-4-2023), Dominik got a prototype of a stream producer (`range`) working. Sam has been working on a data science module and wanted to see if deforestation could be applied there.
 
-# Modular compiler passes
-
-Initially, the deforestation optimization was simply about detecting "fusable" list operations and then applying stream fusion. But now there is a lot more nuance, with distinct handling of stream [producers, transformers, and consumers](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Oct-6-2023#producers-transformers-and-consumers), and specialized applicability of the optimization in only certain cases to avoid [complexities with multiple values](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Oct-20-2023#challenges-with-multiple-values-in-streams) (at least initially). Currently, all the deforestation code is in the main `compiler.rkt` module, along with the code for the normalization pass (the only other pass, at the moment).
-
-We felt that it made sense to extract all deforestation-related code to a distinct module. This would also include the actual target code in the `impl.rkt` ("implementation") module. It will likely make sense to also handle other compiler passes in this modular way, regardless of the complexity of the actual optimization.
-
-## Avoiding duplication in patterns and templates
-
-The main entry point to deforestation is the `deforest-rewrite` function. This matches patterns in the input syntax and dispatches to `generate-fused-operation` to produce the appropriate template based on the presence of producers, transformers, and consumers. The latter function matches the annotated syntax and produces the appropriate optimized code.
-
-```
-(define (deforest-rewrite stx)
-  (syntax-parse stx
-    [((~datum thread) _0:non-fusable ...
-                      p:fusable-stream-producer
-                      f:fusable-stream-transformer ...+
-                      g:fusable-stream-consumer
-                      _1 ...)
-     #:with fused (generate-fused-operation (syntax->list #'(p f ... g)))
-     #'(thread _0 ... fused _1 ...)]
-    [((~datum thread) _0:non-fusable ...
-                      p:fusable-stream-producer
-                      g:fusable-stream-consumer
-                      _1 ...)
-     #:with fused (generate-fused-operation (syntax->list #'(p g)))
-     #'(thread _0 ... fused _1 ...)]
-    ...))
-```
-
-```
-(define (generate-fused-operation ops)
-  (syntax-parse (reverse ops)
-    [(g:fusable-stream-consumer
-      op:fusable-stream-transformer ...
-      p:fusable-stream-producer)
-     #`(esc (λ args
-              ((#,@#'g.end
-                (inline-compose1 [op.next op.f] ...
-                                 p.next))
-               (apply p.prepare args))))]
-    [(g:fusable-stream-consumer
-      p:fusable-stream-producer)
-     #`(esc (λ args
-              ((#,@#'g.end p.next)
-               (apply p.prepare args))))]
-    ...))
-```
-
-We realized that if we ensured that there was _always_ a producer, a series of transformers, and a consumer, then the latter function could employ a single template (i.e. the first, most general, one) instead of duplicating the patterns in the former function. This could be accomplished by just annotating with dummy syntax as placeholders if these components happen to be absent, and ensuring that the syntax classes supply appropriate values of attributes like `next` that are used in the template.
-
-# No "Vegas Style" Error Messages
-
-One of the big concerns that had been raised early on in the compiler work is that rewriting user code runs the risk of obscuring errors by translating them to a different (optimized) implementation that the user isn't familiar with. Without additional care on our part, this transformation could lose that source context making the resulting error messages inscrutable. In particular, we'd like the errors reported by the implementation to connect to the source context rather than stay in the target context. Unlike proverbial Vegas, what happens in the target implementation should not stay in the target implementation.
-
-Currently, with the refactoring to have a `prepare` step in all stream producers, it should be possible to employ a simple contract in this implementation function that would report the appropriate errors, but naively, this would implicate the target context rather than the source context. We will need to investigate whether there would be a way to pass the source syntax down to the implementation function so that the error can indicate it, and, if we use contracts, whether they support a way to specify the error context.
-
 # Deforestation for bespoke datatypes?
 
 The current implementation of deforestation operates specifically on lists. But the idea behind it applies much more generally -- for instance, vectors or other simple collections have analogous semantics to lists in this regard. A more specialized example could be a bitmap, where a series of graphical transformations are applied that may result in the redundant construction of a series of bitmaps instead of just one bitmap. Likewise, the `dataframe` is a popular datatype used in data science applications, a kind of multi-dimensional array that supports any number of independent ways of indexing into that data. Some time ago, Hazel, author of the [Sawzall library](https://github.com/ralsei/sawzall), had expressed that fresh construction of dataframes at each step of a data pipeline represented a major performance bottleneck for that library.
@@ -132,6 +76,62 @@ Our guarantees effectively boil down to:
 2. Or only a subset of them will be done.
 
 We still consider this "sensible" from Qi's perspective, since we do not ever produce _different_ effects than what the user intended, which we could consider a true semantic deviation.
+
+# Modular compiler passes
+
+Initially, the deforestation optimization was simply about detecting "fusable" list operations and then applying stream fusion. But now there is a lot more nuance, with distinct handling of stream [producers, transformers, and consumers](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Oct-6-2023#producers-transformers-and-consumers), and specialized applicability of the optimization in only certain cases to avoid [complexities with multiple values](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Oct-20-2023#challenges-with-multiple-values-in-streams) (at least initially). Currently, all the deforestation code is in the main `compiler.rkt` module, along with the code for the normalization pass (the only other pass, at the moment).
+
+We felt that it made sense to extract all deforestation-related code to a distinct module. This would also include the actual target code in the `impl.rkt` ("implementation") module. It will likely make sense to also handle other compiler passes in this modular way, regardless of the complexity of the actual optimization.
+
+## Avoiding duplication in patterns and templates
+
+The main entry point to deforestation is the `deforest-rewrite` function. This matches patterns in the input syntax and dispatches to `generate-fused-operation` to produce the appropriate template based on the presence of producers, transformers, and consumers. The latter function matches the annotated syntax and produces the appropriate optimized code.
+
+```
+(define (deforest-rewrite stx)
+  (syntax-parse stx
+    [((~datum thread) _0:non-fusable ...
+                      p:fusable-stream-producer
+                      f:fusable-stream-transformer ...+
+                      g:fusable-stream-consumer
+                      _1 ...)
+     #:with fused (generate-fused-operation (syntax->list #'(p f ... g)))
+     #'(thread _0 ... fused _1 ...)]
+    [((~datum thread) _0:non-fusable ...
+                      p:fusable-stream-producer
+                      g:fusable-stream-consumer
+                      _1 ...)
+     #:with fused (generate-fused-operation (syntax->list #'(p g)))
+     #'(thread _0 ... fused _1 ...)]
+    ...))
+```
+
+```
+(define (generate-fused-operation ops)
+  (syntax-parse (reverse ops)
+    [(g:fusable-stream-consumer
+      op:fusable-stream-transformer ...
+      p:fusable-stream-producer)
+     #`(esc (λ args
+              ((#,@#'g.end
+                (inline-compose1 [op.next op.f] ...
+                                 p.next))
+               (apply p.prepare args))))]
+    [(g:fusable-stream-consumer
+      p:fusable-stream-producer)
+     #`(esc (λ args
+              ((#,@#'g.end p.next)
+               (apply p.prepare args))))]
+    ...))
+```
+
+We realized that if we ensured that there was _always_ a producer, a series of transformers, and a consumer, then the latter function could employ a single template (i.e. the first, most general, one) instead of duplicating the patterns in the former function. This could be accomplished by just annotating with dummy syntax as placeholders if these components happen to be absent, and ensuring that the syntax classes supply appropriate values of attributes like `next` that are used in the template.
+
+# No "Vegas Style" Error Messages
+
+One of the big concerns that had been raised early on in the compiler work is that rewriting user code runs the risk of obscuring errors by translating them to a different (optimized) implementation that the user isn't familiar with. Without additional care on our part, this transformation could lose that source context making the resulting error messages inscrutable. In particular, we'd like the errors reported by the implementation to connect to the source context rather than stay in the target context. Unlike proverbial Vegas, what happens in the target implementation should not stay in the target implementation.
+
+Currently, with the refactoring to have a `prepare` step in all stream producers, it should be possible to employ a simple contract in this implementation function that would report the appropriate errors, but naively, this would implicate the target context rather than the source context. We will need to investigate whether there would be a way to pass the source syntax down to the implementation function so that the error can indicate it, and, if we use contracts, whether they support a way to specify the error context.
 
 # Miscellaneous Discussion
 
