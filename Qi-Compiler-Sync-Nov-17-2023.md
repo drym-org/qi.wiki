@@ -172,6 +172,8 @@ This "check f(a) == f(b)" approach can't always be applied (e.g. we can't use it
 
 # Taking Stock for Release
 
+At RacketCon, [we announced](https://youtu.be/-xnppM6GG9Q?si=OEoQqmErIGjMhp7h) that we plan to release the compiler work "before Christmas." Matthew pointed out that we didn't say _which_ Christmas, so we still have an out 😂. Right now, it doesn't look impossible, but it's also going to be tight!
+
 We reviewed what remains to be done [before we can merge the compiler work into main branch](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Oct-6-2023#on-the-road-to-main-branch), and agreed that these were the remaining items:
 
 1. Provide good error messages.
