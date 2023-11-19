@@ -16,6 +16,10 @@ Last time, we talked about modularizing compiler passes and extending deforestat
 
 Dominik showed off some new developments in the [Racket Roguelike Library](https://joe.cz/rrll/index.html) where you can switch between 2D and 3D representations of a common underlying and dynamic maze representation. The maze is "filled with flow-oriented actors" including doors, keys, and the player themselves, and all of the evolution of play is accomplished with no mutable state by using Actor Basic, a flow oriented language similar to Qi with special support for continuations.
 
+<div align="center">
+  <img src="https://github.com/drym-org/qi/assets/401668/15d90b62-2c6b-47c0-9e9b-7749960734fe" width=50%>
+</div>
+
 We discussed some aspects of Actor Basic's implementation of continuations for consideration in the design of [continuations that may be added to Qi](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Sept-29-2023).
 
 We also observed that AB's implementation of "actors" as functions instead of objects was a simple and elegant approach (reminds a little bit of [this old koan](http://people.csail.mit.edu/gregs/ll1-discuss-archive-html/msg03277.html)).
