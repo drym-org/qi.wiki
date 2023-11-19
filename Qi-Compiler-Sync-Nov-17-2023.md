@@ -6,29 +6,29 @@
 
 # Summary
 
-Dominik gave a demo of new developments in the Racket Roguelike Library (RRLL) in the opening act. Brad then gave an overview of a "delayed evaluation" alternative to deforestation that he used for arrays in SRFI 231. We then went over our current deforestation implementation and reviewed some recent changes, including refactorings, benchmarks, and tests, before taking stock of outstanding items for release.
+Dominik [the Racketeer](https://gitlab.com/racketeer/) gave a demo of new developments in the Racket Roguelike Library (RRLL) in the opening act. After that, Brad [the Gambiteer](https://github.com/gambiteer) gave an overview of a "delayed evaluation" alternative to deforestation that he used for arrays in SRFI 231. We then went over our current deforestation implementation and reviewed some recent changes, including refactorings, benchmarks, and tests, before taking stock of outstanding items for release.
 
 # Background
 
-Last time, we talked about modularizing compiler passes and extending deforestation to `car`.
+Last time, we talked about modularizing compiler passes and extending deforestation to `car`, and writing more benchmarks (among other things). We worked on these in the interim and made progress.
 
-# Flow-Oriented Actors
+# Flow-oriented Actors
 
 Dominik showed off some new developments in the [Racket Roguelike Library](https://joe.cz/rrll/index.html) where you can switch between 2D and 3D representations of a common underlying and dynamic maze representation. The maze is "filled with flow-oriented actors" including doors, keys, and the player themselves, and all of the evolution of play is accomplished with no mutable state by using Actor Basic, a flow oriented language similar to Qi with special support for continuations.
 
-We discussed some aspects of Actor Basic's implementation of continuations to consider in the design of continuations that may be added in Qi.
+We discussed some aspects of Actor Basic's implementation of continuations for consideration in the design of [continuations that may be added to Qi](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Sept-29-2023).
 
 We also observed that AB's implementation of "actors" as functions instead of objects was a simple and elegant approach (reminds a little bit of [this old koan](http://people.csail.mit.edu/gregs/ll1-discuss-archive-html/msg03277.html)).
+
+Fueling ["reptilian" conspiracy theories](https://en.wikipedia.org/wiki/Reptilian_conspiracy_theory), Dominik let slip at one point that the method for achieving the 3D effects in a 2D rasterization in RRLL "[...] is a bit confusing to the human mind."
 
 Some of us were also privately wondering if RRLL could be combined with an earlier demo Dominik had shown that included "walkers" guided by various algorithms, to create a 3D version of Pacman, realizing the dream of [3-Demon](https://www.mobygames.com/game/832/3-demon/).
 
 # Generalized Arrays
 
-Brad gave an overview of SRFI 231 which is about a general "array mechanism for Scheme." The way that this mechanism only computes results on demand has some parallels to our current implementation of deforestation, and it's possible there are some ideas there that can be adopted.
+Brad gave an overview of [SRFI 231](https://srfi.schemers.org/srfi-231/srfi-231.html) which is about a general "array mechanism for Scheme." The way that this mechanism "doesn't compute subvolumes until they are needed" has some parallels to our current implementation of deforestation, and it's possible there are some ideas there that can be adopted.
 
-The general idea of this SRFI seems to be about the generalized "array mechanism," designed such that we "don't compute subvolumes until they are needed."
-
-Some ways in which this is accomplished include distinguishing "specification" of operations to be performed from the actual doing of them.
+Some ways in which this as-needed computation is accomplished include distinguishing "specification" of operations to be performed from the actual doing of them.
 
 ## Specification
 
@@ -46,9 +46,7 @@ These are things like ordering, permuting, slicing. These are accomplished not b
 
 ## Action
 
-These are things like copying and folding over arrays, or converting them to a different type, which need to be performed immediately.
-
-These check certain properties on the operations to be undertaken where each such property implies a way to perform the computation that is efficient.
+These are things like copying and folding over arrays, or converting them to a different type, which need to be performed immediately. At the time when these are undertaken, they look for certain properties on the data and the operations to be performed, where each such property implies a way to perform the computation that is efficient. Among other things, this avoids building intermediate representations of the data, as sequences of operations on elements of the array may be composed in a single step.
 
 ## More
 
@@ -56,21 +54,25 @@ Read the [actual SRFI](https://srfi.schemers.org/srfi-231/srfi-231.html) for the
 
 ## Hidden Arrays?
 
-In the past, we've talked about how it might be worthwhile to invisibly use an array-like data structure internally in the compiler to optimize certain operations, especially those involving multiple values which do not naively perform well when there are large numbers of them involved, as "values" passed between functions in Racket (and Chez Scheme) are intended to model a _small_ number of arguments passed between functions, rather than _collections_.
+In the past, we've talked about how [it might be worthwhile to invisibly use an array-like data structure](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Sept-2-2022#compiler-optimizations) internally in the compiler to optimize certain operations, especially those involving multiple values [which do not naively perform well](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Jan-6-2023) when there are large numbers of them involved, as "values" passed between functions in Racket (and Chez Scheme) are intended to model a _small_ number of arguments passed between functions, rather than _collections_.
 
-Some people have also drawn parallels in the past between Qi and APL, which happens to use (publicly) a multidimensional array data structure as its core data type.
+Some people have also drawn parallels in the past between Qi and [APL](https://en.wikipedia.org/wiki/APL_(programming_language)), which happens to use (publicly) a multidimensional array data structure as its core data type.
 
-So, it's not impossible to imagine that Qi could someday leverage an array data structure to optimize certain patterns, maybe even the dominant "multiple values" pattern. And in that case, this SRFI seems very relevant.
+Another more speculative possibility that we've considered in the past is adding a [new concept of "channels" or "conduits" to Qi](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Mar-10-2023#state-monad), where flows could in a sense happen in parallel dimensions to the main flow. This vague metaphor also suggests an array.
+
+Noah has in the past mentioned that the core model of Qi from a mathematical perspective is a [Cartesian Closed Category](https://en.wikipedia.org/wiki/Cartesian_closed_category), which once again calls to mind an array.
+
+So, it's not hard to imagine that Qi (or a dialect of Qi) could someday leverage an array data structure to optimize certain patterns, maybe even the dominant "multiple values" pattern. And in that case, this SRFI seems very relevant.
 
 Even aside from that, it's possible we can use some general ideas, such as "views" and separating specifications from actions, in other areas of the compiler.
 
 # Business as Usual
 
-We merged a PR that refactors compiler optimizations into modules (just deforestation, for now), and reviewed another that fixes some compiler tests and adds benchmarks.
+We merged [a PR that refactors compiler optimizations into modules](https://github.com/drym-org/qi/pull/114) (just deforestation, for now), and reviewed [another that fixes some compiler tests and adds benchmarks](https://github.com/drym-org/qi/pull/115).
 
 ## Inlining needs encouragement?
 
-Some time ago, we defined all of the functions involved in the deforestation implementation using `define-inline`, and also had, at an earlier stage wrapped them in `begin-encourage-inline`. It had been our assumption that the latter was a safer and more gentle compiler hint, while the former would always cause inlining, which should be done with care as it [could make performance worse](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Nov-10-2023#define-inline-considered-harmful) in some cases.
+[Some time ago](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Aug-11-2023#continuation-passing-style), we defined all of the functions involved in the deforestation implementation using `define-inline`, and also had at an earlier stage wrapped them in `begin-encourage-inline`. It had been our assumption that the latter was a safer and more gentle compiler hint, while the former would always cause inlining, which should be done with care as it [could make performance worse](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Nov-10-2023#define-inline-considered-harmful) in some cases.
 
 This lingering redundancy in the implementation was pointed out on Discord recently and so we removed `begin-encourage-inline` at the time. But running benchmarks now showed that performance of Qi was on par with Racket, where formerly it had been much faster.
 
@@ -141,7 +143,7 @@ The reason is, doing so causes _deforestation to begin at an earlier stage_ than
 
 ## Avoid conflating testing and benchmarking
 
-In the past we've talked about good ways to test the compiler, and there were many good suggestions from the community. This time, with the release being within sight, we discussed returning to this aspect and more clearly distinguishing the scope of benchmarking and testing. For instance, one of our benchmarks was written this way:
+[In the past](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Oct-6-2023#practical-testing-approaches) we've looked for good ways to test the compiler, and there were [many good suggestions from the community](https://racket.discourse.group/t/best-practices-for-testing-compiler-optimizations/2369). This time, with the release being within sight, we discussed returning to this aspect and more clearly distinguishing the scope of benchmarking and testing. For instance, one of our benchmarks was written this way:
 
 ```
 (define-flow filter-map
@@ -158,18 +160,39 @@ In the past we've talked about good ways to test the compiler, and there were ma
        (map sqr)))
 ```
 
-And agreed that the simplification of `(~>> f (~>> g h))` to `(~>> f g h)` should be a concern of a unit test for the normalization pass of the compiler.
+... and agreed that the simplification of `(~>> f (~>> g h))` to `(~>> f g h)` should be a concern of a unit test for the normalization pass of the compiler.
 
-Additionally, we noted that while our unit tests for the deforestation compiler pass are fairly complicated and necessarily involve specifics of expansion and also of the deforestation implementation, that for the normalization pass, we could instead use the strategy suggested by community members in a Discourse thread some time ago, of independently compiling two input expressions and simply verifying that they compile to the same thing (without worrying about what that is).
+Additionally, we noted that while our unit tests for the deforestation compiler pass are fairly complicated and necessarily involve specifics of expansion and also of the deforestation implementation, that for the normalization pass, we could instead use the strategy suggested by community members in that Discourse thread, of independently compiling two input expressions and simply verifying that they compile to the same thing (without worrying about what that is).
 
 This "check f(a) == f(b)" approach can't always be applied (e.g. we can't use it for deforestation), but it's a simple and useful technique where applicable (like in normalization).
 
-## Taking Stock for Release
+# Taking Stock for Release
 
 We reviewed what remains to be done [before we can merge the compiler work into main branch](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Oct-6-2023#on-the-road-to-main-branch), and agreed that these were the remaining items:
 
 1. Provide good error messages.
-2. Documentation.
+2. Tests and benchmarks
+3. Documentation.
+
+For (1), some combination of contracts and ad hoc runtime checks seems necessary, likely with some way to pass in the input syntax into the implementation functions.
+
+# Looking beyond release
+
+This release isn't about writing a perfect compiler and leaving nothing unoptimized. It's just about proving that useful optimizations are possible, and we are pretty close on that. There are already a lot of possibilities for optimization that we aren't yet going to act on, and many other avenues of exploration that have become apparent that we're leaving for later (such as most of the "next steps" enumerated below!). But we talked about some of these things.
+
+## No accidental side effects
+
+We agreed that Qi's "no accidental side effects" policy is huge as far as potential for optimizations are concerned, and opens up a lot of doors, starting with the recent suggestion to deforest `car`, and including much of `racket/list` (e.g. `first`, `second`, `take`, `index-of`, `member`, ... anything that can be considered a "consumer").
+
+## apply and fold?
+
+We may be able to rewrite `(apply f ...)` where `f` is known to be variadic (e.g. `+`), to a fold, to avoid an intermediate list construction at the penultimate step.
+
+## Deforesting values
+
+The original idea with deforestation was to apply it to pure values (rather than lists), especially as that has proven to be inefficient for large numbers of values. Although we have been focusing on lists, it is possible that there will be cases of use of values that we can identify as "list-like" and then rewrite those expressions to use lists so that they are picked up by our existing implementation of deforestation for lists.
+
+One big aspect of writing a compiler (among others) is building an arsenal of underlying general-purpose optimizations, and then transforming surface code into forms that would be picked up by them.
 
 # Next Steps
 
@@ -182,7 +205,7 @@ We reviewed what remains to be done [before we can merge the compiler work into 
 - Continue to integrate macroexpansion events into compiler rewrite rules to afford visibility in e.g. the Macro Stepper.
 - Provide good error messages in optimized (e.g. deforested) expressions in terms of source expressions.
 - Validate that optimization passes can prematurely terminate if they don't return false when they don't transform the input (and then fix it).
-- Implement streams for the other list operations described in St-Amour's writeup (i.e. `unfoldr` `zip` `average` `upto`). Note: implementing `average` might benefit from having "multi-valued CPS" for deforestation.
+- Implement streams for the other list operations described in St-Amour's writeup (i.e. `unfoldr` `zip` `average`). Note: implementing `average` might benefit from having "multi-valued CPS" for deforestation.
 - Write unit tests for more compiler rewrite rules, as well as end-to-end tests for pairs of input expressions, and sanity tests for the expander.
 - Find a way to reliably detect list-like operations on values.
 - Rewrite these list-like operations to list-based functional pipelines, e.g. `(~> (-< (>< f) (>< g)) ...)`
