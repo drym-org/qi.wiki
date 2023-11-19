@@ -184,7 +184,7 @@ For (1), some combination of contracts and ad hoc runtime checks seems necessary
 
 # Looking beyond release
 
-This release isn't about writing a perfect compiler and leaving nothing unoptimized. It's just about proving that useful optimizations are possible, and we are pretty close on that. There are already a lot of possibilities for optimization that we aren't yet going to act on, and many other avenues of exploration that have become apparent that we're leaving for later (such as most of the "next steps" enumerated below!). But we talked about some of these things.
+This release isn't about writing a perfect compiler and leaving nothing unoptimized. It's just about proving that useful optimizations are possible, and we are pretty close on that (although a lot of testing and review remains to be done). There are already a lot of possibilities for optimization that we aren't yet going to act on, and many other avenues of exploration that have become apparent that we're leaving for later (such as most of the "next steps" enumerated below!). But we talked about some of these things.
 
 ## No accidental side effects
 
