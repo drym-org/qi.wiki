@@ -65,7 +65,7 @@ This could potentially be made into an explicit use of the core language by rewr
 (~> () (range 10 __) (filter odd? __) (map sqr __) (foldl + 0 __))
 ```
 
-... and then handle it via "vindaloo"-style currying that we already use for handling (implicit) chirality as well as in our current code-generation step (i.e. the `qi0->racket` macro) for the blanket template.
+... and then handle it via ["vindaloo"-style currying](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Nov-10-2023#a-stream-producer) that we already use for handling (implicit) chirality as well as in our current code-generation step (i.e. the `qi0->racket` macro) for the blanket template.
 
 ## Combinatorial explosion
 
