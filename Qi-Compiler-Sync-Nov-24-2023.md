@@ -225,6 +225,10 @@ We haven't been especially satisfied with (3), since for one thing, any minor ch
 
 To address this, we agreed that we could modify the tests in (3) to instead simply assert _whether_ a rule has been applied, using whatever abstract predicate we define, as (1) and (2) already validate _correctness_. This also feels a bit hacky, since the predicate must be fairly specialized to the expected target expression (and indeed, in its current implementation, it converts the expression to a string and checks for the presence of the word "cstream" to validate that deforestation was applied), but it at least addresses both of the issues we identified with the approach, and feels no more hacky than the approach already did.
 
+# More encouragement to inline
+
+Last week we noted that function definitions needed some extra encouragement to be properly inlined by the Chez Scheme compiler, but we didn't know why. Reader `usao` [suggested an explanation on Discourse](https://racket.discourse.group/t/todays-qi-meeting-notes/2323/18?u=countvajhula), that it may have something to do with the fact that we are using higher-order functions in our implementation, i.e. employing variables that refer to functions. They also suggested a possible addition to Racket to provide a stronger inlining form like `define-inline` that does inline references and in addition also supports inlining `case-lambda`.
+
 # Altering the flow of the Sun with Qi
 
 It's starting to get cold up here in the Northern hemisphere, and we felt that we should appease the Sun by releasing the compiler work before December 22 (to pick a date at random[1]), to convince it to flow back in our direction. We identified these items remaining to be addressed for release:
