@@ -121,7 +121,7 @@ There seems to be increasing evidence that being able to extend the compiler at 
 
 # Errors in the Source Code
 
-We've talked before about how an important concern with writing an optimizing compiler, which rewrites user code to something totally different, is producing good error messages in terms of the "source" code rather than the target code (aside from working on compilers, we perhaps take the term "source code" for granted!).
+[We've talked before](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Nov-10-2023#no-vegas-style-error-messages) about how an important concern with writing an optimizing compiler, which rewrites user code to something totally different, is producing good error messages in terms of the "source" code rather than the target code (aside from working on compilers, we perhaps take the term "source code" for granted!).
 
 Indeed, we do see this problem manifest when deforestation is applied.
 
