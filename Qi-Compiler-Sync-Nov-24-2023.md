@@ -234,7 +234,7 @@ It's starting to get cold up here in the Northern hemisphere, and we felt that w
 - Review of normalization for correctness
 - Review of our current ["require latency"](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Sept-23-2022) to see if deforestation has had any impact there
 
-[1] Dec 22 is the solstice, and also happens to be a Friday, i.e. a day on which we're likely to have a Qi meeting :)
+[1] Dec 22 is the solstice, and also happens to be a Friday, i.e. a day on which we're likely to have a Qi meeting 😉
 
 # Next Steps
 
