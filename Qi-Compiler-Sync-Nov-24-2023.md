@@ -227,7 +227,7 @@ To address this, we agreed that we could modify the tests in (3) to instead simp
 
 # More encouragement to inline
 
-Last week we noted that function definitions [needed some extra encouragement](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Nov-17-2023#inlining-needs-encouragement) to be properly inlined by the Chez Scheme compiler, but we didn't know why. Reader Wing Hei Chan (alias `usao`) [suggested an explanation on Discourse](https://racket.discourse.group/t/todays-qi-meeting-notes/2323/18?u=countvajhula), that it may have something to do with the fact that we are using higher-order functions in our implementation, as such variable references may not get inlined. They also suggested a possible addition to Racket to provide a stronger inlining form like `define-inline` that does inline references and in addition also supports inlining `case-lambda`.
+Last week we noted that function definitions [needed some extra encouragement](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Nov-17-2023#inlining-needs-encouragement) to be properly inlined by the Chez Scheme compiler, but we didn't know why. Reader Wing Hei Chan (alias `usao`) [suggested an explanation on Discourse](https://racket.discourse.group/t/todays-qi-meeting-notes/2323/18?u=countvajhula), that it may have something to do with the fact that we are using higher-order functions in our implementation, as those variable references may not get inlined. They also suggested a possible addition to Racket to provide a stronger inlining form like `define-inline` that does inline such references and in addition also supports inlining `case-lambda`.
 
 # Altering the flow of the Sun with Qi
 
