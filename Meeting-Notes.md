@@ -1,5 +1,6 @@
 # Qi Compiler
 
+* [[Nov 24 2023 (A Fine-grained Migraine)|Qi Compiler Sync Nov 24 2023]]
 * [[Nov 17 2023 (Rogue's Gambit)|Qi Compiler Sync Nov 17 2023]]
 * [[Nov 10 2023 (Deforesting Vindaloo)|Qi Compiler Sync Nov 10 2023]]
 * [[Nov 4 2023 (Literally Causing Problems)|Qi Compiler Sync Nov 4 2023]]
