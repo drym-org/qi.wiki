@@ -34,13 +34,13 @@ This tells Racket, "[y]es, please recompile all dependent modules" before runnin
   make test
 ```
 
-### Run tests for a specific module (example - run `make help` or simply `make` for more options)
+### Run tests for a specific module
 
 ```
-  make test-threading
+  make test-flow
 ```
 
-Most commonly, you would want to just run `make test-flow` as that runs the fastest and tests the core language (which is contained in the `flow.rkt` module). You may want to run `make test` only at later stages in development.
+This is just an example, but it is the one you'll most commonly want to use, as it runs the fastest and tests the core language (which is contained in the `flow.rkt` module). You may want to run `make test` only at later stages in development.  For other modules you can test, run `make help` or simply `make` to see all the options.
 
 # Docs Loop
 
