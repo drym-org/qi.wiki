@@ -10,6 +10,22 @@ This "loop" could be employed in most cases while making any changes to the code
   make build
 ```
 
+## Cleaning
+
+Sometimes, you might end up with stale compilation output (e.g. `.zo` files). If these are present, Racket will use them in preference to the corresponding source modules (which may happen to be more up to date). A common symptom of this is getting strange errors that don't make any sense, or errors lingering that you thought you had fixed. To address this, you can "clean" all compile output prior to building again, by using:
+
+```
+  make clean
+```
+
+A faster option could be to do:
+
+```
+  racket -y module-you-are-trying-to-run.rkt
+```
+
+This tells Racket, "[y]es, please recompile all dependent modules" before running this file.
+
 ## Running Tests
 
 ### Run all tests
