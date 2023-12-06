@@ -58,7 +58,7 @@ Here, the context of the error is missing, and even the expected arity of the fu
 
 # Chirality reduction
 
-Recently, we had noted that of the three partial application styles supported by Qi -- implicit chirality, fine templates and blanket templates -- the first, chirality, could be reduced to a use of a blanket template. We felt that doing this as part of expansion would allow the compiler to reason in terms of an explicit core language rather than have to parse "subterranean" properties that are not visible in the surface syntax.
+[Recently, we had noted](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Nov-24-2023#chirality-vs-templates) that of the three partial application styles supported by Qi -- implicit chirality, fine templates and blanket templates -- the first, chirality, could be reduced to a use of a blanket template. We felt that doing this as part of expansion would allow the compiler to reason in terms of an explicit core language rather than have to parse "subterranean" properties that are not visible in the surface syntax.
 
 Reducing it did eliminate one form from the core language (`#%partial-application`) and ended up simplifying deforestation patterns as well.
 
@@ -311,10 +311,10 @@ We tried it to see what would happen right now, and this is what we saw:
 
 ```
 > (~> (-3)
-     (switch
-       [positive? (as v)]
-       [else sqr])
-     (+ v 5))
+      (switch
+        [positive? (as v)]
+        [else sqr])
+      (+ v 5))
 ; v: undefined;
 ;  cannot reference an identifier before its definition
 ```
@@ -350,7 +350,6 @@ While this isn't a regression on any existing functionality on the main branch, 
 - Add additional nonlocal benchmarks to validate all cases optimized by stream fusion (e.g. for `range`).
 - Add test cases for the backwards incompatibility on datum vs literal matching, and review whether there is a way to avoid errors here by favoring the Qi binding space in the expander.
 - Prototype and then propose `map1` for addition to Racket.
-- Add a "long functional pipeline" benchmark.
 - Validate that optimization passes can prematurely terminate if they don't return false when they don't transform the input (and then fix it).
 - Implement streams for the other list operations described in St-Amour's writeup (i.e. `unfoldr` `zip` `average`). Note: implementing `average` might benefit from having "multi-valued CPS" for deforestation.
 - Write unit tests for more compiler rewrite rules, as well as end-to-end tests for pairs of input expressions, and sanity tests for the expander.
