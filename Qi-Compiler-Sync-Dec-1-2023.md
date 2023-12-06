@@ -198,7 +198,7 @@ One odd thing in either case here is that the organization of the test is really
 
 ## Test Coverage
 
-Running `make cover` reports that coverage is now at **72%**! It is currently at **95%** on the main branch. The actual coverage report shows uncovered portions of the code that clearly are covered in our tests, so we're not sure what the issue is. [We are hoping to reach 100% test coverage](https://github.com/drym-org/qi/pull/86) with this release, or at least soon after.
+Running `make cover` reports that coverage is now at **72%**! For comparison, it is currently at **95%** on the main branch. The actual coverage report shows uncovered portions of the code that clearly are covered in our tests, so we're not sure what the issue is. [We are hoping to reach 100% test coverage](https://github.com/drym-org/qi/pull/86) with this release, or at least soon after.
 
 # Generalizing Fusion and Typed Qi
 
