@@ -1,6 +1,6 @@
 The calendar contains events that are relevant for Qi, including community events, meetups, availability of core developers, and adjacent events of interest.
 
-GitHub doesn't support embedding, so the image below is just static and doesn't represent the live state of the calendar. **Please click on it** to be taken directly to the calendar.
+GitHub doesn't support embedding, so the images below are just static and don't represent the live state of the calendar. **Please click on one** to be taken directly to the calendar in your timezone.
 
 # Click me 👇
 
