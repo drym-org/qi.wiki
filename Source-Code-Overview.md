@@ -39,7 +39,7 @@ qi-lib
 └── threading.rkt
 ```
 
-The top level of the folder contains the Racket-level [interface macros](https://docs.racket-lang.org/qi/Language_Interface.html) and any supporting utilities at that level. It also contains `main.rkt` which is the implicit module required when doing `(require qi)`, and `macro.rkt` which contains APIs for writing Qi macros, and `info.rkt` which contains package configuration for Raco.
+The top level of the folder contains the Racket-level [interface macros](https://docs.racket-lang.org/qi/Language_Interface.html) and any supporting utilities for embedding Qi into Racket. `flow.rkt` invokes the expander followed by the compiler to generate target (Racket) code from source (Qi) code. It also contains `main.rkt` which is the implicit module required when doing `(require qi)`, and `macro.rkt` which contains APIs for writing Qi macros, and `info.rkt` which contains package configuration for Raco.
 
 The `flow` folder contains the [Qi language](https://docs.racket-lang.org/qi/Qi_Forms.html) (i.e. not concerned with its embeddings into Racket). Within the `flow` folder, `core` contains the core language, including the compiler (which is responsible for generating Racket code from _core Qi_ expressions), and `extended` includes all of the non-core forms and the expander (which generates core Qi forms from non-core forms). The non-core forms are defined as Qi macros in `extended/forms.rkt`. The expander is implemented using [syntax-spec](https://github.com/michaelballantyne/syntax-spec), which allows us to declare a core-language grammar using a custom syntax, from which it generates the expander for us.
 
