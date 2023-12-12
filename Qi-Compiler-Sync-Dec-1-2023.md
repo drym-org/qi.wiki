@@ -263,7 +263,7 @@ We recently talked about [alternative semantics for flows](https://github.com/dr
 
 Some time ago, Dominik made some improvements to Racket that allowed [ports](https://docs.racket-lang.org/reference/ports.html#%28tech._port%29) to be composed in a similar way to functions. This came up in the discussion and we felt that this kind of composition of ports could underlie yet another dialect of Qi (in addition to the "process," "streaming," and "live" dialects, among others, that have already been catalogued).
 
-This dialect could potentially resemble Unix's shell pipeline implemented within Racket. If it's very similar to this, then we could approximate this today by using Rash, and composing shell operations with Qi flows.
+This dialect could potentially resemble Unix's shell pipeline implemented within Racket. If it's very similar to this, then we could approximate this today by using [Rash](https://github.com/willghatch/racket-rash), and composing shell operations with Qi flows.
 
 But more generally, the idea that even I/O, typically seen as bidirectional, could be composed in a directed, immutable way, is a fascinating prospect (it incidentally reminds me of Madhyamaka philosophy).
 
