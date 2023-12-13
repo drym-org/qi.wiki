@@ -20,6 +20,10 @@ In the interim, some work was merged:
 
 The last time we saw the [Racket RogueLike Library](https://joe.cz/rrll/index.html), Dominik had shown how [flow-oriented actors](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Nov-17-2023#flow-oriented-actors) (implemented in [Actor Basic](https://joe.cz/rrll/RRLL__Actor_Basic.html)) could model a dynamic maze with many distinct (e.g. 2D, 3D) representations without any use of mutable state. He noted this time that the use of continuations in Actor Basic is "sound but sometimes unintuitive." It's something we will need to reckon with when we consider the design of continuations as they might appear in Qi. But in general, Actor Basic is able to make use of them to provide "the simplicity of imperative programming" while retaining the benefits of functional programming. Dominik showed some new additions to RRLL, including monsters (what we had seen long ago as "walkers" in a 2D maze) and fireballs!
 
+<div align="center">
+  <img src="https://github.com/drym-org/qi/assets/401668/f16b760a-e078-43a5-b3bb-6545f2c3e7e9" width=50%>
+</div>
+
 # Compiler Extension Revisited
 
 ## The Leaning Tower of Languages
