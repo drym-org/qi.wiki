@@ -34,7 +34,7 @@ We could imagine constructing a composed macro that includes both languages. The
 
 ## The Bottom Level is Hopeless
 
-A further issue with this approach is that each of the "higher level" languages is expected to produce _Racket_ code which is a use of the macro of the lower-level language. In other words, the lower-level language is _hardcoded_ and cannot be varied.
+A further issue with this approach is that each of the "higher level" languages is expected to produce _Racket_ code which is a use of the macro of the lower-level language, and does not retain any "context" of composition. In other words, the lower-level language is _hardcoded_ and cannot be varied, and it does not get any information about the context of composition that might help the languages cleanly compose.
 
 ## Compiler Macros are Needed?
 
