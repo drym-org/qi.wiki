@@ -1,5 +1,6 @@
 # Qi Compiler
 
+* [[Dec 8 2023 (Diamonds Aren't an Interface Macro's Best Friend)|Qi Compiler Sync Dec 8 2023]]
 * [[Dec 1 2023 (Manic Macromancy)|Qi Compiler Sync Dec 1 2023]]
 * [[Nov 24 2023 (A Fine-grained Migraine)|Qi Compiler Sync Nov 24 2023]]
 * [[Nov 17 2023 (Rogue's Gambit)|Qi Compiler Sync Nov 17 2023]]
