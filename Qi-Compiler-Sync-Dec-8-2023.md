@@ -82,7 +82,7 @@ It could be worthwhile to explore to what extent the expanders and compilers of 
 flow* := (lang-compose~> list:flow dataframe:flow db:flow qi:flow)
 ```
 
-... where the last macro is the standard Qi flow macro, which would expand and compile the standard forms (still to Core Qi, not Racket, as that is done at the level of the entire composition)? Or does Core Qi need to be part of the expanders of each of the languages being composed, so that it is not necessary to have `qi:flow` at the end, as we had it initially? It's likely that the core expander does need to be duplicated here in order to be able to properly "mix" languages, but it would be ideal to be able to avoid that.
+... where the last macro is the standard Qi flow macro, which would expand and compile the standard forms (still to Core Qi, not Racket, as that is done at the level of the entire composition)? Or does Core Qi need to be part of the expanders of each of the languages being composed, so that it is not necessary to have `qi:flow` at the end, as we had it initially? It's likely that the core expander does need to be duplicated here in each of the higher level languages in order to be able to properly "mix" them, but it would be ideal to be able to avoid that somehow.
 
 If we feel this approach is viable, we would need to define precisely how languages could be defined so that they are composable in this way and how for instance `syntax-spec` can enable this kind of composition. The languages would need to usable in standalone form (i.e. performing code generation on their own), as well as in composition (where they should not perform code generation and instead leave it to the composing macro).
 
