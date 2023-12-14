@@ -1,4 +1,4 @@
-There are many things you could do to make collaboration with other developers more convenient. This page documents some options.
+There are many things you could do to make collaboration with other developers more convenient. This page documents some options and conventions.
 
 ### Merging and Rebasing
 
