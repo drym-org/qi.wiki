@@ -6,6 +6,7 @@
 * [[Development Workflows]]
 * [[Collaboration Workflows]]
 * [[Writing Qi Docs]]
+* [[Writing Developer Docs]]
 * [[Making Code Contributions]]
 * [[Creating Libraries for Qi]]
 * [[Measuring Performance]]
