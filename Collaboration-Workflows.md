@@ -7,6 +7,8 @@ Generally speaking, we _rebase away_ from main, and _merge towards_ main. For in
 1. The feature branch will represent the proposed state of the main branch and any would-be issues would be noticed prior to the merge.
 2. It avoids gratuitous complexity in the commit history (three-way merges, etc.) by ensuring that merging only happens in one direction (i.e. towards main).
 
+### Rebasing an Integration Branch
+
 For a large integration branch, it's a good idea to periodically rebase it onto main to minimize conflicts and complexity on the final rebase. This should be done with care, as any in-flight PRs against the integration branch would then not be mergable (without their being rebased). To avoid these issues, these periodic rebases should be done at points when all in-flight work has been integrated into the branch, and collaborators should be notified prior to doing the rebase in case they have any WIP branches that they haven't publicly shared.
 
 ### Git Remotes For Each Collaborator
