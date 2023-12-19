@@ -305,7 +305,7 @@ This is in the implementation of bindings in the compiler, from [an old suggesti
 
 [When we were defining the rules for bindings in Qi](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Mar-10-2023#scoping-models-for-bindings), we considered what would happen in some nonlinear flows, specifically, what should happen if variables were bound in some tines of a tee junction but not in others. We settled on tines binding subsequent peers as well as downstream flows, with subsequent tines shadowing preceding ones.
 
-But what we didn't discuss (or at least, if we did discuss, then we promptly forgot about!) was what should happen in conditional flows like `switch`, which may bind in some cases but not in others. How should downstream references, or even references in peer clauses, behave?
+But what we didn't discuss (or at least, if we did discuss, then we promptly forgot about!) was what should happen in conditional flows like `switch`, which may bind in some cases but not in others. How should downstream references, or even references in peer clauses, behave? [In fact, we did discuss it here: [Declaring Scoping Rules](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Nov-18-2022#declaring-scoping-rules)]
 
 We tried it to see what would happen right now, and this is what we saw:
 
