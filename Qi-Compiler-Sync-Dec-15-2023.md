@@ -221,7 +221,7 @@ We've talked about how having a more granular way to unit test the expander woul
 
 In order to do it with literal matching, we would need an alpha-equivalence predicate for Qi to complement a similar predicate for Racket already provided by Syntax Spec. It's possible that Syntax Spec would be able to infer such a predicate from the core language grammar, but for now we must rely on datum matching.
 
-This is still a great start on testing the expander, as it will be useful to be able to test every link in the process of translating Qi to Racket in a granular way to be able to triangulate any possible issues in the future.
+This is still a great start on testing the expander, as it will be useful to be able to test every link in the process of translating Qi to Racket in a granular way to be able to triangulate any possible issues in the future. Qi already has close to 100% test coverage, but we still would like to have such granular tests, even on code that is already covered, in order to help us develop, debug, and iterate in a precise way.
 
 ## Rich expansion events
 
