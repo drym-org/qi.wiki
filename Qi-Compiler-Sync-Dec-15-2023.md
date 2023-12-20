@@ -6,7 +6,7 @@
 
 # Summary
 
-Michael returned after a semester away, and we took the opportunity to discuss many issues requiring his input. We also discussed a some blockers for the upcoming release planned for next Friday, and resolved most of the issues to our satisfaction, including the "bind and switch" issue regarding binding scope not extending downstream of conditional forms like `switch`. We discussed the need to preserve original syntax through expansion and successive stages of compilation for the purposes of error reporting and assigning "blame" appropriately. We also discussed some performance concerns around the use of contracts in deforestation, ways to unit test the expander, and miscellaneous other smaller items.
+Michael returned after a semester away, and we took the opportunity to discuss many issues requiring his input. We discussed some blockers for the upcoming release planned for next Friday, and resolved most of the issues to our satisfaction, including the "bind and switch" issue regarding binding scope not extending downstream of conditional forms like `switch`. We discussed the need to preserve original syntax through expansion and successive stages of compilation for the purposes of error reporting and assigning "blame" appropriately. We also discussed some performance concerns around the use of contracts in deforestation, ways to unit test the expander, and miscellaneous other smaller items.
 
 # Background
 
