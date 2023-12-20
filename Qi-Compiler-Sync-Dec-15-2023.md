@@ -122,7 +122,7 @@ We considered two values this `origin` property could have:
 
 In the former case, the full stack of expressions is implicit and could be derived by traversing the syntax objects. In the latter, the entire stack would be available without the need for traversal. Both provide the same information but one or the other may prove a more convenient and/or performant basis for APIs.
 
-Although there are definable levels in the transformation of syntax that are commonly of interest -- for instance, surface language, core language, stages of optimized intermediate representations, and target language -- tracking the history of syntax in this way would be generally applicable through the entire process of syntax transformation and not limited to implicating one of these common levels.
+Although there are definable levels in the transformation of syntax that are commonly of interest -- for instance, surface language, core language, stages of optimized intermediate representations, and target language -- tracking the history of syntax in this way would be generally applicable through the entire process of syntax transformation and is not limited to implicating one of these common levels.
 
 ## The Blame Game
 
