@@ -35,5 +35,5 @@ $ git fetch <them>
 to try out their latest changes. If you want to make local changes or contribute to their branch, you could use:
 
 ```
-$ git checkout -b <them>-<branch_name> <them>/<branch_name>
+$ git checkout -b <local_branch_name> <them>/<branch_name>
 ```
