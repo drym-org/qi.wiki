@@ -46,7 +46,7 @@ This time, we first considered what we would like the binding rules to be, and c
 (~> (3)
     (switch [odd? (~> sqr (-< (as v)
                               add1) sub1)])
-    (+ v 5)) ;=> 14
+    (+ v 5)) ;=> (+ 9 v 5), or 23
 ```
 
 ### Downstream reference must be bound in all consequent clauses
