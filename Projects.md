@@ -1,5 +1,3 @@
-# Projects
-
 Qi-adjacent projects currently underway or done in the past.
 
 * [[Let's Write a Qi Compiler!|Qi Compiler]]
