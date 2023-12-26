@@ -6,6 +6,10 @@ Qi-adjacent projects currently underway or done in the past.
 
 Writing an optimizing compiler for Qi.
 
+[Syntax Spec](https://github.com/michaelballantyne/syntax-spec)
+
+A language workbench framework that allows DSLs hosted on Racket (like Qi) to have their own macros and compiler.
+
 * [Frosthaven Manager](https://github.com/benknoble/frosthaven-manager)
 
 A GUI for running Frosthaven scenarios.
