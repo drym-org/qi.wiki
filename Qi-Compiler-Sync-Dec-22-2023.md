@@ -6,7 +6,7 @@
 
 # Summary
 
-We got to the bottom of the ["weird syntax pair bug"](https://github.com/drym-org/qi/pull/86#issuecomment-1865385421) that had been discovered in the last few days which pushed back the release (we had originally planned to release the compiler work today). We considered some ways to fix it and implemented a reasonable short term option.
+We got to the bottom of the ["weird syntax pair bug"](https://github.com/drym-org/qi/pull/86#issuecomment-1865385421) that had been discovered in the last few days which pushed back the release (we had originally planned to release the compiler work today). We considered some ways to fix it and implemented a reasonable short term option. We also discussed a few other things including code coverage and benchmarks.
 
 # Background
 
