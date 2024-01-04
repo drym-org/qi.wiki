@@ -189,7 +189,7 @@ flow. This pattern must also specify all the required attributes.
 Different strategies for testing the compiler are appropriate depending on what you're trying to do.
 
 - Are you trying to verify the meaning of a compiled expression? Write a regular unit test in `qi-test/tests/flow.rkt`.
-- Are you trying to verify that an optimization was applied? Do you already know exactly what the optimized Qi version should look like? Write a "functorial" test in `qi-test/tests/compiler.rkt` (see the normalization tests for example), verifying that independently compiling the original expression and the optimized expression produce the same result.
+- Are you trying to verify that an optimization was applied? Do you already know what the optimized Qi version should look like? Write an "equivalence" test in `qi-test/tests/compiler.rkt` (see the normalization tests for example), verifying that independently compiling the original expression and the optimized expression produce the same result.
 - Otherwise, if you don't already know the optimized expression, then write a granular test like the ones for the deforestation pass.
 
 In addition, also consider writing a benchmark to validate the performance improvement, in `qi-sdk/profile/nonlocal`.
