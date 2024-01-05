@@ -58,12 +58,14 @@ Some already-implemented features of this suite that we looked at were:
 Three layers of analysis, showcasing results from:
 
 1. An individual run
-2. Statistics over N runs
+2. Statistics over N runs (including a standard deviation "wake" around the data line)
 3. Analysis on those statistics to derive insights with 3σ confidence
 
 There is a distinction between a benchmark specification and a benchmark profile. The former specifies things like the size and jumps in size of the input list, and the number of times to run each evaluation (e.g. 10 times). The latter is a list of benchmarks to be run.
 
 The generated report computes the "convergence number" -- that is, the ratio of performance against the baseline that the results converge to with increasing size of the input list.
+
+The underlying benchmark data is retained so that, for example, a histogram of running times could be generated to help us reason about any observations, including anomalies.
 
 There are many features that could be added in the future, including local filesystem caching of results to avoid regenerating the full report each time a portion is recomputed.
 
@@ -77,7 +79,7 @@ Although in most cases the results were roughly consistent with those produced b
 
 We explained the discrepancy as follows:
 
-1. The resolution of `time-apply` is milliseconds, so that any sub-millisecond differences would incur large errors at scale. For instance, if A takes 0.5 ms and B takes 1.5 ms, these may both be measured as 1ms, even though A is in fact 3x faster than B! The way in which differences on such a small scale could have a pronounced large scale impact is perhaps analogous to how, in the field of cosmology, anisotropies have been observed in the temperature of the Cosmic Microwave Background -- that is, the left over heat from the Big Bang appears to be slightly different in different directions, and this has been considered surprising. One explanation that has been put forward is that the cause is random quantum fluctuations in the moments after the Big Bang -- very small-scale differences in the early and tiny universe -- which have "inflated" to the large scale of the universe we now inhabit. A long winded and unnecessarily complex analogy to be sure, but perhaps an interesting one!
+1. The resolution of `time-apply` is milliseconds, so that any sub-millisecond differences would incur large errors at scale. For instance, if A takes 0.5 ms and B takes 1.5 ms, these may both be measured as 1ms, even though A is in fact 3x faster than B! In contrast, the new benchmarking suite uses [`current-inexact-milliseconds`](https://docs.racket-lang.org/reference/time.html#%28def._%28%28quote._~23~25kernel%29._current-inexact-milliseconds%29%29) which resolves down to fractions of a millisecond. The way in which differences on such a small scale could have a pronounced large scale impact is perhaps analogous to how, in the field of cosmology, anisotropies have been observed in the temperature of the Cosmic Microwave Background -- that is, the left over heat from the Big Bang appears to be slightly different in different directions, and this has been considered surprising. One explanation that has been put forward is that the cause is random quantum fluctuations in the moments after the Big Bang -- very small-scale differences in the early and tiny universe -- which have "inflated" to the large scale of the universe we now inhabit. A long winded and unnecessarily complex analogy to be sure, but perhaps an interesting one!
 
 It would seem that the shorter the duration of individual benchmark runs, the greater will be the error contributed by this phenomenon. It is unclear if the `long-functional-pipeline` benchmark should be disproportionately affected.
 
