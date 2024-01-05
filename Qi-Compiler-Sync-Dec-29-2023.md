@@ -53,7 +53,7 @@ Our existing benchmarks in the [Qi SDK](https://github.com/drym-org/qi/wiki/Inst
 
 We discussed a [new suite of benchmarks](https://gitlab.com/racketeer/qi-benchmarks) that's in the works. We hope that it will address the above shortcomings and be rigorous and consistent, that is, it should give us a high degree of confidence in the results. We'd also want it to afford us the data and tools to investigate any anomalies in detail, and be able to present the results in a clear way (e.g. not just text output but charts and other visualizations), and in a way that is publicly visible and up to date.
 
-Some already-implemented features of this suite that we looked at were:
+## Features
 
 Three layers of analysis, showcasing results from:
 
