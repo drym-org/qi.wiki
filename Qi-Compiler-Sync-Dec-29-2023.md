@@ -67,7 +67,7 @@ The results are organized into three layers:
 
 ### Specification vs profile
 
-There is a distinction between a benchmark specification and a benchmark profile. The former specifies things like the size and jumps in size of the input list, and the number of times to run each evaluation (e.g. 10 times). The latter is a list of benchmarks to be run.
+There is a distinction between a benchmark [specification](https://gitlab.com/racketeer/qi-benchmarks/-/blob/master/specs.rkt?ref_type=heads) and a benchmark [profile](https://gitlab.com/racketeer/qi-benchmarks/-/blob/master/benchmarks.rkt?ref_type=heads#L110). The former is a list of programs to benchmark and the input to use in each case. The latter specifies things like the size and jumps in size of the input list, and the number of times to run each evaluation (e.g. 10 times), and the cadence on which to do garbage collection (if at all). The benchmark profile contains preferences affecting the entire report, while the specification defines the benchmarks to be run.
 
 ### Convergence
 
