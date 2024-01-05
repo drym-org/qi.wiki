@@ -51,21 +51,33 @@ We felt that some of the current backwards incompatibilities are purely syntacti
 
 Our existing benchmarks in the [Qi SDK](https://github.com/drym-org/qi/wiki/Installing-the-SDK) are useful enough to give some idea of performance but are fairly rudimentary and also suffer from high variance in their results. They are also an internal tool and not readily accessible to users, and their output is simply text rather than charts, requiring some interpretation by the reader. We also have local benchmarks that are [tracked across commits](https://github.com/drym-org/qi/wiki/Continuous-Performance-Benchmarking) with publicly visible charts, but the data is unreliable for many reasons and useful mainly to signal obvious regressions.
 
-We discussed and saw a demo of a [new suite of benchmarks](https://gitlab.com/racketeer/qi-benchmarks) that's in the works. We hope that it will address the above shortcomings and be rigorous and consistent, that is, it should give us a high degree of confidence in the results. We'd also want it to afford us the data and tools to investigate any anomalies in detail, and be able to present the results in a clear way (e.g. not just text output but charts and other visualizations), and in a way that is publicly visible and up to date.
+We discussed a [new suite of benchmarks](https://gitlab.com/racketeer/qi-benchmarks) that's in the works. We hope that it will address the above shortcomings and be rigorous and consistent, that is, it should give us a high degree of confidence in the results. We'd also want it to afford us the data and tools to investigate any anomalies in detail, and be able to present the results in a clear way (e.g. not just text output but charts and other visualizations), and in a way that is publicly visible and up to date.
 
 ## Features
 
-Three layers of analysis, showcasing results from:
+We saw a preview of some features that have already been implemented.
+
+### Three layers of analysis
+
+The results are organized into three layers:
 
 1. An individual run
 2. Statistics over N runs (including a standard deviation "wake" around the data line)
 3. Analysis on those statistics to derive insights with 3σ confidence
 
+### Specification vs profile
+
 There is a distinction between a benchmark specification and a benchmark profile. The former specifies things like the size and jumps in size of the input list, and the number of times to run each evaluation (e.g. 10 times). The latter is a list of benchmarks to be run.
+
+### Convergence
 
 The generated report computes the "convergence number" -- that is, the ratio of performance against the baseline that the results converge to with increasing size of the input list.
 
+### Underlying Data and Analysis
+
 The underlying benchmark data is retained so that, for example, a histogram of running times could be generated to help us reason about any observations, including anomalies.
+
+### Future Work
 
 There are many features that could be added in the future, including local filesystem caching of results to avoid regenerating the full report each time a portion is recomputed.
 
