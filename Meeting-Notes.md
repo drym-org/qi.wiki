@@ -1,5 +1,6 @@
 # Qi Compiler
 
+* [[Dec 29 2023 (Setting a New Benchmark)|Qi Compiler Sync Dec 29 2023]]
 * [[Dec 22 2023 (Eleventh Hour Surprises)|Qi Compiler Sync Dec 22 2023]]
 * [[Dec 15 2023 (Tying Up Loose Ends)|Qi Compiler Sync Dec 15 2023]]
 * [[Dec 8 2023 (Diamonds Aren't an Interface Macro's Best Friend)|Qi Compiler Sync Dec 8 2023]]
