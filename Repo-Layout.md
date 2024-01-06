@@ -5,4 +5,4 @@ The Qi library follows the [deconstructed (lib/test/doc) package organization sc
 - `qi-test` contains tests
 - `qi-probe` contains the [Probe Debugger](https://docs.racket-lang.org/qi/Field_Guide.html#%28part._.Using_a_.Probe%29)
 - `qi-sdk` contains developer utilities including profiling tools
-- `qi` contains the composite package which entails all of the above packages via info.rkt configuration (except `qi-sdk` which is not listed on the Racket Package Index, and it also includes other packages not contained in this repo such as Qi-Quickscripts. See the above link on "deconstructed" approach for more on this)
+- `qi` contains the composite package which entails all of the above packages via `info.rkt` configuration (except `qi-sdk` which is not listed on the Racket Package Index. `qi` also includes other packages not contained in this repo such as [Qi-Quickscripts](https://docs.racket-lang.org/qi-quickscripts/index.html). See the above link on "deconstructed" approach for more on this)
