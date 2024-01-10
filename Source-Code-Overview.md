@@ -20,13 +20,16 @@ qi-lib
 │   │   ├── deforest.rkt
 │   │   ├── impl.rkt
 │   │   ├── normalize.rkt
-│   │   ├── syntax.rkt
-│   │   └── util.rkt
+│   │   ├── pass.rkt
+│   │   ├── private
+│   │   │   └── form-property.rkt
+│   │   └── syntax.rkt
 │   ├── extended
 │   │   ├── expander.rkt
 │   │   ├── forms.rkt
 │   │   ├── impl.rkt
 │   │   └── syntax.rkt
+│   │   └── util.rkt
 │   └── space.rkt
 ├── flow.rkt
 ├── info.rkt
@@ -41,9 +44,11 @@ qi-lib
 
 The top level of the folder contains the Racket-level [interface macros](https://docs.racket-lang.org/qi/Language_Interface.html) and any supporting utilities for embedding Qi into Racket. `flow.rkt` invokes the expander followed by the compiler to generate target (Racket) code from source (Qi) code. It also contains `main.rkt` which is the implicit module required when doing `(require qi)`, and `macro.rkt` which contains APIs for writing Qi macros, and `info.rkt` which contains package configuration for Raco.
 
-The `flow` folder contains the [Qi language](https://docs.racket-lang.org/qi/Qi_Forms.html) (i.e. not concerned with its embeddings into Racket). Within the `flow` folder, `core` contains the core language, including the compiler (which is responsible for generating Racket code from _core Qi_ expressions), and `extended` includes all of the non-core forms and the expander (which generates core Qi forms from non-core forms). The non-core forms are defined as Qi macros in `extended/forms.rkt`. The expander is implemented using [syntax-spec](https://github.com/michaelballantyne/syntax-spec), which allows us to declare a core-language grammar using a custom syntax, from which it generates the expander for us.
+The `flow` folder contains the [Qi language](https://docs.racket-lang.org/qi/Qi_Forms.html) (i.e. not concerned with its embeddings into Racket). Within the `flow` folder, `core` contains the core language, including the compiler (which is responsible for generating Racket code from _core Qi_ expressions), and `extended` includes all of the non-core forms and the expander (which generates core Qi forms from non-core forms).
 
-The `core` folder also contains individual modules for each pass of the compiler. Currently, that's just two passes, normalization (`normalize.rkt`) and deforestation (`deforest.rkt`). It also contains `debug.rkt` which has macros that interface with Racket's expansion machinery to report transformations performed by the compiler so that they are visible in the Macro Stepper, and `util.rkt` which contains general purpose utilities (such as tree traversal and finding fixed points) that are used in various parts of the compiler.
+The `core` folder also contains individual modules for each pass of the compiler. Currently, that's just two passes, normalization (`normalize.rkt`) and deforestation (`deforest.rkt`). It also contains `debug.rkt` which has macros that interface with Racket's expansion machinery to report transformations performed by the compiler so that they are visible in the Macro Stepper, and `pass.rkt` which contains utilities that may be needed in compiler passes, such as syntax tree traversal and finding fixed points. `private/form-property` contains interfaces to manipulate a syntax property (called `nonterminal`) that Syntax Spec attaches to syntax representing a use of a Qi core form, to aid us in traversing the syntax tree to apply compiler rewrite rules. We expect this to be a temporary solution and Syntax Spec will likely abstract this for us in the future.
+
+In the `extended` folder, the non-core forms are defined as Qi macros in `forms.rkt`. The expander is implemented in `expander.rkt` using [syntax-spec](https://github.com/michaelballantyne/syntax-spec), which allows us to declare a core-language grammar using a custom syntax, from which it generates the expander for us. `util.rkt` contains a "de-expander" used to partially reconstruct Qi surface syntax in generating error messages during compilation. The de-expander is a temporary hack, and eventually we would get this information from Syntax Spec.
 
 The `syntax.rkt` file in each of `core` and `extended` contains syntax classes that help in parsing core and non-core syntax, respectively.
 
