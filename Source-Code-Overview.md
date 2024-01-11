@@ -1,6 +1,10 @@
 [**Note**: the overview below describes the code in the [compiler branch](https://github.com/drym-org/qi/pull/74) of the repo which will eventually be merged into the main branch. The code in the main branch has a simpler, more "flat" layout that does not distinguish a core language, and does not contain a distinct expansion step.]
 
-See [[Repo Layout]] for the overall structure of the repo and the package organization scheme. The source code for the Qi language is contained in the `qi-lib` folder and this is described below.
+See [[Repo Layout]] for the overall structure of the repo and the package organization scheme.
+
+# Qi Lib
+
+The source code for the Qi language is contained in the `qi-lib` folder.
 
 At a high level, the code includes:
 
@@ -59,3 +63,45 @@ The `impl.rkt` file in each of `core` and `extended` contains the actual impleme
 `space.rkt` contains provisions for using the Qi binding space, for instance, defining functions in the Qi binding space.
 
 `private/util.rkt` contains non-implementation-related utilities used anywhere.
+
+# Qi Test
+
+The tests for the code in the Qi library are contained in the `qi-test` folder.
+
+```
+qi-test
+├── info.rkt
+└── tests
+    ├── compiler
+    │   ├── impl.rkt
+    │   ├── pass.rkt
+    │   ├── private
+    │   │   └── expand-util.rkt
+    │   ├── rules
+    │   │   ├── deforest.rkt
+    │   │   ├── full-cycle.rkt
+    │   │   ├── normalize.rkt
+    │   │   └── private
+    │   │       └── deforest-util.rkt
+    │   ├── rules.rkt
+    │   └── semantics.rkt
+    ├── compiler.rkt
+    ├── definitions.rkt
+    ├── expander.rkt
+    ├── flow.rkt
+    ├── macro.rkt
+    ├── on.rkt
+    ├── private
+    │   └── util.rkt
+    ├── qi.rkt
+    ├── space.rkt
+    ├── switch.rkt
+    ├── threading.rkt
+    └── util.rkt
+```
+
+The full test suite is contained in `qi.scrbl`. This test suite is a composition of all of the other test suites located in other modules in the package, each of which may themselves be a composition of test suites located in other, more specific, modules.
+
+Many of these modules test similarly-named modules in `qi-lib` but don't necessarily reflect the same directory hierarchy as `qi-lib`. Most of them are normal unit tests that validate the semantics of the language, that is, they ensure that a Qi program with given inputs produces the expected outputs when run.
+
+The test suite in `compiler.rkt` is somewhat different, however. It composes various test suites in the `compiler/` folder that test various aspects of the compiler in different ways, some of which are semantic tests (`semantics.rkt`) ensuring that compiler translations do not change the meaning of source expressions that are rewritten, while others are syntactic tests (`rules.rkt`, and the test suites in the `rules` folder that it composes), validating that certain expected translations are made (for instance, to achieve a speedup at runtime).
