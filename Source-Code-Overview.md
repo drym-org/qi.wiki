@@ -100,7 +100,7 @@ qi-test
     └── util.rkt
 ```
 
-The full test suite is contained in `qi.scrbl`. This test suite is a composition of all of the other test suites located in other modules in the package, each of which may themselves be a composition of test suites located in other, more specific, modules.
+The full test suite is contained in `tests/qi.rkt`. This test suite is a composition of all of the other test suites located in other modules in the package, each of which may themselves be a composition of test suites located in other, more specific, modules.
 
 Many of these modules test similarly-named modules in `qi-lib` but don't necessarily reflect the same directory hierarchy as `qi-lib`. Most of them are normal unit tests that validate the semantics of the language, that is, they ensure that a Qi program with given inputs produces the expected outputs when run.
 
