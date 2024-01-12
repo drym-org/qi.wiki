@@ -1,5 +1,24 @@
 Qi's docs have some organizing principles guiding their design. Familiarity with them should help you improve the existing documentation and write great docs of your own. Of course, any docs are better than no docs, so adhering to these guidelines is a question of making a best effort, rather than a requirement.
 
+# Method
+
+If you're documenting a new component, ask yourself questions like these to help you decide which sections of the docs need updating:
+
+1. Is this relevant to beginners? (Introduction, or perhaps the Tutorial?)
+2. Does this component give rise to new commonly encountered errors? (Update the list of commonly encountered errors)
+3. Is there any practical advice I could give in connection with this new component? (Field guide)
+4. Are there any underlying principles that would be worth elaborating on? (Principles of Qi)
+5. Does this provide another reason to or context in which to use Qi? (When Should I use Qi?)
+6. Could this cause confusion in some situations? (Gotchas)
+7. Does this add any new forms to the language or modify existing forms? (The Qi Language)
+8. Does this add any new ways to use Qi from the host language, or provide any other interconnects between languages? (Language Interface)
+9. Does this help people write Qi (Input Methods)
+10. Does this have anything to do with extending Qi with macros (Qi Macros)
+
+If the component warrants an entirely new page or top level section in the docs, be sure to signpost the purpose of this section in "Using these Docs."
+
+# Principles
+
 ### Fielding User Needs
 
 Every need that a user has is fielded at a surface-level entry point. E.g. "I want to know how X works" or "I'm having Y problem". The docs attempt to anticipate these needs and have dedicated sections to receive these users.
