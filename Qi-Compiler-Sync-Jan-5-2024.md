@@ -59,7 +59,7 @@ We didn't find any instances of this in the current rules (in this specific rule
 
 # Marshalling Arts
 
-Though the addition of the nonterminal syntax property fixed a recent bug we'd encountered, it revealed another problem. Last time, we decided it wasn't important to fix it since it only affected older BC versions of Racket, but in subsequent discussion we felt that it should be easy to fix and also that it might be a clue to a real issue or of something we could profitably address.
+Though the addition of the nonterminal syntax property fixed a recent bug we'd encountered, it revealed another problem. Last time, [we decided it wasn't important to fix](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Dec-29-2023#what-are-our-commitments-to-compatibility) it since it only affected older BC versions of Racket, but in subsequent discussion we felt that it should be easy to fix and also that it might be a clue to a real issue or of something we could profitably address.
 
 We looked into this issue, and found that it was caused by embedding a `srcloc` object in generated syntax. The Racket docs do say that this should be OK, and it was last updated only on version 7.0. But of course, that's not what we were seeing and it was showing an error on versions as recent as 8.5-8.8. It seemed that there was likely a bug that was fixed in version 8.9. Ben asked a question on Discourse to the effect to report the issue so that it could be documented as needed. We avoided the issue by converting the `srcloc` into a vector using `build-source-location-vector`.
 
