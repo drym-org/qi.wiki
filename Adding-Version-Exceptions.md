@@ -19,12 +19,16 @@ $ git push upstream
 6. Scroll down to "Package Versions & Sources"
 7. Scroll all the way to the bottom of that section to the button "Add Racket version that will have a different source"
 
-<img width="441" alt="Screen Shot 2024-01-13 at 12 00 57 PM" src="https://github.com/drym-org/qi/assets/401668/199df70a-f108-4fdb-8942-d1b87bfaa1d1">
+<div align="center">
+  <img src="https://github.com/drym-org/qi/assets/401668/199df70a-f108-4fdb-8942-d1b87bfaa1d1" width=30%>
+</div>
 
 8. Write the Racket version in the field (e.g. "8.3") and click that button
 9. It will now add the fields for the new version to the matrix. Populate these fields with the new branch you created, keeping all of the other fields the same as for the other version exceptions.
 
-<img width="1151" alt="Screen Shot 2024-01-13 at 12 09 52 PM" src="https://github.com/drym-org/qi/assets/401668/27f44694-2b1a-4e1b-bf77-a5cd13c9c593">
+<div align="center">
+  <img src="https://github.com/drym-org/qi/assets/401668/27f44694-2b1a-4e1b-bf77-a5cd13c9c593" width=70%>
+</div>
 
 10. Do this for all of the Qi packages
 11. If this is being done _after merging your changes_ (ideally not), then click the account dropdown at the top right and "Rescan all of my packages."
