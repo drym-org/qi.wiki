@@ -44,7 +44,7 @@ In any case, we agreed that for the immediate goal of (1) deforesting `racket/li
 
 # More Nonterminal Blues?
 
-Recently, Syntax Spec added a new nonterminal syntax property to assist with syntax tree traversal for the purposes of applying compiler optimizations in each pass. We realized that though this property is attached by the expander (implemented in Syntax Spec) and tests (where we attach it indiscriminately), yet, if we synthesize any syntax in compiler passes it won't be propagated. This won't miscompile anything but there's a chance it could miss optimizations.
+Recently, [Syntax Spec added a new nonterminal syntax property](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Dec-22-2023#a-better-fix) to assist with syntax tree traversal for the purposes of applying compiler optimizations in each pass. We realized that though this property is attached by the expander (implemented in Syntax Spec) and tests (where we attach it indiscriminately), yet, if we synthesize any syntax in compiler passes it won't be propagated. This won't miscompile anything but there's a chance it could miss optimizations.
 
 We reviewed the actual normalizations and found that it would only miss an optimization if there was a synthesized flow in a template that contained a subflow that would have matched an optimization. We didn't find any instances of this in the current rules, so we concluded that there is no impact from this issue at this time, and it is not a blocker for release. We agreed that a more robust solution would be needed going forward, however, for instance, a syntax tree traversal utility that is inferred by Syntax Spec from the core language grammar.
 
