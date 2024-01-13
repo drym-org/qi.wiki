@@ -1,16 +1,20 @@
 This is a placeholder for a guide to understanding how the compiler is implemented, as well as possible avenues for possible optimization, workflows and tools for validating performance and checking compiled output at various stages, etc.
 
-# Layout
-
-TODO.
-
 # Theory of Optimization
 
 Functional, immutable. No accidental side-effects.
 
+# Layout
+
+The compiler first optimizes the source code and then generates Racket target code (including any necessary bindings).
+
+The optimization is accomplished in a series of _passes_, each implementing a specific kind of optimization. Currently there are only two passes: (1) normalization and (2) deforestation.
+
 # Optimizations
 
-Currently, only stream fusion (deforestation) is implemented.
+## Normalization
+
+Normalization rewrites source expressions to a standard and simple form, mapping many equivalent expressions to a common representative one, that can then be optimized in subsequent passes which need not worry about the many permutations of syntax that they may be applicable to. We call this normalized form "Qi Normal Form," and it is yet to be formally defined. As the representative expression can in some cases be faster than the source expression, we do consider Normalization to be an "optimization" though that is not its primary purpose.
 
 ## Stream Fusion
 
