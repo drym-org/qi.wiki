@@ -74,7 +74,7 @@ We agreed that for the former, preserving only the original source syntax would 
 
 # Techniques for better debugging
 
-It came up that the Beginning Student Languages add extra continuation marks to provide additional error management hooks, as well as other techniques that may be useful to study to improve our debugging infrastructure.
+It came up that the [Beginning Student Languages](https://docs.racket-lang.org/htdp-langs/beginner.html) add extra continuation marks to provide additional error management hooks, as well as other techniques that may be useful to study to improve our debugging infrastructure.
 
 # Code Review
 
