@@ -65,7 +65,7 @@ We looked into this issue, and found that it was caused by embedding a `srcloc` 
 
 # Recovering Source Syntax
 
-We recently discussed relying on Syntax Spec to preserve source syntax through expansion, so that it can be used to implicate the right expression in the event of errors, and had initially decided that offering the stack of the full expression history through expansion and compilation would be feasible. We revisited this to understand what purpose we need the source syntax for:
+We recently discussed relying on Syntax Spec to preserve source syntax through expansion, so that it can be used to [implicate the right expression](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Dec-15-2023#the-blame-game) in the event of errors, and had initially decided that offering the stack of the full expression history through expansion and compilation would be feasible. We revisited this to understand what purpose we need the source syntax for:
 
 1. For blame purposes, in error messages?
 2. For debugging purposes, to identify faulty transformations
