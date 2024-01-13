@@ -5,7 +5,7 @@ Qi's docs have some organizing principles guiding their design. Familiarity with
 If you're documenting a new component, ask yourself questions like these to help you decide which sections of the docs need updating:
 
 1. Is this relevant to beginners? (Introduction, or perhaps the Tutorial?)
-2. Does this component give rise to new commonly encountered errors? (Update the list of commonly encountered errors)
+2. Does this component give rise to new errors? (Update the list of commonly encountered errors)
 3. Is there any practical advice I could give in connection with this new component? (Field guide)
 4. Are there any underlying principles that would be worth elaborating on? (Principles of Qi)
 5. Does this provide another reason to or context in which to use Qi? (When Should I use Qi?)
