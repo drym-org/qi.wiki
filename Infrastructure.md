@@ -1,4 +1,5 @@
 * [[Making a New Release]]
+* [[Adding Version Exceptions]]
 * [[CI Configuration]]
 * [[Continuous Performance Benchmarking]]
 * [[Backup Documentation]]
