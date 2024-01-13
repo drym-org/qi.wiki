@@ -20,7 +20,7 @@ $ git push upstream
 7. Scroll all the way to the bottom of that section to the button "Add Racket version that will have a different source"
 
 <div align="center">
-  <img src="https://github.com/drym-org/qi/assets/401668/199df70a-f108-4fdb-8942-d1b87bfaa1d1" width=30%>
+  <img src="https://github.com/drym-org/qi/assets/401668/199df70a-f108-4fdb-8942-d1b87bfaa1d1" width=40%>
 </div>
 
 8. Write the Racket version in the field (e.g. "8.3") and click that button
