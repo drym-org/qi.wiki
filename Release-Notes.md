@@ -1,4 +1,4 @@
-# Qi 4 (Jan 2024 [planned])
+# Qi 4 (Jan 2024)
 
 ## Racket version compatibility
 
