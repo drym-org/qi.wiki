@@ -46,3 +46,17 @@ Push the changes including the new tag to origin
 ```
 $ git push --follow-tags  # push new tag to remote
 ```
+
+# Monitoring the Release
+
+In case of any issues following release, consult the [Package Build Results](https://pkg-build.racket-lang.org/) page as it may contain more specific information.
+
+## Immediately afterwards
+
+After releasing the new version, keep an eye on the [package server](https://pkgd.racket-lang.org/pkgn/search?q=qi&tags=) for around half an hour to see if there are any build failures or conflicts reported there. CI workflows can only test that the code is internally consistent and working correctly, but on the package server, there are also interactions with other packages in the [global collection namespace](https://countvajhula.com/2022/02/22/how-to-organize-your-racket-library/#ib-toc-anchor-4).
+
+## The next day
+
+If there are no issues, check again in about 24 hours to make sure, as that is the cadence of the full documentation refresh cycle.
+
+Verify that the package docs are visible on the [Racket Documentation Server](https://docs.racket-lang.org/).
