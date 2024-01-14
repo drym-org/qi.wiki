@@ -18,7 +18,8 @@ First, run some checks locally (though it's not really necessary since CI will d
 
 ## Immediately Before Merge
 
-Do you need to add [[version exceptions|adding version exceptions]]? Now is the right time to do that.
+1. Do you need to add [[version exceptions|adding version exceptions]]? Now is the right time to do that.
+2. Are there any custom release steps to go through for your PR, which may be captured in a pre-merge checklist?
 
 ## Well Before Merge
 
