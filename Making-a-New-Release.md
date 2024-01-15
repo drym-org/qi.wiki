@@ -59,4 +59,4 @@ After releasing the new version, keep an eye on the [package server](https://pkg
 
 If there are no issues, check again in about 24 hours to make sure, as that is the cadence of the full documentation refresh cycle.
 
-Verify that the package docs are visible on the [Racket Documentation Server](https://docs.racket-lang.org/).
+Verify that the package docs are visible on the [Racket Documentation Server](https://docs.racket-lang.org/qi/index.html).
