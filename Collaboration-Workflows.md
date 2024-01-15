@@ -1,5 +1,9 @@
 There are many things you could do to make collaboration with other developers more convenient. This page documents some options and conventions.
 
+### Sharing Work in Progress
+
+When you're working on a contribution to the Qi code, create a draft PR as early as possible. This allows other Qi developers to see what you're working on at any time in a convenient format for discussion, showing diffs and allowing comments and discussion in context. This can be done even if your work is at a very early stage. Once the work is ready, mark the PR as "ready for review" and it can be considered for merging after that point.
+
 ### Merging and Rebasing
 
 Generally speaking, we _rebase away_ from main, and _merge towards_ main. For instance, feature branches (especially big ones) are typically _rebased_ onto main to get the latest changes on main prior to _merging_ them. This ensures that:
