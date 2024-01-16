@@ -137,7 +137,7 @@ Last time, Dominik showed a proof of concept of a [simple "internal" compiler ex
 
 We also discussed that there does not seem to be a case study in the literature of having deforested a full existing reference API such as `racket/list`, and such a case study might be a useful outcome of such an endeavor.
 
-On the other hand, we also considered that work on the subject of deforestation would be mainly of interest from a research perspective if it was in terms of an industry standard implementation such as Haskell's GHC rather than a comparatively obscure one like Qi.
+On the other hand, we also considered that work on the subject of deforestation would be mainly of interest from a research perspective if it was in terms of an industry standard implementation such as Haskell's [GHC](https://downloads.haskell.org/~ghc/8.6.1/docs/html/users_guide/glasgow_exts.html#list-fusion) rather than a comparatively obscure one like Qi.
 
 ## Language Composition
 
@@ -149,8 +149,11 @@ This would be especially compelling if we could achieve it in an elegant and com
 - Stratego
 - Spoofax
 - JetBrains NPS
-- Lightweight Modular Staging
+- [Lightweight Modular Staging](https://infoscience.epfl.ch/record/180642?ln=en)
 - Delite
+- [Hermit](https://hackage.haskell.org/package/hermit)
+- [MLIR](https://mlir.llvm.org/)
+- [Ziggurat](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/0930B7E8DC1B3CF55E5701814E1A590E/S0956796808006928a.pdf/building_language_towers_with_ziggurat.pdf)
 
 ... and many more.
 
