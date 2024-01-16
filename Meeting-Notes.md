@@ -1,5 +1,6 @@
 # Qi Compiler
 
+* [[Jan 12 2024 (Qi qi qi qi!)|Qi Compiler Sync Jan 12 2024]]
 * [[Jan 5 2024 (Returning to the Surface)|Qi Compiler Sync Jan 5 2024]]
 * [[Dec 29 2023 (Setting a New Benchmark)|Qi Compiler Sync Dec 29 2023]]
 * [[Dec 22 2023 (Eleventh Hour Surprises)|Qi Compiler Sync Dec 22 2023]]
