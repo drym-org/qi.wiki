@@ -35,7 +35,7 @@ Well, it'd be boring if we didn't have at least a few hiccups during release. An
 The Qi repo now has over 1000 commits. We reviewed the [tracked local benchmarks](https://drym-org.github.io/qi/benchmarks/) and found that the `(require qi)` latency is about the same as before (at about `150ms`), despite the fact that we added a dependency (on [Syntax Spec](https://github.com/michaelballantyne/syntax-spec)). We also noticed that the tracked benchmarks now included many nonlocal benchmarks, such as `filter-map`. We had planned to add this some time ago but had forgotten (or perhaps didn't know) that we had in fact done so already!
 
 <div align="center">
-  <img src="https://github.com/drym-org/qi/assets/401668/510e91a3-b59c-40b5-8a18-37884794091b" width=40%>
+  <img src="https://github.com/drym-org/qi/assets/401668/510e91a3-b59c-40b5-8a18-37884794091b" width=50%>
 </div>
 
 Of course, these tracked benchmarks aren't very rigorous and must be taken with a huge grain of salt. The main purpose they serve is to signal obvious regressions or improvements, and for forensic purposes in case we expect to see a historical difference due to some commit, and we would then be able to verify if such a change was present in this historical data.
@@ -45,7 +45,7 @@ Of course, these tracked benchmarks aren't very rigorous and must be taken with 
 Ferdinand the cat had been through a very rough patch in the last week. Under the pretext that Qi 4 is like "chi chi chi chi," a way of calling cats in Prague and other parts of Europe, we had invited him to perform some tricks for us and had announced this to the community. But in the preceding days, Ferdy had had a hypertension-induced stroke and had been in a coma in the hospital, and the vets were unsure if he would awaken from his deep, deep slumber. During that harrowing time, Sid told Ferdy that "we told everyone" he was going to do tricks for them, and that he had to come back and couldn't miss the show. Miraculously, that's just what he did the next day. Not only did he come back (to the amazement of veterinary staff at the hospital), but he made great strides in the following days, and was unstoppable!
 
 <div align="center">
-  <img src="https://github.com/drym-org/qi/assets/401668/8522e551-f7a0-45a0-a2b2-e124f81219f6" width=23%>
+  <img src="https://github.com/drym-org/qi/assets/401668/8522e551-f7a0-45a0-a2b2-e124f81219f6" width=30%>
 </div>
 
 Though he was still recovering, he eagerly performed some tricks for us, including:
