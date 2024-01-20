@@ -1,5 +1,3 @@
-[**Note**: the overview below describes the code in the [compiler branch](https://github.com/drym-org/qi/pull/74) of the repo which will eventually be merged into the main branch. The code in the main branch has a simpler, more "flat" layout that does not distinguish a core language, and does not contain a distinct expansion step.]
-
 See [[Repo Layout]] for the overall structure of the repo and the package organization scheme.
 
 # Qi Lib
