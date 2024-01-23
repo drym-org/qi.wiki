@@ -9,7 +9,7 @@ Acts of tomfoolery perpetrated in the flow state.
 
 The gift that keeps on giving?
 
-## Know Thyself (by @jagen)
+## Know Thyself (by @jagen31)
 
 ```
 #lang racket
