@@ -1,6 +1,6 @@
 Acts of tomfoolery perpetrated in the flow state.
 
-#### Thinking Outside the Box (by @TrueQueenBee)
+## Thinking Outside the Box (by @TrueQueenBee)
 
 ```
 (require qi)
@@ -9,7 +9,7 @@ Acts of tomfoolery perpetrated in the flow state.
 
 The gift that keeps on giving?
 
-#### Know Thyself (by @jagen)
+## Know Thyself (by @jagen)
 
 ```
 #lang racket
