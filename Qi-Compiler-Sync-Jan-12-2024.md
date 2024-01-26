@@ -2,7 +2,7 @@
 
 ***Qi Compiler Sync Jan 12 2024***
 
-**Adjacent meetings:** [[Previous|Qi Compiler Sync Jan 5 2024]] | [[Up|Meeting Notes]] | Next [None]
+**Adjacent meetings:** [[Previous|Qi Compiler Sync Jan 5 2024]] | [[Up|Meeting Notes]] | [[Next|Qi Meeting Jan 19 2024]]
 
 # Summary
 
