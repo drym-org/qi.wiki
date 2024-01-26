@@ -1,3 +1,7 @@
+# Regular Meetings
+
+* [[Jan 19 2024 (Triaging Next Steps)|Qi Compiler Meeting Jan 19 2024]]
+
 # Qi Compiler
 
 * [[Jan 12 2024 (Qi qi qi qi!)|Qi Compiler Sync Jan 12 2024]]
