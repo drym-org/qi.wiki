@@ -4,6 +4,7 @@
 * [[Installing Qi for Development]]
 * [[Installing the SDK]]
 * [[Development Workflows]]
+* [[Debugging]]
 * [[Collaboration Workflows]]
 * [[Writing Qi Docs]]
 * [[Writing Developer Docs]]
