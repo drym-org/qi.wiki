@@ -14,7 +14,7 @@ We discussed what, precisely, Qi's guarantees (or lack thereof) regarding order 
 
 # Order of Effects
 
-Now, we have been saying for some time that a core tenet of Qi's theory of optimization is that there shall be no "accidental" side effects, and that if such effects exist, they may be reordered, and the behavior on that score is unmodeled as far as Qi is concerned. If we want a particular order of effects, we could use the [`effect`](https://docs.racket-lang.org/qi/Qi_Forms.html#%28form._%28%28lib._qi%2Fmain..rkt%29._effect%29%29) form to explicitly indicate an effect, and we assumed that this form would not be reordered.
+Now, [we have been saying for some time](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Sept-2-2022#compiler-optimizations) that a core tenet of Qi's theory of optimization is that there shall be no "accidental" side effects, and that if such effects exist, they may be reordered, and the behavior on that score is unmodeled as far as Qi is concerned. If we want a particular order of effects, we could use the [`effect`](https://docs.racket-lang.org/qi/Qi_Forms.html#%28form._%28%28lib._qi%2Fmain..rkt%29._effect%29%29) form to explicitly indicate an effect, and we assumed that this form would not be reordered.
 
 But in our actual implementation, we haven't made any special exclusions from optimizations for the `effect` form. We even discussed a possible `do` form recently that could suspend optimizations, but decided against adding it. Now that the time has come to advertise what exactly we are promising with regard to order of effects, we've had to confront that, in fact, we haven't exactly done what we've been saying, or what we've been assuming we would do.
 
