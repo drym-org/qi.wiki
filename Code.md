@@ -10,5 +10,6 @@
 * [[Suggesting New Features]]
 * [[Making Code Contributions]]
 * [[Creating Libraries for Qi]]
+* [[Coding Conventions]]
 * [[Measuring Performance]]
 * [[The Compiler]]
