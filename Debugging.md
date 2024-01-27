@@ -6,7 +6,7 @@ You can always "run" a buffer and then interact with its runtime in the REPL. Th
 
 # Scratch Buffer
 
-DrRacket encourages a scratch buffer workflow where you write our your `require`s and any code you want to test, and then run the entire scratch buffer wholesale after each change, instead of evaluating expressions one at a time in the more REPL-oriented workflow encouraged by Emacs. This is a great way to try out small programs in a clean environment that is constructed from scratch each time and that avoids some common development mistakes. You can get a similar workflow in Emacs by using the [Mindstream](https://github.com/countvajhula/mindstream) package (disclaimer: still unreleased and in preview).
+DrRacket encourages a scratch buffer workflow where you write our your `require`s and any code you want to test, and then run the entire scratch buffer wholesale after each change, instead of evaluating expressions one at a time in the more REPL-oriented workflow encouraged by Emacs. This is a great way to try out small programs in a clean environment that is constructed from scratch each time and that avoids some common development mistakes. It also allows you to develop your exploratory code (which may be for testing or debugging purposes) incrementally. If you are using Emacs, you can get a similar workflow by using [Mindstream](https://github.com/countvajhula/mindstream) (disclaimer: still unreleased and in preview).
 
 # Unit tests
 
