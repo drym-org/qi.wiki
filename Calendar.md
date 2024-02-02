@@ -20,7 +20,7 @@ GitHub doesn't support embedding, so the images below are just static and don't 
 
 <a href="https://calendar.google.com/calendar/embed?src=a3dcd84e7182c106b78a6738547612b90e2ff83c021d9048b557b1bfc35bcae8%40group.calendar.google.com&ctz=UTC"><img width="400" alt="Screen Shot 2022-10-06 at 4 21 51 PM" src="https://user-images.githubusercontent.com/401668/194435835-8b514d66-86e0-4aff-adc8-f8610271aeeb.png"></a>
 
-## Europe/Prague
+## Europe/Prague (CEST)
 
 <a href="https://calendar.google.com/calendar/u/0/embed?src=a3dcd84e7182c106b78a6738547612b90e2ff83c021d9048b557b1bfc35bcae8@group.calendar.google.com&ctz=Europe/Prague"><img width="400" alt="Screen Shot 2022-10-06 at 4 21 51 PM" src="https://user-images.githubusercontent.com/401668/194435835-8b514d66-86e0-4aff-adc8-f8610271aeeb.png"></a>
 
