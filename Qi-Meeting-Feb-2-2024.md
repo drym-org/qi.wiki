@@ -14,7 +14,7 @@ We discussed the in-progress work on the modular compiler architecture, the poss
 
 ## A Thousand Miles
 
-Like Vanessa Carlton, Dominik traveled almost a thousand kilometers (we are in Europe and on the metric system) to be in Brussels in time for the Qi meeting. But after driving all day, he reached his hotel, about 6 km away from Sid's Airbnb, right around when the meeting was starting. In the meantime, Sid had looked into some possible local venues for the Qi meeting (including a really neat local coworking space used by some friendly artsy folks, which unfortunately was going to be closed and locked at the time of the meeting), but in the end, it made the most sense for everyone to just attend remotely from our hotel rooms and dorm rooms, as usual 😂.
+Like Vanessa Carlton, Dominik traveled almost a thousand kilometers (we are in Europe and on the metric system) to be in Brussels in time for the Qi meeting. But after driving all day, he reached his hotel, about 6 km away from Sid's Airbnb, right around when the meeting was starting. In the meantime, Sid had looked into some possible local venues for the Qi meeting (including a really neat local coworking space used by some friendly artsy folks). But unfortunately they were all going to be closed and locked at the time of the meeting, so in the end, it made the most sense for everyone to just attend remotely from our hotel rooms and dorm rooms, as usual 😂.
 
 # Compiler extension plans
 
