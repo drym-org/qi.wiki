@@ -150,7 +150,7 @@ Without this promise, we would be free to juggle declared `effect`s without chan
 
 # The Probe Problem
 
-Effect locality is in some sense the simplest and minimum guarantee that we can provide that is still formally well defined and which feels "natural" for functional programming. But, as we're learning, it has some surprising implications, including for tools like the probe debugger.
+Effect locality is in some sense the simplest and minimum guarantee that we can provide that is still formally well defined and which feels "natural" for functional programming. But, as we're learning, it has some surprising implications, including for tools like the [probe debugger](https://docs.racket-lang.org/qi/Field_Guide.html#%28part._.Using_a_.Probe%29).
 
 `probe` allows us to place `readout`s anywhere in a flow expression and see the values flowing at that point, thus providing a means to trace execution. Hendrik pointed out that adding such readouts could affect the semantics of the program by changing the order of effects. For example:
 
