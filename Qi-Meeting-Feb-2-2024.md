@@ -58,6 +58,10 @@ Yet, we would argue that in this case, arity annotation should not be considered
 
 Indeed, it would seem that this is an argument in favor of the composition approach, and shows us how to construct passes so that they are theoretically and practically sound. By implementing it in the suggested way, these passes are fully responsible for annotating the syntax with any metadata they will need to do their job. There is no scope for nonlocal bugs that would be hard to trace, making them more robust.
 
+### Commutativity of Passes
+
+In the current version of the proposed composition scheme, it's worth noting that compiler passes are _commutative_ and may be composed in any order by virtue of the _shared intermediate representation_ that forms their input and output. This gives us a lot of flexibility, but we could consider weakening this requirement if there would be any practical benefit from doing so.
+
 # Effect Locality
 
 We discussed effect locality again to understand it more precisely, and whether it is really saying anything useful beyond the obvious.
