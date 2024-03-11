@@ -1,5 +1,6 @@
 # Regular Meetings
 
+* [[Mar 1 2024 (An Extensible Compiler)|Qi Meeting Mar 1 2024]]
 * [[Feb 2 2024 (Schrodinger's Probe)|Qi Meeting Feb 2 2024]]
 * [[Jan 26 2024 (Side Effects Include Confusion)|Qi Meeting Jan 26 2024]]
 * [[Jan 19 2024 (Triaging Next Steps)|Qi Meeting Jan 19 2024]]
