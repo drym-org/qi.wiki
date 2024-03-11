@@ -2,7 +2,7 @@
 
 ***Qi Meeting Feb 2 2024***
 
-**Adjacent meetings:** [[Previous|Qi Meeting Jan 26 2024]] | [[Up|Meeting Notes]] | Next [None]
+**Adjacent meetings:** [[Previous|Qi Meeting Jan 26 2024]] | [[Up|Meeting Notes]] | [[Next|Qi Meeting Mar 1 2024]]
 
 # Summary
 
