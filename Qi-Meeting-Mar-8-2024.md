@@ -1,22 +1,24 @@
 # The Elusive Source Syntax
 
-***DRAFT***
+***DRAFT: The TODOs below need to be addressed**
 
-***Qi Meeting Mar 8 2024***
+**Qi Meeting Mar 8 2024***
 
 **Adjacent meetings:** [[Previous|Qi Meeting Mar 1 2024]] | [[Up|Meeting Notes]] | Next [None]
 
 # Summary
 
-We started to investigate ways to preserve source syntax through expansion in Syntax Spec, for the purposes of providing appropriate error messages.
+We started to investigate ways to preserve source syntax through expansion in [Syntax Spec](https://github.com/michaelballantyne/syntax-spec), for the purposes of providing appropriate error messages. We also merged the integration of the new benchmarking suite ([vlibench](https://pkgs.racket-lang.org/package/vlibench)) with CI so that it will run benchmarks on every commit.
 
 # Background
 
-Qi syntax is first expanded and then compiled to produce Racket code that is then expanded and compiled into the bytecode that is ultimately evaluated in the Chez Scheme runtime. If an error is encountered during Qi compilation, we would like to implicate the _source_ syntax, that is, the code originally entered by the user, rather than the target syntax produced by the compiler. But at this stage in the processing of the input syntax, that source syntax is no longer available. In the recent Qi 4 release that included the optimizing compiler, we had to implement a "de-expander" to reconstruct the source syntax from the target expression for use in error messages, but this is a fragile approach, and the source expression cannot always be reliably reconstructed.
+Qi syntax is first expanded and then compiled to produce Racket code that is then expanded and compiled into the bytecode that is ultimately evaluated in the Chez Scheme runtime. If an error is encountered during Qi compilation, we would often like to implicate the _source_ syntax, that is, the code originally entered by the user, rather than the target syntax produced by the compiler. But at this stage in the processing of the input syntax, that source syntax is no longer available. In the recent Qi 4 release that included the optimizing compiler, we had to implement a "de-expander" to reconstruct the source syntax from the target expression for use in error messages, but this is a fragile approach, and the source expression cannot always be reliably reconstructed.
 
 # Blame Game Redux
 
-We've talked before about how, whenever an error occurs during compilation, there are many options for whom to blame, for instance, in the case of a hosted language like Qi, (1) the surface syntax, (2) the macro, (3) the core language syntax, (4) the target language (Racket) syntax.
+When an error occurs at _runtime_, the evaluator does not have access to the program syntax at all (TODO: is this right? E.g. with an unhandled error, does a stacktrace include syntax and srcloc information? If so, how does it get that?) and it is up to the runtime error handler – and the programmer – to explicitly provide this information via an appropriate error message.
+
+[We've talked before](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Dec-15-2023#getting-to-the-source) about how, whenever an error occurs _during compilation_, there are many options for whom to blame, for instance, in the case of a hosted language like Qi, (a) the surface syntax, (b) the macro, (c) the core language syntax, (d) the target language (Racket) syntax.
 
 There is no general rule that can be applied, and which expression should be blamed is decided on a case-by-case basis.
 
@@ -33,7 +35,7 @@ Here are some examples that illustrate each case.
 (~> (3) (my-amp add1 sqr))
 ```
 
-Here, we have a misuse of `my-amp`, and so, the surface syntax `(my-amp add1 sqr)` should be blamed.
+Here, the invocation provides more arguments than `my-amp` accepts, so we have a misuse of `my-amp`. The surface syntax `(my-amp add1 sqr)` should be blamed.
 
 ### Bad Macro
 
@@ -68,9 +70,9 @@ Here is an excerpt of the code generation parser for `amp`:
      #'(curry map-values onex)]))
 ```
 
-… then the argument to `map-values` could be uncompiled Qi syntax that the Racket expander would not understand. In this case, if we happen to try an expression like `(>< (~> sqr add1))`, the error might simply say "~>: undefined," as it would assume that `onex` is Racket syntax, and that `~>` should be either a function or a macro defined in the macro-defining module. There is no such identifier defined there, and so this would be the resulting error.
+… then the argument to `map-values` could be uncompiled Qi syntax that the Racket expander would not understand. In this case, if we happen to try an expression like `(>< (~> sqr add1))`, the error might simply say "~>: undefined," as it would assume that `onex`, in this case `(~> sqr add1)`, is Racket syntax, and that `~>` should be either a function or a macro defined in the macro-defining module. There is no such identifier defined there, and so this would be the resulting error.
 
-But this error would not be very helpful. It would be better to blame the `qi0->racket` macro (which delegates to this function as part of fulfilling expansion) for generating invalid syntax here. As this macro is part of the compiler for the core language, this is an instance of blaming the DSL core language.
+But this error alone would not be very helpful without context. _Where_ is `~>` undefined? Who tried to use that form? It would be better to blame the `qi0->racket` macro (which delegates to this function as part of fulfilling expansion) for generating invalid syntax here. As this macro is part of the compiler for the core language, this is an instance of blaming the DSL core language.
 
 ### Bad Target Syntax
 
@@ -84,23 +86,45 @@ If `mac` is a macro that happens to expect two arguments, then this would be a m
 
 Of course, this may have resulted from an incorrectly constructed Qi expression where the user explicitly passes a single argument to the invocation of `mac`, but there is no way for Qi to know the expected syntax of `mac` as it is a _Racket_ macro. As far as it is concerned, Qi produced correct Racket syntax here.
 
-## Preserving the Source Syntax
+# Preserving the Source Syntax
 
-So whom to blame is to be determined on a case-by-case basis. For the purposes of the Qi compiler, we at least need to have a reference to the source syntax so that in cases where we determine that it is the culpable party, we are in a position to blame it.
+Regardless of who we choose to blame, we should at least have the _ability_ to do so, in the form of a reference to the appropriate syntax.
 
-But this presented some difficulties.
+For the purposes of the Qi compiler, we often desire to blame the source syntax, and would like to preserve a reference to it through expansion.
 
-TODO
-first, the full stack of pointers is too expensive, memory wise
-unclear how to measure it though - OS tools or Racket native tools? unclear whether there are any reliable ways to do it.
-in any case, we are deciding to try the more modest approach of just preserving the original source syntax rather than the full stack of transformations
+We got started on this this time around, but it presented some difficulties.
 
-But that brought up some new concerns:
-in general, we want to propagate the property if defined, else create it
-but we don't want to propagate source syntax to certain positions (nested macros?)
-also, if multiple expressions are produced in the expansion, then it would be expensive to traverse them and attach the property to each component
-one option: in trying to determine blamable party, if property is not defined, check parent, and repeat until property is present. if not present, then that's an error
-But we may not have a way to access the parent
+[When we last discussed this](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Dec-15-2023#getting-to-the-source), we had initially considered two alternatives: (1) preserving the entire sequence of the forms taken on by the syntax, in a data structure (e.g. a stack), or (2) preserving only the immediately preceding syntax object, so that the stack is implicit. But upon further reflection, we felt that either of these options could be expensive, memory wise, and so discussed a third option, (3) preserving and propagating only the original syntax.
+
+## Why is preserving the syntax sequence expensive?
+
+Ordinarily, Racket does not retain the source syntax at all, so that once expansion is fulfilled, the preceding syntax object becomes dereferenced and can be garbage collected. Thus, the memory footprint comprises just the _currently expanding expression_.
+
+By preserving the preceding syntax object (or the entire stack – the cost should be the same in these two cases), we now inflate the memory needs by a factor of N, if there are N syntax objects in the sequence.
+
+TODO: each syntax object is a tree of syntax objects. Does this affect the memory needs so that the cost may be greater than linear? Do we ever need to propagate the syntax property to any nested expression in the produced syntax (discussed again below)?
+
+## Is this too high a cost?
+
+We discussed whether there were tools we could use to validate the performance impact we expect, both in time as well as, especially, space. We considered OS tools or Racket native tools such as installing and querying a custodian. But we seemed to conclude that there were no good tools that we knew of, that could be used for measurement purposes, to provide the kind of precise data we are looking for. We do not know, at this time, how to measure memory impact.
+
+## Preserving just the original syntax
+
+In any case, we felt that preserving just the original syntax would be a way to get around the (presumed high) memory cost.
+
+The way to propagate the source syntax is via a hidden syntax property attached to the expansion (hidden so as to keep it abstracted behind appropriate APIs). In general, we want to propagate the property if it is present, and otherwise create it with the current (i.e. generating) expression as its value.
+
+TODO: But we ran into some difficulties here (what difficulties?). Scratch notes:
+- we don't want to propagate source syntax to certain positions (nested macros?)
+- also, if multiple expressions are produced in the expansion, then it would be expensive to traverse them and attach the property to each component [do we actually need to worry about this? would it be sufficient to only propagate to the top level production?]
+- one option: in trying to determine blamable party, if property is not defined, check parent, and repeat until property is present. if not present, then that's an error
+- problem: But we may not have a way to access the parent [Typed Racket has an approach that might be relevant here?]
+
+# Rigorous benchmarks on every commit
+
+We reviewed (and after the meeting, merged) a [PR to gather new benchmark data](https://github.com/drym-org/qi/pull/150).
+
+Now, the new [`vlibench`](https://pkgs.racket-lang.org/package/vlibench) suite is invoked to give us a [rigorous performance report](https://drym-org.github.io/qi/competitive-benchmarks/) on _every commit_. Together with our [benchmark trends report](https://drym-org.github.io/qi/benchmarks/) (which, to be fair, as Dominik quipped, benchmarks GitHub's infrastructure! Still, it is useful to detect changes and give a rough idea of trends. Down the line, it might be possible to normalize the benchmarks against a reference computation each time, which just might make the results invariant to GitHub's changing infrastructure), this puts us in a very good position for monitoring Qi performance over time.
 
 # Next Steps
 
@@ -110,7 +134,7 @@ But we may not have a way to access the parent
 - Bring Qi meeting notes up to date
 - Review language composition proposal and implement a proof of concept.
 - Decide on appropriate reference implementations to use for comparison in new benchmarks report and add them.
-- Deforest other racket/list APIs via qi/list
+- Deforest other `racket/list` APIs via `qi/list`
 - Review whether we can continue optimizing a single syntax node at many levels
 - Preserve the source syntax through expansion in Syntax Spec.
 
