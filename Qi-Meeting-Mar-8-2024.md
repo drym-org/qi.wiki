@@ -72,7 +72,7 @@ Here is an excerpt of the code generation parser for `amp`:
 
 … then the argument to `map-values` could be uncompiled Qi syntax that the Racket expander would not understand. In this case, if we happen to try an expression like `(>< (~> sqr add1))`, the error might simply say "~>: undefined," as it would assume that `onex`, in this case `(~> sqr add1)`, is Racket syntax, and that `~>` should be either a function or a macro defined in the macro-defining module. There is no such identifier defined there, and so this would be the resulting error.
 
-But this error alone would not be very helpful without context. _Where_ is `~>` undefined? Who tried to use that form? It would be better to blame the `qi0->racket` macro (which delegates to this function as part of fulfilling expansion) for generating invalid syntax here. As this macro is part of the compiler for the core language, this is an instance of blaming the DSL core language.
+But this error alone would not be very helpful without context. _Where_ is `~>` undefined? _Who_ tried to use that form? It would be better to blame the `qi0->racket` macro (which delegates to this function as part of fulfilling expansion) for generating invalid syntax here. As this macro is part of the compiler for the core language, this is an instance of blaming the DSL core language.
 
 ### Bad Target Syntax
 
