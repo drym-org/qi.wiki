@@ -52,7 +52,7 @@ Here, the macro `my-amp` expands to an invalid use of the core `><` form. The ma
 
 Code generation of Racket from Core Qi is fulfilled by the `qi0->racket` macro, which, as part of its operation, delegates to helper functions that parse syntax for specific forms.
 
-Here is an excerpt showing the operation of `qi0->racket` and its delegation to the parser for `amp`. `amp-form` is simply a syntax class that matches valid `amp` syntax like `(>< sqr)`:
+To illustrate, here is an excerpt showing the operation of `qi0->racket` and its delegation to the parser for `amp`. `amp-form` here is simply a syntax class that matches valid `amp` syntax like `(>< sqr)`:
 
 ```
 (define-syntax (qi0->racket stx)
