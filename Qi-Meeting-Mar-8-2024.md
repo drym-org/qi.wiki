@@ -1,8 +1,8 @@
 # The Elusive Source Syntax
 
-***DRAFT: The TODOs below need to be addressed**
+**DRAFT: The TODOs below need to be addressed**
 
-**Qi Meeting Mar 8 2024***
+***Qi Meeting Mar 8 2024***
 
 **Adjacent meetings:** [[Previous|Qi Meeting Mar 1 2024]] | [[Up|Meeting Notes]] | Next [None]
 
