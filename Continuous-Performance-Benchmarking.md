@@ -49,4 +49,4 @@ The benchmark data is a JSON file in the `gh-pages` branch of the repo. If it en
 1. Locally checkout the `gh-pages` branch and ensure it is up to date with the upstream `drym-org` branch.
 2. Manually edit the `benchmarks/data.js` JSON file and fix it.
 3. Commit it and push it upstream.
-4. Any push upstream should automatically get deployed to the Pages site, so just wait a few minutes and then visit https://drym-org.github.io/qi/benchmarks/
+4. Any push upstream should automatically get deployed to the Pages site (you should see this happen in the [Actions](https://github.com/drym-org/qi/actions) tab), so just wait a few minutes and then visit https://drym-org.github.io/qi/benchmarks/
