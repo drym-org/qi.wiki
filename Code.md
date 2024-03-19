@@ -13,4 +13,5 @@
 * [[Creating Libraries for Qi]]
 * [[Coding Conventions]]
 * [[Measuring Performance]]
+* [[The Expander]]
 * [[The Compiler]]
