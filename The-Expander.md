@@ -2,7 +2,7 @@ The Qi expander is implemented with [Syntax Spec](https://github.com/michaelball
 
 The expander expands Qi surface syntax (including macros) to the Qi core language. This core language is then compiled to Racket.
 
-To see what a Qi expression expands to, you could use `phase1-eval` from the `syntax/macro-testing` collection. For example:
+To see what a Qi expression expands to, you could use the `expand-flow` compile-time function to expand expressions on demand. This function expects to be called during macroexpansion, so you can use the `phase1-eval` utility from the `syntax/macro-testing` collection to do that. For example:
 
 ```
 (require qi
