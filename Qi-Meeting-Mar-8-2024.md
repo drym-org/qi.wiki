@@ -1,7 +1,5 @@
 # The Elusive Source Syntax
 
-**DRAFT: The TODOs below need to be addressed**
-
 ***Qi Meeting Mar 8 2024***
 
 **Adjacent meetings:** [[Previous|Qi Meeting Mar 1 2024]] | [[Up|Meeting Notes]] | Next [None]
@@ -9,6 +7,8 @@
 # Summary
 
 We started to investigate ways to preserve source syntax through expansion in [Syntax Spec](https://github.com/michaelballantyne/syntax-spec), for the purposes of providing appropriate error messages. We also merged the integration of the new benchmarking suite ([vlibench](https://pkgs.racket-lang.org/package/vlibench)) with CI so that it will run benchmarks on every commit.
+
+[Note that there are a couple of unaddressed TODOs in the notes below. If you have any context on them, please feel free to edit the post as needed.]
 
 # Background
 
@@ -108,7 +108,7 @@ Ordinarily, Racket does not retain the source syntax at all, so that once expans
 
 By preserving the preceding syntax object (or the entire stack – the cost should be the same in these two cases), we now inflate the memory needs by a factor of N, if there are N syntax objects in the sequence.
 
-TODO: each syntax object is a tree of syntax objects. Does this affect the memory needs so that the cost may be greater than linear? Do we ever need to propagate the syntax property to any nested expression in the produced syntax (discussed again below)?
+TODO: each syntax object is a tree of syntax objects. Does this affect the memory needs so that the cost may be greater than linear? (Possibly: each expansion step produces a syntax object with K component syntax objects. Each of these when expanded does the same, so that the growth in number of syntax objects is exponential, yielding something like K^N syntax objects for N expansion steps).
 
 ## Is this too high a cost?
 
@@ -120,11 +120,14 @@ In any case, we felt that preserving just the original syntax would be a way to 
 
 The way to propagate the source syntax is via a hidden syntax property attached to the expansion (hidden so as to keep it abstracted behind appropriate APIs). In general, we want to propagate the property if it is present, and otherwise create it with the current (i.e. generating) expression as its value.
 
-TODO: But we ran into some difficulties here (what difficulties?). Scratch notes:
-- we don't want to propagate source syntax to certain positions (nested macros?)
-- also, if multiple expressions are produced in the expansion, then it would be expensive to traverse them and attach the property to each component [do we actually need to worry about this? would it be sufficient to only propagate to the top level production?]
-- one option: in trying to determine blamable party, if property is not defined, check parent, and repeat until property is present. if not present, then that's an error
-- problem: But we may not have a way to access the parent [Typed Racket has an approach that might be relevant here?]
+But we ran into some difficulties here, including:
+
+- we don't want to propagate the source syntax to certain positions (nested macros?), and determining when to propagate vs not may not be easy
+- if multiple expressions are produced in the expansion, then it would be expensive to traverse them and attach the property to each component [do we actually need to worry about this? would it be sufficient to only propagate to the top level production?]
+
+One option we considered was that in trying to determine the blamable party, if the property is not defined on the syntax, then check the parent syntax, and repeat until we find the property. If the property is not present, then that's an error. But a problem with this is, we may not have a way to access the parent.
+
+We later discovered that Typed Racket has had to tackle a similar problem, and has an approach that might be relevant here in the [Source Syntax](https://docs.racket-lang.org/source-syntax/index.html#(def._((lib._syntax%2Fsource-syntax..rkt)._recover-source-syntax))) package.
 
 # Rigorous benchmarks on every commit
 
