@@ -1,5 +1,6 @@
 # Regular Meetings
 
+* [[Mar 15 2024 (It's Syntax All the Way Up)|Qi Meeting Mar 15 2024]]
 * [[Mar 8 2024 (The Elusive Source Syntax)|Qi Meeting Mar 8 2024]]
 * [[Mar 1 2024 (An Extensible Compiler)|Qi Meeting Mar 1 2024]]
 * [[Feb 2 2024 (Schrodinger's Probe)|Qi Meeting Feb 2 2024]]
