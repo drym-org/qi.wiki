@@ -214,4 +214,4 @@ In getting this release ready, we took a number of shortcuts to get the job done
 
 # Attendees
 
-Dominik, Ferdinand, Hendrik, Michael, Sid
+Ariana, Dominik, Ferdinand, Hendrik, Michael, Sid
