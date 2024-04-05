@@ -1,5 +1,6 @@
 # Regular Meetings
 
+* [[Mar 29 2024 (Breaking Out of the Sandbox)|Qi Meeting Mar 29 2024]]
 * [[Mar 22 2024 (Looking Inside the Black Box)|Qi Meeting Mar 22 2024]]
 * [[Mar 15 2024 (It's Syntax All the Way Up)|Qi Meeting Mar 15 2024]]
 * [[Mar 8 2024 (The Elusive Source Syntax)|Qi Meeting Mar 8 2024]]
