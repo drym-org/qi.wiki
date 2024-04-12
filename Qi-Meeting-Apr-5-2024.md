@@ -30,7 +30,7 @@ Although contracts can wrap any value, in practice, due to the performance cost 
 
 In general, we'd like to use contracts to mimic the behavior of the first function in the fused sequence that received an incorrect value, thus keeping the deforested implementation hidden from users.
 
-The above approach allows us to report errors at the producer end (e.g. `range`) of the pipeline, but if there are any errors encountered in transformers or consumers, those would not be caught.
+The above approach allows us to report errors at the [producer](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Oct-6-2023#producers-transformers-and-consumers) end (e.g. `range`) of the pipeline, but if there are any errors encountered in transformers or consumers, those would not be caught.
 
 So far, we haven't had any transformers (i.e. just `filter` and `map` so far) that could raise a runtime error. On the consumer end, we've only really had `car` up to this point, which of course can raise a runtime error if it receives an empty list. We take a different approach there, of creating and then breaking a "virtual contract." That is, if we encounter an empty list, we manually construct a contract appropriate for `car`, and then intentionally break it by passing it an empty list, while providing the contract the source context forwarded up to this point (so that the correct source expression would be highlighted in the IDE). This emulates the error that would have occurred had `car` been invoked directly (instead of via our deforested implementation that mimics `car`). It incurs a performance penalty, but that's OK because it's an error anyway, and in practice, in fact, this mechanism isn't ever actually hit! TODO: why not?
 
