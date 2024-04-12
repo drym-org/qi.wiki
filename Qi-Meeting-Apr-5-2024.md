@@ -119,6 +119,59 @@ We don't have tracebacks in Racket because Racket is a _continuation-based_ lang
 
 In any case, in the absence of a traceback, it's all the more important to generate good error messages with proper source location information. While a stack trace allows providing users a good starting point for debugging without any special effort on the part of the programmer, providing good error messages in Racket requires proper use of appropriate error reporting tools such as contracts and the appropriate exceptions. That's why it's important to get this right for Qi, and ideally, to develop any useful tools and best practices along the way that could improve error reporting in the Racket ecosystem more broadly.
 
+### A Response
+
+On Discord, Sam T pointed out some errors in the above and provided many clarifications. The conversation is reproduced below:
+
+>samth — Today at 12:47 PM
+>I think the discussion here (https://github.com/drym-org/qi/wiki/Qi-Meeting-Apr-5-2024#no-traceback) is confused in several ways.
+>1. Racket does provide what are described as "tracebacks" here. Just as an example, you can look at this result file: https://pkg-build.racket-lang.org/server/built/test-fail/GLPK.txt. Everything after context: is exactly a traceback (or a stack trace, as it is usually called).
+>2. Given (1), why do people think Racket doesn't have stack traces? One reason is that Racket stack traces sometimes contain fewer stack frames than you might get in Python. There are two big reasons for this. One is that the Racket compiler (including Chez here) performs inlining and other optimizations which can eliminate function calls. Python doesn't do that. Java and JavaScript, which do, keep track of all that information at runtime to give you a stack trace as if there was no inlining. A second reason is that Racket does not keep stack frames around for tail calls. A third reason is that sometimes macro-generated code does not have any source location information and so the frame doesn't have anything useful to say.
+>3. What about errortrace? It rewrites the program to use continuation marks (prompts are not involved) to keep track of where in the computation you are. This does two things. First, it adds "stack frames" for every nested expression around the site of the error (eg let, if), not just function calls. So this is a lot more information than you would have anywhere else. Second, those continuation marks are part off the program, so they can't be affected by optimization. Thus the first reason can't apply any more. However, continuation marks respect tail calls, and so tail calls are still missing from the stack trace in the errortrace-generated stack trace.
+>4. Why doesn't everyone use errortrace? First, it's not the default. Second, it causes 10x or more slowdowns.
+
+>Sid — Today at 1:00 PM
+>Thank you, that definitely helps to understand it further! Do you mind if I include it, or excerpts from it, as a response in that section?
+
+>Does the package index use errortrace when reporting build failures? It could be useful if it did
+
+>Interesting, if I understand you correctly, errortrace should recover (or prevent the elimination of) all of the stack frames resulting from function invocation (same as what's available in other, callstack based languages, minus tail calls which seems like it would be noise anyway), but in addition also contains frames around all nested expressions. That sounds very useful indeed!
+
+>samth — Today at 1:10 PM
+>First, sure, you're welcome to include that. Second, the pkg index does not use errortrace, and the stack trace for build failures is not usually useful, since it's the stack trace of the expander/compiler at that poing. It could be used during testing, but that would (a) use a lot more resources and (b) not necessarily do as much as you'd want (see below). But also I don't really recall a situation where it would have helped much.
+
+>Third, Racket is a "callstack based language" in the sense you mean. It works basically the same way, and reports errors in basically the same way, as Python or C. The difference is in how much optimization happens/how much the debug info system tracks those optimizations.
+
+>Chicken Scheme, or GHC Haskell, are not stack based in the relevant sense, and they have to work somewhat harder to produce stack traces.
+
+>Also, the lack of frames for tail calls really can be confusing sometimes, it's not just noise. What would be noise would be repeated frames from the same call, and there have been proposals to address that, but Racket doesn't do anything special there.
+
+>Fourth, one additional limitation of errortrace is that because it is implemented by rewriting code as it is evaluated, already-compiled code is not affected. So if you have something compiled already and that's an important part of the stack trace, those parts will be entirely missing in errortrace-based stack traces. If you want to get the most out of errortrace, you need to either recompile your program in errortrace-using mode, or remove compiled versions of the program so that Racket recompiles them on-the-fly.
+
+>Sid — Today at 1:20 PM
+>That is very handy to know, and could account for why errortrace isn't used more (e.g. if the user didn't know this, they might assume errortrace isn't useful after using it the first time on compiled code... that might be me lol. I'll explore it more in depth)
+
+>Sid — Today at 1:20 PM
+>ah so even the first frame is removed... that is surprising
+
+>samth — Today at 1:21 PM
+>Note that all of this is explained in the errortrace quick start: https://docs.racket-lang.org/errortrace/quick-instructions.html
+
+>samth — Today at 1:22 PM
+>This has to be true so that, for example, mutually-recursive functions or programming in continuation-passing-style do not grow the stack endlessly.
+
+>Sid — Today at 1:29 PM
+>"keep track of all that information at runtime to give you a stack trace as if there was no inlining" - is this something that would be possible for Racket to do, or does the existence of errortrace make this moot?
+
+>Sid — Today at 1:33 PM
+>Out of curiosity, why doesn't it detect such repeating sequences and preserve representative initial frames, like a, b, a, b, a, b, ... becoming a, b ?
+
+>samth — Today at 1:36 PM
+>Those are both things that are possible to do (C, for example, does what Racket would need to do for the first, the second hasn't been done that I know of). Detecting repetition in general is hard of course, but easy in simple cases. They would both require significant implementation effort, and potentially have runtime  or compile time (or both) costs.
+
+>Sid — Today at 1:39 PM
+>Gotcha, thanks for explaining all this!!
+
 ## Did You Mean ...?
 
 We also looked at the new "Did you mean ...?" style hints in python error messages. We felt that the kind of analysis that would be required here -- for instance, determining identifiers bound in scope and comparing those against syntax errors in terms of Levenstein distance, to recognize misspelled identifiers -- would be more appropriate to do at the level of Racket than at the level of Qi.
