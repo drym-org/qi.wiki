@@ -176,7 +176,7 @@ This is effectively identical to option A and has the same benefits and drawback
 - Ensure that we follow the [protocol for integration branches](https://github.com/drym-org/qi/wiki/Collaboration-Workflows#using-an-integration-branch) (which function as the development branch from option A, but on an as-needed basis)
 - For users who want to deploy software relying on a specific immutable version of Qi, encourage (e.g. via docs) use of the git protocol in their `info.rkt` dependencies. Although this doesn't receive first-class treatment (yet), that is irrelevant in deployment settings.
 
-A compelling advantage of this approach is that it offloads the overhead of release management to the more concrete tasks of writing good and comprehensive tests on an ongoing basis.
+A compelling advantage of this approach is that it offloads the overhead of release management to the more concrete tasks of writing good and comprehensive tests on an ongoing basis. These tests serve as proof of release-worthiness.
 
 **Benefits**: The best of A and B.
 
