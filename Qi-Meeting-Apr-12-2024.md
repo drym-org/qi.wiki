@@ -55,7 +55,7 @@ It turns out there was some confusion and, long story short, we've already "rele
 
 The confusion was that everyone had an idea of what releases entail, and while all were self-consistent, none was quite accurate. Dominik assumed we are using a designated branch (e.g. `4.0`) for each release, and that the main branch was for daily development. Sid knew that the `main` branch was actually used by users, but assumed that if they wanted to use a specific version rather than the development version, they could just indicate the desired version in their `info.rkt`.
 
-In fact, neither of these is quite true. We do use `main` for daily development but this is _also_ the branch that's directly released to users on every commit. For efforts that are likely to involve a lot of coordination and possible backwards incompatibilities, we have sometimes used [integration branches](https://github.com/drym-org/qi/wiki/Collaboration-Workflows#rebasing-an-integration-branch) like the recent [`lets-write-a-qi-compiler`](https://github.com/drym-org/qi/pull/74) branch that was used for the `4.0` release. Additionally, we _do_ have release branches, called `3.0-maintenance` and `2.0-maintenance` (and so on). We _also_ have a `4.0` _tag_, which uniquely identifies an immutable commit corresponding to the 4.0 release.
+In fact, neither of these is quite true. We do use `main` for daily development but this is _also_ the branch that's directly released to users on every commit. For efforts that are likely to involve a lot of coordination and possible backwards incompatibilities, we have sometimes used [integration branches](https://github.com/drym-org/qi/wiki/Collaboration-Workflows#using-an-integration-branch) like the recent [`lets-write-a-qi-compiler`](https://github.com/drym-org/qi/pull/74) branch that was used for the `4.0` release. Additionally, we _do_ have release branches, called `3.0-maintenance` and `2.0-maintenance` (and so on). We _also_ have a `4.0` _tag_, which uniquely identifies an immutable commit corresponding to the 4.0 release.
 
 With all this support for indicating versions, surely, we haven't accidentally released somewhat backwards-incompatible work into production?
 
@@ -156,7 +156,6 @@ This is the traditional development model.
 ### B: Flying by the seat of our pants
 
 - By default, changes are merged directly into `main`
-- Integration branches for bigger components, either for velocity or for compatibility, periodically rebased to `main`
 
 Most packages in the Racket ecosystem follow this model.
 
@@ -181,7 +180,7 @@ A compelling advantage of this approach is that it offloads the overhead of rele
 
 **Benefits**: The best of A and B.
 
-**Drawbacks**: Same risks as B. Additionally, this requires periodic rebases of the integration branch.
+**Drawbacks**: Same risks as B. Additionally, this requires [periodic rebases of the integration branch](https://github.com/drym-org/qi/wiki/Collaboration-Workflows#rebasing-an-integration-branch).
 
 Essentially, what we are talking about here is a release practice called [continuous deployment](http://timothyfitz.com/2009/02/10/continuous-deployment-at-imvu-doing-the-impossible-fifty-times-a-day/). As that blog post talks about, _when done right_ (which takes care), it can provide significant advantages. As we do have a comprehensive array of tests (and are aiming for 100% coverage), that puts us in a good position to gain the advantages touted. Given the fourth bullet point above, accidentally releasing bugs also wouldn't be the end of the world. That brings us to:
 
