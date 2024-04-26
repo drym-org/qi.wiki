@@ -149,8 +149,9 @@ For now, given the conflicting versions of versions (i.e. Raco vs Git), here are
 
 This is the traditional development model.
 
-Benefits: conservative, this ensures that in-progress changes are frequently integrated but without risking consequences for users.
-Drawbacks: users get improvements infrequently unless they rely on the development branch. But the development branch in this model is often broken, so that relying on it is not practical. This model can sometimes compromise code quality, since the bar for merging into a development branch is lower, and tech debt tends to accumulate that isn't always addressed at release time.
+**Benefits**: conservative, this ensures that in-progress changes are frequently integrated but without risking consequences for users.
+
+**Drawbacks**: users get improvements infrequently unless they rely on the development branch. But the development branch in this model is often broken, so that relying on it is not practical. This model can sometimes compromise code quality, since the bar for merging into a development branch is lower, and tech debt tends to accumulate that isn't always addressed at release time.
 
 ### B: Flying by the seat of our pants
 
@@ -159,8 +160,9 @@ Drawbacks: users get improvements infrequently unless they rely on the developme
 
 Most packages in the Racket ecosystem follow this model.
 
-Benefits: users get improvements immediately, and it encourages a culture of releasing high quality improvements often without accumulating tech debt.
-Drawbacks: more risky, as merges into main are immediately available to users. Integrating diverse changes frequently requires more care and effort (case in point: our premature release).
+**Benefits**: users get improvements immediately, and it encourages a culture of releasing high quality improvements often without accumulating tech debt.
+
+**Drawbacks**: more risky, as merges into main are immediately available to users. Integrating diverse changes frequently requires more care and effort (case in point: our premature release).
 
 ### C: Snapshots
 
@@ -177,8 +179,9 @@ This is effectively identical to option A and has the same benefits and drawback
 
 A compelling advantage of this approach is that it offloads the overhead of release management to the more concrete tasks of writing good and comprehensive tests on an ongoing basis.
 
-Benefits: The best of A and B.
-Drawbacks: Same risks as B. Additionally, this requires periodic rebases of the integration branch.
+**Benefits**: The best of A and B.
+
+**Drawbacks**: Same risks as B. Additionally, this requires periodic rebases of the integration branch.
 
 Essentially, what we are talking about here is a release practice called [continuous deployment](http://timothyfitz.com/2009/02/10/continuous-deployment-at-imvu-doing-the-impossible-fifty-times-a-day/). As that blog post talks about, _when done right_ (which takes care), it can provide significant advantages. As we do have a comprehensive array of tests (and are aiming for 100% coverage), that puts us in a good position to gain the advantages touted. Given the fourth bullet point above, accidentally releasing bugs also wouldn't be the end of the world. That brings us to:
 
