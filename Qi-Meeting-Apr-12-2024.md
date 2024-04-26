@@ -144,8 +144,8 @@ For now, given the conflicting versions of versions (i.e. Raco vs Git), here are
 
 ### A: The traditional model
 
-- maintain a development branch that all in-progress changes are merged to
-- main is only updated when official releases are made
+- Maintain a development branch that all in-progress changes are merged to
+- `main` is only updated when official releases are made
 
 This is the traditional development model.
 
@@ -154,8 +154,8 @@ Drawbacks: users get improvements infrequently unless they rely on the developme
 
 ### B: Flying by the seat of our pants
 
-- By default, changes are merged directly into main
-- Integration branches for bigger components, either for velocity or for compatibility, periodically rebased to main
+- By default, changes are merged directly into `main`
+- Integration branches for bigger components, either for velocity or for compatibility, periodically rebased to `main`
 
 Most packages in the Racket ecosystem follow this model.
 
@@ -171,15 +171,16 @@ This is effectively identical to option A and has the same benefits and drawback
 ### D: Continuous Deployment
 
 - Same as B, but more carefully
+- Have comprehensive tests that run on every PR, and every commit
 - Ensure that we follow the protocol for integration branches (which function as the development branch from option A, but on an as-needed basis)
-- For users who want to deploy software relying on a specific immutable version of Qi, encourage (e.g. via docs) use of the git protocol in Raco's version field. Although this doesn't receive first-class treatment (yet), that is irrelevant in deployment settings.
+- For users who want to deploy software relying on a specific immutable version of Qi, encourage (e.g. via docs) use of the git protocol in their `info.rkt` dependencies. Although this doesn't receive first-class treatment (yet), that is irrelevant in deployment settings.
 
 A compelling advantage of this approach is that it offloads the overhead of release management to the more concrete tasks of writing good and comprehensive tests on an ongoing basis.
 
 Benefits: The best of A and B.
 Drawbacks: Same risks as B. Additionally, this requires periodic rebases of the integration branch.
 
-Essentially, what we are talking about here is a release practice called [continuous deployment](http://timothyfitz.com/2009/02/10/continuous-deployment-at-imvu-doing-the-impossible-fifty-times-a-day/). As that blog post talks about, _when done right_ (which takes care), it can provide significant advantages. As we do have a comprehensive array of tests (and are aiming for 100% coverage), that puts us in a good position to gain the advantages touted. Given the third bullet point above, accidentally releasing bugs also wouldn't be the end of the world. That brings us to:
+Essentially, what we are talking about here is a release practice called [continuous deployment](http://timothyfitz.com/2009/02/10/continuous-deployment-at-imvu-doing-the-impossible-fifty-times-a-day/). As that blog post talks about, _when done right_ (which takes care), it can provide significant advantages. As we do have a comprehensive array of tests (and are aiming for 100% coverage), that puts us in a good position to gain the advantages touted. Given the fourth bullet point above, accidentally releasing bugs also wouldn't be the end of the world. That brings us to:
 
 ## Communicating Release Practices to Users
 
