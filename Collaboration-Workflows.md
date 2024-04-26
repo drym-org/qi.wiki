@@ -11,6 +11,12 @@ Generally speaking, we _rebase away_ from main, and _merge towards_ main. For in
 1. The feature branch will represent the proposed state of the main branch and any would-be issues would be noticed prior to the merge.
 2. It avoids gratuitous complexity in the commit history (three-way merges, etc.) by ensuring that merging only happens in one direction (i.e. towards main).
 
+# Using an Integration Branch
+
+When collaborating on a set of changes, or if the changes are backwards incompatible, it's a good idea to start an integration branch.
+
+An integration branch is a branch created on the main `drym-org` Qi repo. That is, the branch should exist on the `drym-org` account rather than on your individual account. This allows PRs to be visible in the same way as they would be if they were done against the `main` branch, and in all respects makes it very similar to working on `main`. Such branches can function as the "development branch" on large collaborations like the [Qi 4 release](https://github.com/drym-org/qi/pull/74) that included the optimizing compiler.
+
 # Rebasing an Integration Branch
 
 For a large integration branch, it's a good idea to periodically rebase it onto main to minimize conflicts and complexity on the final rebase. This should be done with care, as any in-flight PRs against the integration branch would then not be mergable (without their being rebased). To avoid these issues, these periodic rebases should be done at points when all in-flight work has been integrated into the branch, and collaborators should be notified prior to doing the rebase in case they have any WIP branches that they haven't publicly shared. Integration branches are typically maintained on the `drym-org` fork rather than a personal fork. If this "remote" is called `upstream` in your config, you could use the following recipe:
