@@ -49,7 +49,7 @@ Additionally, it looks like it will require some refactoring to store a referenc
 
 # An Early Release?
 
-Although we recently released Qi 4 to great fanfare, and followed elaborate and carefully specified procedures to do the release, we never actually discussed just what these releases mean for users, and what impact a new version, like "4.0" that may be indicated in `info.rkt`, has.
+Although we recently released Qi 4 to great fanfare, and followed [elaborate and carefully specified procedures](https://github.com/drym-org/qi/wiki/Making-a-New-Release) to do the release, we never actually discussed just what these releases mean for users, and what impact a new version, like "4.0" that may be indicated in `info.rkt`, has.
 
 It turns out there was some confusion and, long story short, we've already "released" some in-progress work for `racket/list` deforestation. Hurray! 😅
 
