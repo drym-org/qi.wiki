@@ -1,5 +1,6 @@
 # Regular Meetings
 
+* [[Apr 12 2024 (Cat's Out of the Bag)|Qi Meeting Apr 12 2024]]
 * [[Apr 5 2024 (Who Needs Proofs?)|Qi Meeting Apr 5 2024]]
 * [[Mar 29 2024 (Breaking Out of the Sandbox)|Qi Meeting Mar 29 2024]]
 * [[Mar 22 2024 (Looking Inside the Black Box)|Qi Meeting Mar 22 2024]]
