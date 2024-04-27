@@ -271,6 +271,7 @@ Like closures, function application is also a very simple idea. Perhaps we can f
 
 (Some of these are carried over from last time)
 
+- Decide on a release model, document it in the user docs, and announce the performance regression (and the remedy) to users.
 - Improve unit testing infrastructure for deforestation.
 - Discuss and work out Qi's [theory of effects](https://github.com/drym-org/qi/wiki/Qi-Meeting-Jan-26-2024) and merge the [corresponding PR](https://github.com/drym-org/qi/pull/165).
 - Schedule a discussion for the [language composition proposal](https://github.com/drym-org/qi/wiki/Qi-Meeting-Feb-2-2024#language-composition) and implement a proof of concept.
