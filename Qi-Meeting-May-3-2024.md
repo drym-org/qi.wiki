@@ -84,7 +84,7 @@ After being initially dazzled by curlique syntax, some of us started to question
 
 … it didn't seem that it should work at all!
 
-The Qi expander is expecting _Qi forms_ -- that is, either Qi core syntax or Qi macros -- in the flow expression position in (flow <floe>). Yet, the above expansion seems to put a _Racket_ form in this position.
+The Qi expander is expecting _Qi forms_ -- that is, either Qi core syntax or Qi macros -- in the flow expression position in `(flow <floe>)`. Yet, the above expansion seems to put a _Racket_ form in this position.
 
 Michael confirmed that the expander (written in Syntax Spec), in addition to defining and providing the literal bindings for the Qi core language, does _literal_ matching of the form name rather than _datum_ matching, that is, it matches syntax not only in terms of the symbol name but also _where_ it is defined. The _compiler_ does datum matching, but Syntax Spec's design ensures that this is OK, since by the time the compiler receives syntax, it has already been validated.
 
