@@ -290,7 +290,7 @@ In the end, as it were, it was "a universe with no edge in space, no beginning o
 
 (credit: Remedios Varo)
 
-In any case, generally, as far as any "#lang raqit" or "#lang qi," the sentiment was that "thou shalt not mess with surface syntax," and that we should continue to focus our efforts on the many other interesting activities in which we are already engaged. Which of course, is very fair :)
+In any case, generally, as far as any "#lang raqit" or "#lang qi," the sentiment was that "thou shalt not mess with surface syntax," and that we should continue to focus our efforts on the many other interesting activities in which we are already engaged. Which of course, is very fair 😄
 
 # Decomposing Deforestation
 
