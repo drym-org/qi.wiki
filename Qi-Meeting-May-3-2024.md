@@ -344,7 +344,7 @@ Likewise, for `map` (with curlique and bracketed list syntax here):
 
 We discussed why multiple valued outputs here should imply that those values are _spliced_ in the result. That could have broader implications so it should be discussed and we should get feedback from community members on what they feel the consequences are, before committing to one path.
 
-As another possibility, this expression could result in a multi-valued continuation or even independent continuations (in accordance with Flowy Logic), where each value is a list output corresponding to mapping under one tine of the tee junction, as the following case illustrates:
+As another possibility, this expression could result in a multi-valued continuation or even independent continuations (in accordance with [Flowy Logic](https://docs.racket-lang.org/qi/Principles_of_Qi.html#%28part._.Flowy_.Logic%29)), where each value is a list output corresponding to mapping under one tine of the tee junction, as the following case illustrates:
 
 ```
 (map {-< add1 sub1} [1 2 3])  ;=> '(2 3 4) '(0 1 2)
