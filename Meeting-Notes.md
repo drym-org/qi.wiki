@@ -1,5 +1,6 @@
 # Regular Meetings
 
+* [[May 3 2024 (Nothing for a Creator to Do)|Qi Meeting May 3 2024]]
 * [[Apr 26 2024 (Our Take on Take)|Qi Meeting Apr 26 2024]]
 * [[Apr 12 2024 (Cat's Out of the Bag)|Qi Meeting Apr 12 2024]]
 * [[Apr 5 2024 (Who Needs Proofs?)|Qi Meeting Apr 5 2024]]
