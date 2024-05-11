@@ -282,7 +282,7 @@ We also considered a `#lang qi` that was purely Qi without Racket, so that no fl
 
 As a cautionary tale, Dominik shared an anecdote of how making a language "pure" doesn't always go according to plan. Recently, after a prolonged period of hard work on [Actor Basic](https://joe.cz/rrll/RRLL__Actor_Basic.html), the actors were communicating amongst themselves using an elegant protocol, and at long last, it had reached a stage where it was "perfect." But at this point, Dominik realized there was no way to interact with these actors and that introducing such a way would necessarily make the system "impure."
 
-In the end, as it were, it was "a universe with [...] no beginning or end in time, and nothing for a Creator to do."
+In the end, as it were, it was "a universe with no edge in space, no beginning or end in time, and nothing for a Creator to do."
 
 <div align="center">
   <img src="https://github.com/drym-org/qi/assets/401668/0699a86c-6008-48f4-9418-14071b952f05" width=40%>
