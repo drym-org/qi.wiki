@@ -373,7 +373,6 @@ Michael mentioned that there have been some recent changes to Syntax Spec syntax
 - Decide on appropriate reference implementations to use for comparison in the [new benchmarks report](https://drym-org.github.io/qi/competitive-benchmarks/) and add them.
 - Deforest other `racket/list` APIs via `qi/list`
 - Decide on whether there will be any deforestation in the Qi core, upon `(require qi)` (without `(require qi/list)`)
-- Review and merge the fixes for premature termination of compiler passes.
 - Continue investigating options to preserve or synthesize the appropriate source syntax through expansion for blame purposes.
 
 # Attendees
