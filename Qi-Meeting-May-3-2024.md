@@ -288,7 +288,7 @@ In the end, as it were, it was "a universe with no edge in space, no beginning o
   <img src="https://github.com/drym-org/qi/assets/401668/0699a86c-6008-48f4-9418-14071b952f05" width=40%>
 </div>
 
-(credit: Remedios Varo)
+(credit: Remedios Varo / Carl Sagan)
 
 In any case, generally, as far as any "#lang raqit" or "#lang qi," the sentiment was that "thou shalt not mess with surface syntax," and that we should continue to focus our efforts on the many other interesting activities in which we are already engaged. Which of course, is very fair 😄
 
