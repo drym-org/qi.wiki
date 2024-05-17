@@ -1,5 +1,6 @@
 # Regular Meetings
 
+* [[May 10 2024 (Rockin' Refactor)|Qi Meeting May 10 2024]]
 * [[May 3 2024 (Nothing for a Creator to Do)|Qi Meeting May 3 2024]]
 * [[Apr 26 2024 (Our Take on Take)|Qi Meeting Apr 26 2024]]
 * [[Apr 12 2024 (Cat's Out of the Bag)|Qi Meeting Apr 12 2024]]
