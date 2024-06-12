@@ -12,6 +12,7 @@
 * [[Making Code Contributions]]
 * [[Creating Libraries for Qi]]
 * [[Coding Conventions]]
+* [[Writing Tests]]
 * [[Measuring Performance]]
 * [[The Expander]]
 * [[The Compiler]]
