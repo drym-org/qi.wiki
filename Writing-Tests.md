@@ -10,6 +10,14 @@ Private functions should have no dedicated tests as it makes the codebase rigid 
 
 If some lines in a private function are uncovered by tests, write more thorough tests for public interfaces using the function so that those lines become covered. If public interfaces don't use those lines in the private function, then those lines are unnecessary and should be removed.
 
+# One Assertion Per Test
+
+If a test involves some setup and we'd like to assert several things once this environment has been set up, then abstract the setup component into a helper function and write multiple tests that invoke it and then each assert a single property.
+
+This ensures that if there is a failure, that it would neatly identify a single failing expectation instead of narrow it to several possibilities.
+
+This may not always be possible or advisable, but it is a good rule of thumb: aim for one assertion per test.
+
 # Tests for Triangulating Issues
 
 But in many cases, what's "public" is a matter of perspective. From the user's perspective, only the surface language is "public," and from this perspective we only need unit tests at the level of the surface syntax. But from a Qi developer's perspective, there are many levels in the codebase and each must fulfill certain well-specified contracts. Tests aren't just for catching bugs but are also useful as debugging tools to help us isolate issues as narrowly as possible. For this reason, we also write tests for "public" interfaces from a developer perspective, such as the expander as a whole, the compiler as a whole, individual compiler passes, individual rules in the compiler, etc.
