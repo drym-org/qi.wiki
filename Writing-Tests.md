@@ -20,7 +20,7 @@ This may not always be possible or advisable, but it is a good rule of thumb: ai
 
 # Tests for Triangulating Issues
 
-But in many cases, what's "public" is a matter of perspective. From the user's perspective, only the surface language is "public," and from this perspective we only need unit tests at the level of the surface syntax. But from a Qi developer's perspective, there are many levels in the codebase and each must fulfill certain well-specified contracts. Tests aren't just for catching bugs but are also useful as debugging tools to help us isolate issues as narrowly as possible. For this reason, we also write tests for "public" interfaces from a developer perspective, such as the expander as a whole, the compiler as a whole, individual compiler passes, individual rules in the compiler, etc.
+In many cases, what's "public" is a matter of perspective. From the user's perspective, only the surface language is "public," and from this perspective we only need unit tests at the level of the surface syntax. But from a Qi developer's perspective, there are many levels in the codebase and each must fulfill certain well-specified contracts. Tests aren't just for catching bugs but are also useful as debugging tools to help us isolate issues as narrowly as possible. For this reason, we also write tests for "public" interfaces from a developer perspective, such as the expander as a whole, the compiler as a whole, individual compiler passes, individual rules in the compiler, etc.
 
 Although it is a matter of perspective, hopefully it will be clear in context whether a function deserves dedicated tests or if it should only be tested via well-scoped higher-level functionality using it.
 
@@ -32,7 +32,7 @@ For an identified bug or potential bug, in addition to ensuring that the test pa
 
 ## Coverage Strategies
 
-Qi aims for 100% test coverage. In some instances, it can be tricky to achieve coverage. Here are some strategies for dealing with such cases. There are also cases where code either need not, or cannot, be covered by tests. These are rare, but examples of this include:
+Qi aims for 100% test coverage. In some instances, this can be tricky to achieve. Here are some strategies for dealing with such cases. There are also cases where code either need not, or cannot, be covered by tests. These are rare, but examples of this include:
 
 - Code that is only hit when using a custom evaluator (e.g. a sandboxed evaluator), which does not count for coverage
 - Contract code that is never hit due to arity fast-tracking (i.e. the Racket evaluator checking arity first before asserting a contract)
