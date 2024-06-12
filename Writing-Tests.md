@@ -14,7 +14,7 @@ If some lines in a private function are uncovered by tests, write more thorough 
 
 If a test involves some setup and we'd like to assert several things once this environment has been set up, then abstract the setup component into a helper function and write multiple tests that invoke it and then each assert a single property.
 
-This ensures that if there is a failure, that it would neatly identify a single failing expectation instead of narrow it to several possibilities.
+This ensures that if there is a failure, then it would neatly identify a single failing expectation instead of narrowing it to several possibilities.
 
 This may not always be possible or advisable, but it is a good rule of thumb: aim for one assertion per test.
 
