@@ -6,9 +6,9 @@ See the guide to `qi-test` in the [[Source Code Overview]].
 
 The purpose of unit tests is to validate _what_ a function does, not _how_ it does it. That's why we test only public interfaces rather than private functions used within.
 
-If some lines in a private function are uncovered by tests, write more thorough tests for public interfaces using the function so that those lines become covered. If public interfaces don't use those lines in the private function, then those lines are unnecessary and should be removed.
+Private functions should have no dedicated tests as it makes the codebase rigid and inflexible to changing implementations.
 
-Private functions should have no dedicated tests as it makes the codebase rigid and inflexible to changing implementations. To reiterate: the tests ensure that the code functions a certain way, not how they do it.
+If some lines in a private function are uncovered by tests, write more thorough tests for public interfaces using the function so that those lines become covered. If public interfaces don't use those lines in the private function, then those lines are unnecessary and should be removed.
 
 # Tests for Triangulating Issues
 
