@@ -24,6 +24,10 @@ But in many cases, what's "public" is a matter of perspective. From the user's p
 
 Although it is a matter of perspective, hopefully it will be clear in context whether a function deserves dedicated tests or if it should only be tested via well-scoped higher-level functionality using it.
 
+# Valid Regression Tests
+
+For an identified bug or potential bug, in addition to ensuring that the test passes with the appropriate fix, also ensure that the test fails in the absence of the fix. The ensures that the test is valid and capable of detecting regression.
+
 # Test Coverage
 
 ## Coverage Strategies
