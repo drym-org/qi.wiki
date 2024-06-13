@@ -37,6 +37,8 @@ Qi aims for 100% test coverage. In some instances, this can be tricky to achieve
 - Code that is only hit when using a custom evaluator (e.g. a sandboxed evaluator), which does not count for coverage
 - Contract code that is never hit due to arity fast-tracking (i.e. the Racket evaluator checking arity first before asserting a contract)
 
+These could still have remedies in some cases, but otherwise could be excluded from coverage, as discussed below.
+
 ### Replace lambdas with named functions
 
 If there is a lambda whose body is never evaluated in tests (e.g. due to the contract arity fast-tracking mentioned above), then consider replacing the lambda with a named function. If this named function is a standard function such as `identity`, or a function defined and tested in another module, then that should be all you need to do. Otherwise, if it is a new function you will be defining locally, then write a separate unit test for this function to validate its behavior. This should now result in the code being fully covered.
@@ -45,4 +47,4 @@ If there is a lambda whose body is never evaluated in tests (e.g. due to the con
 
 If the code cannot or need not be covered and you need to add an exclusion, you can do this by placing the code that should not be covered in a submodule. Submodules are, by default, [ignored by the coverage checker](https://docs.racket-lang.org/cover/api.html#%28def._%28%28lib._cover%2Fmain..rkt%29._irrelevant-submodules%29%29).
 
-Important: Remember to add a comment explaining why the code cannot/need not be covered, so that if there are any changes to the code in the future, understanding this reason will help reveal whether the changes are subject to the same limitation or not.
+**Important**: Remember to add a comment explaining why the code cannot/need not be covered, so that if there are any changes to the code in the future, understanding this reason will help reveal whether the changes are subject to the same limitation or not.
