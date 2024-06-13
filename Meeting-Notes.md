@@ -1,5 +1,6 @@
 # Regular Meetings
 
+* [[Jun 7 2024 (Another Step on a Winding Staircase)|Qi Meeting Jun 7 2024]]
 * [[May 31 2024 (Aligning for Distant Horizons)|Qi Meeting May 31 2024]]
 * [[May 10 2024 (Rockin' Refactor)|Qi Meeting May 10 2024]]
 * [[May 3 2024 (Nothing for a Creator to Do)|Qi Meeting May 3 2024]]
