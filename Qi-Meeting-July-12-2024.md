@@ -10,9 +10,9 @@ We discussed what good Git practices might look like for the Qi repo, and also d
 
 # Background
 
-We're still working on providing deforested list APIs. Ben posted a truly gargantuan code review on Dominik's PR including many substantive comments but also meta comments regarding development and specifically Git practices. It brought up the question of what good commit practices look like, and which practices would be best for us to follow.
+We're still working on providing deforested list APIs. Ben posted a truly gargantuan code review on [Dominik's PR](https://github.com/drym-org/qi/pull/175) including many substantive comments but also meta comments regarding development and specifically Git practices. It brought up the question of what good commit practices look like, and which practices would be best for us to follow.
 
-Sid started refactoring deforestation to operate via the intermediary of an explicit core language form, `#%deforestable`.
+Sid started [refactoring deforestation](https://github.com/dzoep/qi/pull/2) to operate via the intermediary of an explicit core language form, `#%deforestable`.
 
 # The Space of Git Practices
 
@@ -77,12 +77,12 @@ In practice, we do not always write tests at the same time as the code we change
 
 A modern convention for commit messages employs the following schema:
 
-- The first line is a short summary, < 62 characters
+- The first line is a short summary, ≤ 50 characters
 
 Sometimes, this summary is sufficient to describe the changes clearly and effectively. But if not, then for the rest of the commit message:
 
 - There must be an empty line after the summary line
-- The remaining message should describe the changes and considerations in more detail, and consisting of paragraphs with each line up to 79 characters long
+- The remaining message should describe the changes and considerations in more detail, and consisting of paragraphs with each line up to 72 characters long
 
 The advantage of following this convention is that Git tools and web UIs recognize it and will format it in the appropriate way to improve readability.
 
@@ -90,7 +90,7 @@ But the argument could be made that such detailed descriptions should be include
 
 Yet, commit messages, source comments, PR descriptions, and documentation are used in different ways and in different settings. When we read documentation, we are trying to understand the behavior as it is now. When we read source comments, we are in the middle of modifying that code or are trying to learn more about it. When we look at commit messages, we are trying to gain narrative context of how things got to be the way they are, or are trying to debug a problem that was introduced at some point in the past. We typically only look at PR descriptions during the process of code review -- additionally, they are specific to the repo hosting provider (e.g. GitHub) and are not portable and self-contained within the repo.
 
-As these are all fairly different, it wouldn't hurt to "denormalize" the context across all of these different categories of things. At the same time, we really don't want to spend too much time on any particular thing.
+As these are all fairly different use cases, for the same reason as with databases, it wouldn't hurt to "denormalize" the context across all of these different categories of things. At the same time, we really don't want to spend too much time on any particular thing.
 
 **Principle**: _Commit messages should be brief but self-contained (denormalized)._
 
@@ -119,6 +119,8 @@ Of course, this complexity can be modeled by Git branches. The full set of commi
 That is, preserving the causal sequence is valuable regardless of the quality of commit messages. But messiness of the commit history can still incur a greater cost in developer time despite this value, so there is a balance to be struck.
 
 **Principle**: _Avoid squashing large sets of changes._
+
+As we have also the principle of reordering commits only when it is trivial to do, with a little care it would be best to avoid such issues arising in the first place, by making a best effort being proactive about representing the causal sequence in commits that strive to meet the principles outlined here, at the same time without being overly pedantic.
 
 # In Sum: Getting Commits Right
 
