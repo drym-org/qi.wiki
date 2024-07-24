@@ -41,9 +41,9 @@ Consistency of every commit is a high bar, and it may not always be convenient t
 
 These are worth considering as we continue to discuss the tradeoffs.
 
-Principle: _Commits should be consistent._
+**Principle**: _Commits should be consistent._
 
-Strategy: Before committing, run tests and ensure they pass.
+**Strategy**: Before committing, run tests and ensure they pass.
 
 Though useful in principle, in practice, consistent commits seem to be much harder to achieve than "cohesive" ones (discussed below). It would be useful to see if there are any strategies we could adopt to make achieving consistency more convenient.
 
@@ -51,9 +51,9 @@ Though useful in principle, in practice, consistent commits seem to be much hard
 
 A cohesive commit is one where all of the changes are guided by the same goal -- the question "Why?" has a single answer. A commit including unrelated changesets that happen to have been done concurrently is a hodgepodge.
 
-Principle: _Commits should be cohesive._
+**Principle**: _Commits should be cohesive._
 
-Strategy: Use a tool like Magit to compose your commit by staging individual changes that are related to one another.
+**Strategy**: Use a tool like Magit to compose your commit by staging individual changes that are related to one another.
 
 A cohesive changeset is not necessarily consistent, nor is the reverse true.
 
@@ -61,15 +61,15 @@ For example, a commit could include a bugfix as well as broad formatting improve
 
 Returning to "small vs large" for a moment, consider a set of linting changes that simply improve formatting, variable naming, etc. There could be a dozen individual changes involved. Each of these changes on its own would constitute a "cohesive" commit. In such cases, though, it would be better to commit them all at once since in this example, the composed set of changes itself is cohesive.
 
-Principle: _Small, cohesive changesets should be combined into one commit if their union is cohesive_.
+**Principle**: _Small, cohesive changesets should be combined into one commit if their union is cohesive_.
 
-Example: Lint.
+**Example**: Lint.
 
 ## Complete vs Partial
 
 A complete commit is not only cohesive but includes everything entailed in the concept being introduced into the codebase. For instance, adding a new feature and adding tests for that feature could be two separate cohesive commits, but neither of these commits on their own would be "complete." A commit combining these two changesets would be.
 
-Principle: _Commits should be complete_.
+**Principle**: _Commits should be complete_.
 
 In practice, we do not always write tests at the same time as the code we change, for many reasons. Once again, completeness seems much harder to achieve in practice than cohesiveness. It's impossible to always anticipate all the changes that are implied by a changeset.
 
@@ -92,7 +92,7 @@ Yet, commit messages, source comments, PR descriptions, and documentation are us
 
 As these are all fairly different, it wouldn't hurt to "denormalize" the context across all of these different categories of things. At the same time, we really don't want to spend too much time on any particular thing.
 
-Principle: _Commit messages should be brief but self-contained (denormalized)._
+**Principle**: _Commit messages should be brief but self-contained (denormalized)._
 
 This ensures that commit messages tell a complete, if abbreviated, story, without being too onerous to write. The 80-20 rule applies here -- we can get a commit message that's 80% as good as it could be with only 20% of the effort it would take to get a perfect message. We can certainly strive for "good enough" here. Following the schema above is becoming widely accepted, and it doesn't take any additional time once we are used to it, so we might as well adhere to it.
 
@@ -106,9 +106,9 @@ On the other extreme, we could have many commits over a small timespan of change
 
 Yet, the timescale is in some sense arbitrary. Where do we draw the line for when it is appropriate to squash and reorder commits? One position could be that it is acceptable to do so within a pull request that has a single author (i.e. individual PRs, but not integration branches, nor the main branch). It could be argued that squash-merging is just a convenient -- and arguably overly simplistic -- boundary point in the spectrum of possibilities for representing the PR's changes on the main branch -- thus, fixing up commits within the PR is just a more nuanced version of this. On the other hand, retroactively curating commits is extra work that may not feel worthwhile. It's easier to squash-merge and just be done with it.
 
-Principle: _Reorder and fixup commits within PRs if it is trivial to do._
+**Principle**: _Reorder and fixup commits within PRs if it is trivial to do._
 
-Example: Renaming a variable in one commit, followed by a second commit much later doing the same thing in a function that was left out of the change initially. Here, the commits could be reordered and combined.
+**Example**: Renaming a variable in one commit, followed by a second commit much later doing the same thing in a function that was left out of the change initially. Here, the commits could be reordered and combined.
 
 ## "Death of the Author"
 
@@ -118,7 +118,7 @@ Of course, this complexity can be modeled by Git branches. The full set of commi
 
 That is, preserving the causal sequence is valuable regardless of the quality of commit messages. But messiness of the commit history can still incur a greater cost in developer time despite this value, so there is a balance to be struck.
 
-Principle: _Avoid squashing large sets of changes._
+**Principle**: _Avoid squashing large sets of changes._
 
 # In Sum: Getting Commits Right
 
@@ -146,7 +146,7 @@ We also discussed that we will need to use something other than the require-time
 
 ## Do we need a Racket/List Clone with Deforestation?
 
-After discussion, we agreed this would be too many options. There's never a case where we would want to use _both_ `racket/list` _and_ `qi/list`. Thus, we should only provide one.
+After discussion, we agreed this would be too many options. There's never a case where we would want to use _both_ `racket/list` _and_ `qi/list`. Therefore, we should only provide one.
 
 # Next Steps
 
