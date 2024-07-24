@@ -94,6 +94,8 @@ As these are all fairly different use cases, for the same reason as with databas
 
 **Principle**: _Commit messages should be brief but self-contained (denormalized)._
 
+**Strategy**: Instead of treating the commit message as a quick label, just spend a moment thinking about why you're making this commit, and write that down -- your in-the-moment thoughts may be interesting to read, and are not captured anywhere else!
+
 This ensures that commit messages tell a complete, if abbreviated, story, without being too onerous to write. The 80-20 rule applies here -- we can get a commit message that's 80% as good as it could be with only 20% of the effort it would take to get a perfect message. We can certainly strive for "good enough" here. Following the schema above is becoming widely accepted, and it doesn't take any additional time once we are used to it, so we might as well adhere to it.
 
 ## Short timeframe vs long timeframe
