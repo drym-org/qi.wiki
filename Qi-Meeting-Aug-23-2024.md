@@ -27,17 +27,19 @@ As this change implied moving away from optimizing host language _function appli
 - Should they be drop-in replacements for `racket/list` forms?
 - Fine and blanket templates are useful to capture computed values at runtime as arguments. How do we do this for these new forms?
 
-## Bindings to the Rescue?
+## Any Resemblance to Functions Living or Dead is Purely Coincidental
 
-One answer is that as these are new forms, they can have any syntax we like. By selecting a simple syntax that is sufficient in practice, we can avoid complexity in the implementation that we had to introduce (like "vindaloo" curries) in the existing implementation in order to support Racket's syntax for these forms. When we need to, we can use bindings as an isomorphic replacement for templates, like this:
+One answer is that as these are new forms and are not functions (even though they resemble known and standard functions), they can have any syntax we like. By selecting a simple syntax that is sufficient in practice, we can avoid complexity in the implementation that we had to introduce (like "vindaloo" curries) in the existing implementation in order to support Racket's syntax for these forms. When we need to, we can use bindings as an isomorphic replacement for templates, like this:
 
 ```
 (~> (3) (as v) (range v 10))
 ```
 
-But we felt that this isn't ideal. Templates are more natural here to capture intermediate values computed at runtime. It would be nice if we could find a way to "promote" any form to one that supports templates, without duplicating the template logic and permutations across all of these definitions.
+But we felt that this isn't ideal. Templates are more natural here to capture intermediate values computed at runtime. Although the point about them being entirely distinct from `racket/list` functions is valid, we also felt that in terms of actual practical utility, the ability to supply arguments in any position is _useful_ with `racket/list` APIs when used within Qi.
 
-And this is setting aside the fact that there seems to be a bug in this at the moment:
+At the same time, supporting templates for these forms would seem to require a custom implementation as they would not be able to leverage the existing "fine template" and "blanket template" machinery we have in place for function applications. It would be nice if we could find a way to "promote" any form to one that supports templates, without duplicating the template logic and permutations across all of these definitions.
+
+And all this is setting aside the fact that there seems to be a bug in using bindings for this purpose at the moment:
 
 ```
 > (require qi qi/list)
