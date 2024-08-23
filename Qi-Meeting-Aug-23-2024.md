@@ -65,7 +65,7 @@ We sketched a possible scheme to allow defining some Qi forms (like the list-ori
 
 We felt that it would be good to merge the present PR before venturing down these directions though, and then continue against the integration branch. There seem to be three broad categories within the planned deforestation work:
 
-- syntax of deforestable forms
+- syntax of deforestable forms (e.g. supporting templates)
 - deforested runtime for the different list-oriented APIs (e.g. modeled after those in `racket/list`)
 - means of extending deforestation to custom list APIs (e.g. `define-qi-stream-producer`, ...)
 
