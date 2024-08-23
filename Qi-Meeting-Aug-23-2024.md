@@ -14,7 +14,7 @@ There's been some drama this summer, with Sid getting into a bike accident by ge
 
 # Deforesting in the Core Language
 
-We recently discussed that it would be wise to make the core language rich enough to express deforestation rather than optimize host language (Racket) expressions.
+[We recently discussed](https://github.com/drym-org/qi/wiki/Qi-Meeting-May-31-2024) that it would be wise to make the core language rich enough to express deforestation rather than [optimize host language](https://github.com/drym-org/qi/wiki/Qi-Meeting-Jun-7-2024#step-1-match-qi-bindings-instead-of-racket-bindings) (Racket) expressions.
 
 This meant that:
 
