@@ -1,5 +1,6 @@
 # Regular Meetings
 
+* [[Aug 23 2024 (One Track Minds)|Qi Meeting Aug 23 2024]]
 * [[July 12 2024 (Commit Issues)|Qi Meeting July 12 2024]]
 * [[Jun 21 2024 (Designing List Operations)|Qi Meeting Jun 21 2024]]
 * [[Jun 7 2024 (Another Step on a Winding Staircase)|Qi Meeting Jun 7 2024]]
