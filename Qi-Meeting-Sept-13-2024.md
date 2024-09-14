@@ -14,6 +14,8 @@ We discovered a few cases where [bindings in Qi were behaving unexpectedly](http
 
 Michael submitted a PR to [upgrade Qi to Syntax Spec v2](https://github.com/drym-org/qi/pull/182) earlier this week.
 
+Bindings are implemented in Qi using the ["lifting lets" approach](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Oct-6-2022#lifting-lets-or-a-normal-form) of introducing a wrapping `let` form and then assigning the variable at the appropriate place using `set!`.
+
 # Trying Syntax Spec v2
 
 The sole change in Qi's use of [Syntax Spec](https://github.com/michaelballantyne/syntax-spec) was this:
