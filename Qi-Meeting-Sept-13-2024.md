@@ -87,6 +87,15 @@ As `curry` evaluates its arguments immediately, it ends up evaluating `p` at com
 
 And that fixed the issue!
 
+Ben writes in with this correction:
+
+> `p` is a runtime value (and so is `curry` here), so I don't think "evaluating `p` at compile time" is the right phrasing. (For example: `raco make` on a file with the bad expression shouldn't error.)
+
+> What sounds more precise to me is that `curry` (through `#%app`) is eager at runtime, so when evaluating the procedure to apply to `odd?`, the application of `curry` evaluates `p` before the composed function (call it `set-p`) is ever called. 
+
+> You could actually keep `curry` here: `p` (`onex`) is the only expression that needs delayed:
+`#'(curry filter-values (λ args (apply (qi0->racket onex) args)))`
+
 Alright, next.
 
 ## Using a Qi binding as a Primitive Flow
@@ -139,6 +148,21 @@ The `#%host-expression` is expanded by Syntax Spec (at least in this instance) s
 ```
 
 As a result, at this stage we can see that, due to Racket's [left-to-right evaluation order](https://docs.racket-lang.org/reference/eval-model.html), the identifier `p` is evaluated to `undefined` before the `set!` is evaluated.
+
+Ben writes in:
+
+>The `set!` won't be evaluated until the entire composed function is applied, so while the last clause is correct, I'd say it's not because of left-to-right order but because `#%app` evaluates all its arguments. Here, that's `compose`, then, `p` and then `set-p` (_not_ `(set-p odd?)`). Evaluating `p` yields undefined; evaluating `set-p` (if it happened) should produce something equivalent to evaluating `(λ (x) (set! p x))`.
+
+>If the `compose` succeeds, then that whole thing can be applied to `odd?`.
+>I think in both cases the following would demonstrate the error, which shows that it happens at the point of constructing the procedure (flow) rather than at the point of applying it.
+>```
+>(flow (~> (as p) (range 10) sep (pass p)))
+>(flow (~> (as p) p))
+>```
+
+>In this case, I wonder why a Qi-introduced binding becomes a `#%host-expression`? If it were in Qi's control, delay via lambda would solve the problem (again).
+
+>It does raise a performance question of adding all the `apply`, though.
 
 ### Lazy Compose
 
@@ -224,3 +248,7 @@ We discussed that `compose` is in general naive and therefore slow. Thus, we sho
 # Attendees
 
 Dominik, Sid
+
+***
+
+***
