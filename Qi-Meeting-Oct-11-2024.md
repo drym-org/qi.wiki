@@ -28,7 +28,7 @@ In the Racket community we think about this question a lot, so Sid was surprised
 Doug suggested:
 
 1. Find people in industry who could be convinced to evangelize Racket use in their teams and companies.
-2. Write more end user applications (as opposed to internal tools used by Racketeers), like [Frosthaven Manager](https://github.com/benknoble/frosthaven-manager/) (which was presented at RacketCon).
+2. Write more end user applications (as opposed to internal tools used by Racketeers), like [Frosthaven Manager](https://github.com/benknoble/frosthaven-manager/).
 
 ## Evangelizing Racket
 
