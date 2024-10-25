@@ -1,5 +1,6 @@
 # Regular Meetings
 
+* [[Oct 11 2024 (Kindergarten Compiler)|Qi Meeting Oct 11 2024]]
 * [[Sept 13 2024 (Much Ado About Binding)|Qi Meeting Sept 13 2024]]
 * [[Aug 30 2024 (Choose Your Words Carefully)|Qi Meeting Aug 30 2024]]
 * [[Aug 23 2024 (One Track Minds)|Qi Meeting Aug 23 2024]]
