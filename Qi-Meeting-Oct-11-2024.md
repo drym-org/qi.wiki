@@ -233,7 +233,7 @@ One concern: can we safely invoke the entire compiler again on the component exp
 
 ## Basic Addition
 
-The full example:
+The full example (from Michael):
 
 ```
 #lang racket
