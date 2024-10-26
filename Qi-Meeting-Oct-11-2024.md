@@ -85,7 +85,7 @@ Finally, another benefit to this "common core" architecture is that the contract
 
 ## Are We Ready?
 
-We've talked about such a performance-themed event for a while, but the compiler was too much in flux in the leadup to the Qi 4 release for it to be practical for community members to participate.
+We've talked about such a performance-themed event for a while, but the compiler was too much in flux in the leadup to the [Qi 4 release](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Jan-12-2024) for it to be practical for community members to participate.
 
 But now, things are different. We have a lot more infrastructure and developer documentation, and the architecture of the compiler is somewhat stable as well. Specifically:
 
