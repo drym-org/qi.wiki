@@ -178,7 +178,7 @@ Yet, Racket's `map` also accepts multiple values, and its semantics in this case
 
 Assuming that the earlier behavior is natural for Qi, we should also ask: how would Racket's `map` behavior be best modeled in Qi? Do we need to introduce a new idea to capture applying an n-ary operation to lists of arguments? Perhaps we need a new [generalized `zip`](https://github.com/drym-org/qi/issues/183) form for this purpose.
 
-In any case, we agreed that these multiple values in list-oriented forms should all be assumed to be lists rather than arbitrary values. That is, list-oriented operations would in general receive "zero or more" lists as input.
+In any case, we agreed that these multiple values in list-oriented forms should all be assumed to be lists rather than arbitrary values. That is, list-oriented operations would in general receive "zero or more" lists as input, and nothing else.
 
 ## Single Valued Efficiency
 
