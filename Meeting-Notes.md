@@ -1,5 +1,6 @@
 # Regular Meetings
 
+* [[Nov 1 2024 (Rank Polymorphic Qi)|Qi Meeting Nov 1 2024]]
 * [[Oct 11 2024 (Kindergarten Compiler)|Qi Meeting Oct 11 2024]]
 * [[Sept 13 2024 (Much Ado About Binding)|Qi Meeting Sept 13 2024]]
 * [[Aug 30 2024 (Choose Your Words Carefully)|Qi Meeting Aug 30 2024]]
