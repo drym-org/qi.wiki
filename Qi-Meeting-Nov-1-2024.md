@@ -97,7 +97,7 @@ These would be indicated as something like this:
   (foldl [f floe] [init expr])
   (λ (f init)
     #`(λ (vs) ; single list input
-	    (r:foldl #,f #,init vs))))
+        (r:foldl #,f #,init vs))))
 ```
 
 … where, once again, `r:foldl` is simply Racket's `foldl`.
