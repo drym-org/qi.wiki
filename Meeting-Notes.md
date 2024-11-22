@@ -1,5 +1,6 @@
 # Regular Meetings
 
+* [[Nov 15 2024 (Getting Ahead of Ourselves)|Qi Meeting Nov 15 2024]]
 * [[Nov 8 2024 (An Expander for Your Expander)|Qi Meeting Nov 8 2024]]
 * [[Nov 1 2024 (Rank Polymorphic Qi)|Qi Meeting Nov 1 2024]]
 * [[Oct 11 2024 (Kindergarten Compiler)|Qi Meeting Oct 11 2024]]
