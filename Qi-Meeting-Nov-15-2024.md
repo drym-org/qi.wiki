@@ -73,7 +73,7 @@ Although this was possible, after discussing it, we felt that this would be less
 
 So we finally decided to eliminate just unquoting, so that these binding references are treated as pattern bindings rather than variable bindings. To do this we had to convert the variable binding to a pattern binding using a simple trick, as in this case we know that the variable binding refers to a syntax object.
 
-```
+```diff
 (define-syntax define-optimizable-op
   (syntax-parser
     [(_ (name spec ...) codegen)
@@ -149,7 +149,7 @@ For now, while we develop and reveal the deforestation infrastructure, we felt t
 
 # S-Expressions Are Bad!
 
-Dominik is working on a cryptography project in Python where he has had the good fortune of encountering a data format that uses S-expressions (or as Sid likes to call them, symexes) to encode keys. Although he is usually unapologetically a traditionalist, sneering even at Racket's convention of using square brackets to improve readability, he had to begrudingly admit based on this experience that it's possible for his beloved S-expressions to be pretty terrible after all. Naturally, his reaction was to [parse these weird S-expressions into normal S-expressions](https://trustica.cz/en/blog/2024/11/21/libassuan-binary-s-expressions/) first before operating on them further. Likely next step: write a Racket interpreter in Python and then do the project in Racket.
+Dominik is working on a cryptography project in Python where he has had the good fortune of encountering a data format that uses S-expressions (or as Sid likes to call them, symexes) to encode keys by mixing plain text and binary data 😄. Although he is usually unapologetically a traditionalist, sneering even at Racket's convention of using square brackets to improve readability, he had to begrudingly admit based on this experience that it's possible for his beloved S-expressions to be pretty terrible after all. Naturally, his reaction was to [parse these weird S-expressions into normal S-expressions](https://trustica.cz/en/blog/2024/11/21/libassuan-binary-s-expressions/) first before operating on them further. Likely next step: write a Racket interpreter in Python and then do the project in Racket.
 
 # Next Steps
 
@@ -157,7 +157,7 @@ Dominik is working on a cryptography project in Python where he has had the good
 
 - Incorporate the extension scheme into the Qi codebase, starting with `map` and `foldl`.
 - Implement more fusable stream components like `drop`, `append`, and `member`.
-- Define an extension scheme for deforesting custom list APIs.
+- Define a way to indicate optimizations for custom list APIs.
 - Update the benchmarking infrastructure (`vlibench` and also the basic ones in `qi-sdk`)
 - Resolve the issue with bindings being prematurely evaluated.
 - Fix the bug in using bindings in deforestable forms like `range`
