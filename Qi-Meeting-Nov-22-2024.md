@@ -224,4 +224,4 @@ We don't know. It would be great to understand what's going on and fix it so tha
 
 # Attendees
 
-Dominik, Michael, Sid
+Dominik, Sid
