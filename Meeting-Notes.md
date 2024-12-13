@@ -1,5 +1,6 @@
 # Regular Meetings
 
+* [[Dec 6 2024 (Pulling a Rabbit Out of a Hat)|Qi Meeting Dec 6 2024]]
 * [[Nov 29 2024 (Playing Like a Grandmaster)|Qi Meeting Nov 29 2024]]
 * [[Nov 22 2024 (No More Unknowns!)|Qi Meeting Nov 22 2024]]
 * [[Nov 15 2024 (Getting Ahead of Ourselves)|Qi Meeting Nov 15 2024]]
