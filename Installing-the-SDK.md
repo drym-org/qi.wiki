@@ -6,6 +6,4 @@ The Qi repo contains various tools to aid in the development process, including 
 make install-sdk
 ```
 
-Once the SDK is installed, you will be able to run profilers (see [Performance Loop](https://github.com/drym-org/qi/wiki/Development-Workflows#performance-loop)) via e.g. `make profile`.
-
-**Note**: at the moment, installing the SDK slows down normal development targets like `make build` since, for some reason, even though only the `qi-lib` package is indicated in that target, Raco still ends up building all Qi-related packages. For now, a workaround is to uninstall the SDK after installing it, via `make remove-sdk`, and that should work fine. The reason is that the purpose of the SDK is simply to install the necessary dependencies, and the actual Racket modules contained in it can just be run directly -- which is what the Makefile does. So, the SDK itself doesn't need to remain installed after it has been installed the first time. In the future, this issue should be investigated and fixed.
+Once the SDK is installed, you will be able to run benchmarks (see [Performance Loop](https://github.com/drym-org/qi/wiki/Development-Workflows#performance-loop)) via e.g. `make benchmark`.
