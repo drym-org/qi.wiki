@@ -60,3 +60,7 @@ After releasing the new version, keep an eye on the [package server](https://pkg
 If there are no issues, check again in about 24 hours to make sure, as that is the cadence of the full documentation refresh cycle.
 
 Verify that the package docs are visible on the [Racket Documentation Server](https://docs.racket-lang.org/qi/index.html).
+
+## Shortly afterwards
+
+Schedule a round of [DIA](https://github.com/drym-org/dia) to update the project attributions for Attribution Based Economics.
