@@ -2,10 +2,6 @@
 
 This is the place for developer documentation, community resources and events (or are you looking for the [user documentation](https://docs.racket-lang.org/qi/index.html)?).
 
-<div align="center">
-  <img src="https://github.com/drym-org/qi/assets/401668/c438c102-a637-4918-8680-24a792a8ed5b" width=40%>
-</div>
-
 * [[Developer's Guide]]
 * [[Community Events]]
 * [[Projects]]
@@ -13,3 +9,7 @@ This is the place for developer documentation, community resources and events (o
 * [[Meeting Notes]]
 * [[Release Notes]]
 * [[Qi Antics]]
+
+<div align="center">
+  <img src="https://github.com/drym-org/qi/assets/401668/c438c102-a637-4918-8680-24a792a8ed5b" width=40%>
+</div>
