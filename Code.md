@@ -10,6 +10,7 @@
 * [[Writing Developer Docs]]
 * [[Suggesting New Features]]
 * [[Making Code Contributions]]
+* [[Adding a New Form to the Language]]
 * [[Creating Libraries for Qi]]
 * [[Coding Conventions]]
 * [[Writing Tests]]
