@@ -18,15 +18,15 @@ Add the macro definition in `flow/list.rkt` using `define-deforestable`.
 ## Adding a Core Form
 
 1. Add the form grammar to the syntax specification in `flow/extended/expander.rkt`.
-2. If there is just one variant of the syntax, add the pattern and the code generation template to the `qi0->racket` macro directly.
+2. If there is just one variant of the syntax, add the pattern and the code generation template to the `qi0->racket` macro (in `flow/core/compiler/1000-qi0.rkt`) directly.
 3. If there is more than one variant, write a syntax class to match these patterns, and use it in a single `qi->racket` clause, delegating to a parser defined in the same file that provides templates for each pattern.
-4. If the implementation is nontrivial, favor writing a runtime function in `flow/core/impl.rkt` and using that in the template (this reduces the generated code size -- TODO: elaborate on precisely how reducing code size helps performance. Is it just memory use? Or also running time? Does it help only compilation performance? Or also runtime performance?).
+4. If the implementation is nontrivial, favor writing a runtime function in `flow/core/runtime.rkt` and using that in the template (this reduces the generated code size -- TODO: elaborate on precisely how reducing code size helps performance. Is it just memory use? Or also running time? Does it help only compilation performance? Or also runtime performance?).
 
 ## Adding a Qi function
 
 You may want to implement your form simply as a "Qi function," that is, a function bound in the Qi binding space, but otherwise identical to Racket functions. There may be a few different reasons for doing this -- either to provide an optimized runtime for a built-in Qi macro (see [A Loophole in Qi Space](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Jan-26-2023)), or just as a standard library function, the way that Racket provides many standard library functions.
 
-To do the former, add the implementation to `flow/extended/impl.rkt`. For the latter, we don't yet have any examples of this (though perhaps `range` would be a good candidate?), so there are no conventions for this at the moment.
+To do the former, add the implementation to `flow/extended/runtime.rkt`. For the latter, we don't yet have any examples of this (though perhaps `range` would be a good candidate?), so there are no conventions for this at the moment.
 
 # Tests
 
