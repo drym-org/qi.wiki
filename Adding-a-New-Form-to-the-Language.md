@@ -39,5 +39,5 @@ Start by documenting the form in `qi-doc/scribblings/forms.scrbl`. See [[Writing
 # Benchmarks
 
 1. Write local benchmarks in `qi-sdk/benchmarks/local`
-2. If you're adding a core form and if there are optimizations involved (e.g., deforestation), write a new benchmark (if applicable) in `qi-sdk/benchmarks/competitive` (these are rigorous benchmarks that use the `vlibench` package and are run on every commit on the main branch).
-3. Also for when optimizations are involved, write "smoke" nonlocal benchmarks in `qi-sdk/benchmarks/nonlocal` (these are not rigorous but help during development to show rough performance changes).
+2. If you're adding a core form and if there are optimizations involved (e.g., deforestation), write a new benchmark (if applicable) in `qi-sdk/benchmarks/competitive`. These are rigorous benchmarks that use the `vlibench` package and are run on every commit on the main branch, but as they also take time to run, only add a benchmark here if it reveals something interesting about your new form that isn't already demonstrated in the other benchmarks. For example, we don't have benchmarks for `list-ref` because, asymptotically, the behavior is no different from `car`, which we do benchmark.
+3. Also for when optimizations are involved, write "smoke" nonlocal benchmarks in `qi-sdk/benchmarks/nonlocal`. These are not rigorous, but they help during development to show rough performance changes, and should be added for every form.
