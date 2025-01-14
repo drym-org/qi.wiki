@@ -19,7 +19,7 @@ Add the macro definition in `flow/list.rkt` using `define-deforestable`.
 
 1. Add the form grammar to the syntax specification in `flow/extended/expander.rkt`.
 2. If there is just one variant of the syntax, add the pattern and the code generation template to the `qi0->racket` macro (in `flow/core/compiler/1000-qi0.rkt`) directly.
-3. If there is more than one variant, write a syntax class to match these patterns, and use it in a single `qi->racket` clause, delegating to a parser defined in the same file that provides templates for each pattern.
+3. If there is more than one variant, write a syntax class (in `flow/core/syntax.rkt`) to match these patterns, and use it in a single `qi->racket` clause, delegating to a parser defined in the same file that provides templates for each pattern.
 4. If the implementation is nontrivial, favor writing a runtime function in `flow/core/runtime.rkt` and using that in the template (this reduces the generated code size -- TODO: elaborate on precisely how reducing code size helps performance. Is it just memory use? Or also running time? Does it help only compilation performance? Or also runtime performance?).
 
 ## Adding a Qi function
