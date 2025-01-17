@@ -81,8 +81,7 @@ qi-test
 ├── info.rkt
 └── tests
     ├── compiler
-    │   ├── impl.rkt
-    │   ├── pass.rkt
+    │   ├── passes.rkt
     │   ├── private
     │   │   └── expand-util.rkt
     │   ├── rules
@@ -92,11 +91,13 @@ qi-test
     │   │   └── private
     │   │       └── deforest-util.rkt
     │   ├── rules.rkt
-    │   └── semantics.rkt
+    │   ├── runtime.rkt
+    │   └── strategy.rkt
     ├── compiler.rkt
     ├── definitions.rkt
     ├── expander.rkt
     ├── flow.rkt
+    ├── list.rkt
     ├── macro.rkt
     ├── on.rkt
     ├── private
@@ -112,4 +113,4 @@ The full test suite is contained in `tests/qi.rkt`. This test suite is a composi
 
 Many of these modules test similarly-named modules in `qi-lib` but don't necessarily reflect the same directory hierarchy as `qi-lib`. Most of them are normal unit tests that validate the semantics of the language, that is, they ensure that a Qi program with given inputs produces the expected outputs when run.
 
-The test suite in `compiler.rkt` is somewhat different, however. It composes various test suites in the `compiler/` folder that test various aspects of the compiler in different ways, some of which are semantic tests (`semantics.rkt`) ensuring that compiler translations do not change the meaning of source expressions that are rewritten, while others are syntactic tests (`rules.rkt`, and the test suites in the `rules` folder that it composes), validating that certain expected translations are made (for instance, to achieve a speedup at runtime).
+The test suite in `compiler.rkt` is somewhat different, however. It composes various test suites in the `compiler/` folder that test various aspects of the compiler in different ways, some of which are ordinary tests ensuring that utilities used by the compiler function as expected, while others are syntactic tests (`rules.rkt`, and the test suites in the `rules` folder that it composes), validating that certain expected translations are made (for instance, to achieve a speedup at runtime).
