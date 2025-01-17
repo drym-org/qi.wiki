@@ -17,19 +17,27 @@ qi-lib
 ├── flow
 │   ├── aux-syntax.rkt
 │   ├── core
+│   │   ├── compiler
+│   │   │   ├── 0010-normalize.rkt
+│   │   │   ├── 0100-deforest.rkt
+│   │   │   ├── 1000-qi0.rkt
+│   │   │   ├── 2000-bindings.rkt
+│   │   │   └── deforest
+│   │   │       ├── cps.rkt
+│   │   │       ├── fusion.rkt
+│   │   │       ├── syntax.rkt
+│   │   │       └── templates.rkt
 │   │   ├── compiler.rkt
-│   │   ├── debug.rkt
-│   │   ├── deforest.rkt
-│   │   ├── impl.rkt
-│   │   ├── normalize.rkt
-│   │   ├── pass.rkt
+│   │   ├── passes.rkt
 │   │   ├── private
 │   │   │   └── form-property.rkt
+│   │   ├── runtime.rkt
+│   │   ├── strategy.rkt
 │   │   └── syntax.rkt
 │   ├── extended
 │   │   ├── expander.rkt
 │   │   ├── forms.rkt
-│   │   ├── impl.rkt
+│   │   ├── runtime.rkt
 │   │   └── syntax.rkt
 │   │   └── util.rkt
 │   └── space.rkt
@@ -48,13 +56,15 @@ The top level of the folder contains the Racket-level [interface macros](https:/
 
 The `flow` folder contains the [Qi language](https://docs.racket-lang.org/qi/Qi_Forms.html) (i.e. not concerned with its embeddings into Racket). Within the `flow` folder, `core` contains the core language, including the compiler (which is responsible for generating Racket code from _core Qi_ expressions), and `extended` includes all of the non-core forms and the expander (which generates core Qi forms from non-core forms).
 
-The `core` folder also contains individual modules for each pass of the compiler. Currently, that's just two passes, normalization (`normalize.rkt`) and deforestation (`deforest.rkt`). It also contains `debug.rkt` which has macros that interface with Racket's expansion machinery to report transformations performed by the compiler so that they are visible in the Macro Stepper, and `pass.rkt` which contains utilities that may be needed in compiler passes, such as syntax tree traversal and finding fixed points. `private/form-property` contains interfaces to manipulate a syntax property (called `nonterminal`) that Syntax Spec attaches to syntax representing a use of a Qi core form, to aid us in traversing the syntax tree to apply compiler rewrite rules. We expect this to be a temporary solution and Syntax Spec will likely abstract this for us in the future.
+The `compiler` folder within the `core` folder also contains individual modules for each pass of the compiler. Currently, that's just two passes, normalization (`0010-normalize.rkt`) and deforestation (`0100-deforest.rkt`). In addition, it also contains the code generation (`1000-qi0.rkt`) and bindings (`2000-bindings.rkt`) "passes." These aren't technically optimization passes, but instead, stages to be done after optimization. But they are incorporated as if they were regular passes. It also contains `passes.rkt` which has macros that interface with Racket's expansion machinery to report transformations performed by the compiler so that they are visible in the Macro Stepper, and `strategy.rkt` which contains utilities that may be needed in compiler passes, such as syntax tree traversal and finding fixed points. `private/form-property` contains interfaces to manipulate a syntax property (called `nonterminal`) that Syntax Spec attaches to syntax representing a use of a Qi core form, to aid us in traversing the syntax tree to apply compiler rewrite rules. We expect this to be a temporary solution and Syntax Spec will likely abstract this for us in the future.
+
+The `deforest` folder within `compiler` contains the implementation of stream fusion. `cps.rkt` contains the "continuation-passing style" stream components that serve as the deforested runtime for list operations. `fusion.rkt` contains the pattern matching that rewrites sequences of fusable operations as fused streams. `syntax.rkt` contains the syntax classes for stream producers, transformers and consumers that form the primitives of the deforested runtime, to which all list operations are mapped. `templates.rkt` contains some utilities for use in syntax templates used in deforestation.
 
 In the `extended` folder, the non-core forms are defined as Qi macros in `forms.rkt`. The expander is implemented in `expander.rkt` using [syntax-spec](https://github.com/michaelballantyne/syntax-spec), which allows us to declare a core-language grammar using a custom syntax, from which it generates the expander for us. `util.rkt` contains a "de-expander" used to partially reconstruct Qi surface syntax in generating error messages during compilation. The de-expander is a temporary hack, and eventually we would get this information from Syntax Spec.
 
 The `syntax.rkt` file in each of `core` and `extended` contains syntax classes that help in parsing core and non-core syntax, respectively.
 
-The `impl.rkt` file in each of `core` and `extended` contains the actual implementations (including helper code) for core and non-core forms, respectively.
+The `runtime.rkt` file in each of `core` and `extended` contains the actual implementations (including helper code) for core and non-core forms, respectively.
 
 `aux-syntax.rkt` contains "auxiliary" syntax classes used in both `core` and `extended` forms.
 
