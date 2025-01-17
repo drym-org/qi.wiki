@@ -20,7 +20,7 @@ First, run some checks locally (though it's not really necessary since CI will d
 
 1. Do you need to add [[version exceptions|adding version exceptions]]? Now is the right time to do that.
 2. Are there any custom release steps to go through for your PR, which may be captured in a pre-merge checklist?
-3. Create a new branch off `main` called `v<version>-maintenance` and push it upstream -- this is for any future support that may be needed for this old version
+3. Create a new branch off `main` called `v<previous-version-number>-maintenance` and push it upstream -- this is for any future support that may be needed for this old version
 
 ## Well Before Merge
 
