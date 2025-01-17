@@ -16,16 +16,16 @@ First, run some checks locally (though it's not really necessary since CI will d
 
 # Before Merging Your Changes
 
+## Well Before Merge
+
+1. If there are backwards incompatibilities, announce a migration plan and also document it in the draft [[Release Notes]].
+2. Ask concerned parties to test dependent packages to ensure they are still OK.
+
 ## Immediately Before Merge
 
 1. Do you need to add [[version exceptions|adding version exceptions]]? Now is the right time to do that.
 2. Are there any custom release steps to go through for your PR, which may be captured in a pre-merge checklist?
 3. Create a new branch off `main` called `v<previous-version-number>-maintenance` and push it upstream -- this is for any future support that may be needed for this old version
-
-## Well Before Merge
-
-1. If there are backwards incompatibilities, announce a migration plan and also document it in the draft [[Release Notes]].
-2. Ask concerned parties to test dependent packages to ensure they are still OK.
 
 # Merge!
 
