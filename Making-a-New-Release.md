@@ -27,6 +27,10 @@ First, run some checks locally (though it's not really necessary since CI will d
 1. If there are backwards incompatibilities, announce a migration plan and also document it in the draft [[Release Notes]].
 2. Ask concerned parties to test dependent packages to ensure they are still OK.
 
+# Merge!
+
+Just merge the release branch :)
+
 # Cutting a New Release (After Merge)
 
 Bump the version in `info.rkt` and make a fresh commit
