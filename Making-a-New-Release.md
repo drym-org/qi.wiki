@@ -60,6 +60,10 @@ In case of any issues following release, consult the [Package Build Results](htt
 
 After releasing the new version, keep an eye on the [package server](https://pkgd.racket-lang.org/pkgn/search?q=qi&tags=) for around half an hour to see if there are any build failures or conflicts reported there. CI workflows can only test that the code is internally consistent and working correctly, but on the package server, there are also interactions with other packages in the [global collection namespace](https://countvajhula.com/2022/02/22/how-to-organize-your-racket-library/#ib-toc-anchor-4).
 
+Check the CI results to make sure tests and coverage look good.
+
+Look at benchmark results to see if there are any unexpected changes in performance.
+
 ## The next day
 
 If there are no issues, check again in about 24 hours to make sure, as that is the cadence of the full documentation refresh cycle.
