@@ -49,7 +49,7 @@ The gift that keeps on giving?
 
 ## So Near, Yet So Far (by @damien-mattei)
 
-This plots the trajectory of [BepiColombo](https://www.esa.int/Science_Exploration/Space_Science/BepiColombo) as it flies by Mercury, one of several flybys spanning years until it finally settles into Mercury orbit in 2026. It uses a dataset that isn't included here, but you can see the output in the [original Discourse thread](https://racket.discourse.group/t/apply-values-to-a-procedure/3506/34).
+This plots the trajectory of [BepiColombo](https://www.esa.int/Science_Exploration/Space_Science/BepiColombo) as it flies by Mercury, one of several flybys spanning years until it finally settles into Mercury orbit in 2026. It uses a dataset that isn't included here, but you can see the output in the [original Discourse thread](https://racket.discourse.group/t/apply-values-to-a-procedure/3506/34). It also uses a [modified form of SRFI 105](https://docs.racket-lang.org/SRFI-105/index.html)'s curly infix syntax.
 
 ```
 #lang reader SRFI-105
