@@ -46,3 +46,13 @@ The gift that keeps on giving?
     (== _ (rotate 180 _)) above
     (overlay _ (circle OUTER-RADIUS 'solid PRIMARY)))
 ```
+
+## So Near, Yet So Far (by @damien-mattei)
+
+This plots the trajectory of [BepiColombo](https://www.esa.int/Science_Exploration/Space_Science/BepiColombo) as it flies by Mercury, one of several flybys spanning years until it finally settles into Mercury orbit in 2026. It uses a dataset that isn't included here, but you can see the output in the [original Discourse thread](https://racket.discourse.group/t/apply-values-to-a-procedure/3506/34).
+
+```
+#lang reader SRFI-105
+
+{Lplot := (src) ~> read-lines ~> list->vector ~> _[5 :] ~> vector->list ~> (△ (string-split ~> rest ~> (△ string->number) ~> vector)) ~> ▽}
+```
