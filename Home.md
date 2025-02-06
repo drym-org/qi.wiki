@@ -8,7 +8,7 @@ This is the place for developer documentation, community resources and events (o
 * [[Calendar]]
 * [[Meeting Notes]]
 * [[Release Notes]]
-* [[Qi Antics]]
+* [[Qi in the Wild]]
 
 <div align="center">
   <img src="https://github.com/drym-org/qi/assets/401668/c438c102-a637-4918-8680-24a792a8ed5b" width=40%>
