@@ -1,4 +1,4 @@
-Acts of tomfoolery perpetrated in the flow state.
+Weird, cool, and clever uses of Qi in the wild.
 
 ## Thinking Outside the Box (by @TrueQueenBee)
 
