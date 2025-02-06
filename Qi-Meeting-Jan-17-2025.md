@@ -475,6 +475,8 @@ An entry could be as simple as indicating two things:
 
 And that implements the sample optimization series above. Of course, we would need to implement the necessary macros to support this simple interface, as well as any supporting utilities for participants to validate optimizations.
 
+We also discussed that if we do a compiler competition for the community, it would be wise to write tutorials for participation aimed even at non-Racketeers, as compilers are something that people in any language community could get excited about. We should also involve other languages in the Racket ecosystem that may be interested and in a position to write simple interfaces to contribute optimizations (or at least write accessible materials for learning more about it), such as [Rash](https://github.com/willghatch/racket-rash), and potentially, Racket itself.
+
 # Next Steps
 
 (Some of these are carried over from last time)
