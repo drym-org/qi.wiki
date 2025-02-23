@@ -1,5 +1,6 @@
 # Regular Meetings
 
+* [[Feb 21 2025 (Lexing and Parsing)|Qi Meeting Feb 21 2025]]
 * [[Jan 17 2025 (An Unexpected Party)|Qi Meeting Jan 17 2025]]
 * [[Dec 6 2024 (Pulling a Rabbit Out of a Hat)|Qi Meeting Dec 6 2024]]
 * [[Nov 29 2024 (Playing Like a Grandmaster)|Qi Meeting Nov 29 2024]]
