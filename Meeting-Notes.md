@@ -1,5 +1,6 @@
 # Ongoing
 
+* [[Feb 28 2025 (Compile Time)|Qi Meeting Feb 28 2025]]
 * [[Feb 21 2025 (Lexing and Parsing)|Qi Meeting Feb 21 2025]]
 
 # Qi 5
