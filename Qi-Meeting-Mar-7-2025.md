@@ -22,6 +22,8 @@ One main advantage of list comprehensions is that, as they are declarative, they
 
 On the other hand, the main drawback is that they are "sugar that you can't compose" as you do functions. In order to add an operation to a comprehension, it's sometimes necessary to use a different form altogether (e.g., in Racket, use `for/first` instead of `for/list`), or modify the existing one in non-uniform ways (e.g., either add a new `#:when` condition in the _bindings clause_ (to `filter` the input sequence), or transform the iterated expression (say, add an additional mapping function)).
 
+Yet, despite this loss of uniform composability, many find list comprehensions to be an elegant linguistic style for describing such operations, a style which entails conservative comprehensions like Racket's `for` forms, to more luxurious instances like Common Lisp's [LOOP](https://www.gnu.org/software/emacs/manual/html_node/cl/Loop-Facility.html).
+
 For the composable higher-order function approach, a language like Ruby supports "fluent" chaining of operations:
 
 ```
