@@ -35,7 +35,7 @@
 * [[Jan 26 2024 (Side Effects Include Confusion)|Qi Meeting Jan 26 2024]]
 * [[Jan 19 2024 (Triaging Next Steps)|Qi Meeting Jan 19 2024]]
 
-## Qi Compiler (up to Qi 4)
+# Qi Compiler (up to Qi 4)
 
 * [[Jan 12 2024 (Qi qi qi qi!)|Qi Compiler Sync Jan 12 2024]]
 * [[Jan 5 2024 (Returning to the Surface)|Qi Compiler Sync Jan 5 2024]]
