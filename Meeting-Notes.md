@@ -1,5 +1,6 @@
 # Ongoing
 
+* [[Mar 14 2025 (A Puzzling Performance)|Qi Meeting Mar 14 2025]]
 * [[Mar 7 2025 (The Best of Three Worlds)|Qi Meeting Mar 7 2025]]
 * [[Feb 28 2025 (Compile Time)|Qi Meeting Feb 28 2025]]
 * [[Feb 21 2025 (Lexing and Parsing)|Qi Meeting Feb 21 2025]]
