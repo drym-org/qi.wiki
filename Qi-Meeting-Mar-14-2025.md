@@ -10,7 +10,7 @@ We investigated a performance puzzle where compiling the threading form `~>` to 
 
 # Background
 
-Some time ago, in discussion on Discord, Sam TH suggested that compiling `~>` to a chain of `call-with-values` would perform better than using `compose`. He provided some standalone benchmarks that demonstrated the predicted improvement. But when Sid incorporated it into the Qi compiler, the basic "smoke" benchmarks in the Qi SDK did not show the expected improvement, and we didn't have any obvious suspects.
+Some time ago, in discussion on Discord, Sam TH suggested that compiling `~>` to a chain of `call-with-values` would perform better than [using `compose`](https://github.com/drym-org/qi/blob/35d3e5a122c2b9f429a98d942622e784ae07a03e/qi-lib/flow/core/compiler/1000-qi0.rkt#L53-L56). He provided some standalone benchmarks that demonstrated the predicted improvement. But when Sid incorporated it into the Qi compiler, the basic "smoke" benchmarks in the Qi SDK did not show the expected improvement, and we didn't have any obvious suspects.
 
 # Rhombus Integration?
 
