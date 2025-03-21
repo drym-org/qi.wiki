@@ -24,6 +24,8 @@ We considered that perhaps Matthew and the Rhombus team would be interested in h
 
 # A Performance Puzzle
 
+_Guide to reading this section_: Many of the code samples below are long, but usually right after them, there is a summarizing observation pointing out the important bits we noticed.
+
 ## The Facts of the Case
 
 Regarding the performance puzzle mentioned earlier, Sam had originally provided the following benchmarking script to prove the predicted improvement from using `call-with-values`:
