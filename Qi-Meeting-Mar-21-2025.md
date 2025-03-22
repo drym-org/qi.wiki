@@ -50,7 +50,7 @@ These were the results:
   <img src="https://github.com/user-attachments/assets/13d11a96-b3b8-4381-9838-f806a54573d1" width=80%>
 </div>
 
-([full results](https://joe.cz/qi/results-compose/))
+([full results](https://joe.cz/qi/results-compose/) --- ignore the title of the page)
 
 This confirmed that, indeed, instead of being 2x _faster_, the `call-with-values` implementation is markedly _slower_ than the `compose` version, when used in the Qi compiler.
 
