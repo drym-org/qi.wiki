@@ -68,7 +68,7 @@ Now that we'd established that this result was legitimate, we decided to dig dee
 (test-threading 3)
 ```
 
-And boy, did we go deep. Not content to look at CP0 output, we used the `PLT_LINKLET_SHOW_PASSES=all` flag to see the _entire_ sequence of the stages of the code right down to the machine level code produced by Chez Scheme!
+And boy, did we go deep. Not content to look at CP0 output, we used the [`PLT_LINKLET_SHOW_PASSES=all`](https://docs.racket-lang.org/reference/compiler.html#(part._compiler-inspect)) flag to see the _entire_ sequence of the stages of the code right down to the machine level code produced by Chez Scheme!
 
 We noted that the function application was the last line of the source module, and as it was applied to the argument `3`, we were (that is, Dominik was) able to track the function application through many levels of unreadable nests of parentheses and increasingly austere identifiers. At some point, the number `3`, our one handle on reality, suddenly disappeared without a trace.
 
