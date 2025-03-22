@@ -1,5 +1,6 @@
 # Ongoing
 
+* [[Mar 21 2025 (Into the Depths)|Qi Meeting Mar 21 2025]]
 * [[Mar 14 2025 (A Puzzling Performance)|Qi Meeting Mar 14 2025]]
 * [[Mar 7 2025 (The Best of Three Worlds)|Qi Meeting Mar 7 2025]]
 * [[Feb 28 2025 (Compile Time)|Qi Meeting Feb 28 2025]]
