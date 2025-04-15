@@ -169,7 +169,7 @@ Hypothetically, in a `#lang qi`, we would have nonlocal control over the entire 
 
 ## Using Compile-time Metadata
 
-A more tangible option we considered that could achieve something like this is to study the approach taken by Laurent Orseau's `define2` library.
+A more tangible option we considered that could achieve something like this is to study the approach taken by Laurent Orseau's [`define2` library](https://docs.racket-lang.org/define2/index.html).
 
 In this example:
 ```
