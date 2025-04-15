@@ -6,7 +6,7 @@
 
 # Summary
 
-We discussed next steps on deforestation architecture, specifically two aspects to achieving a faithful representation of stream fusion in the core language. We also discussed ways that we might "`tap`" into the flow and see its holistic operation for debugging purposes.
+We discussed next steps on deforestation architecture, specifically two aspects to achieving a faithful representation of stream fusion in the core language. We also discussed ways that we might "`tap`" into the flow and see its holistic operation for debugging purposes, and a "divide" with independent compilation representing a challenge in multi-language settings.
 
 # Background
 
