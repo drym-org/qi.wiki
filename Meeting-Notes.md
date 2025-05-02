@@ -1,5 +1,6 @@
 # Ongoing
 
+* [[Apr 25 2025 (Outlining Inlining)|Qi Meeting Apr 25 2025]]
 * [[Apr 18 2025 (Thesis Defense)|Qi Meeting Apr 18 2025]]
 * [[Apr 11 2025 (Two Directions in Deforestation Architecture)|Qi Meeting Apr 11 2025]]
 * [[Mar 21 2025 (Into the Depths)|Qi Meeting Mar 21 2025]]
