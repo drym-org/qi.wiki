@@ -6,7 +6,7 @@
 
 # Summary
 
-We discussed what inlining independently defined flows would look like, and some potential challenges with inlining higher-order flows.
+We discussed what inlining independently defined flows would look like, and some potential challenges with inlining higher-order flows. We got buy-in from C-levels on Qi Enterprise Edition™ (QiEE™).
 
 # Background
 
