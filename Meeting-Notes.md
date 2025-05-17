@@ -1,5 +1,6 @@
 # Ongoing
 
+* [[May 16 2025 (Parsin's Pleasure)|Qi Meeting May 16 2025]]
 * [[May 2 2025 (Test Drive)|Qi Meeting May 2 2025]]
 * [[Apr 25 2025 (Outlining Inlining)|Qi Meeting Apr 25 2025]]
 * [[Apr 18 2025 (Thesis Defense)|Qi Meeting Apr 18 2025]]
