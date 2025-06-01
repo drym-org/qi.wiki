@@ -6,7 +6,7 @@
 
 # Summary
 
-Jair demoed a lightweight "`qi/class`" adapter he has written to facilitate using Qi seamlessly with Racket classes, and exhibiting an object-oriented style with certain interesting features, including immutability, but also unusual use of modeling classes.
+Jair demoed a lightweight ["`qi/class`"](https://github.com/jairtrejo/solus) adapter he has written to facilitate using Qi seamlessly with Racket classes, and exhibiting an object-oriented style with certain interesting features, including immutability, but also unusual use of modeling classes.
 
 We also resumed our work on inlining in the compiler, and got it to work! We also discovered a potential bug in Syntax Spec 🦟
 
