@@ -358,23 +358,6 @@ This intermediate step with an explicit core language representation of streams 
 Dominik had mentioned last week that he uses DrRacket for the Macro Stepper even though he usually uses Emacs for Racket development. Sid uses this recipe for running the macro stepper from Emacs, based on the fact that you can actually launch _DrRacket's_ Macro Stepper (i.e., not in an Emacs buffer) from the REPL:
 
 ```
-(defmacro symex--with-temp-buffer (&rest body)
-  "Evaluate BODY in a temporary buffer.
-
-Evaluate BODY in a temporary buffer whose major mode is set to that of
-the source buffer, and return the contents of the buffer as the
-result."
-  (declare (indent 0))
-  (let ((original-major-mode (gensym))
-        (mapped-major-mode (gensym)))
-    `(let (,original-major-mode)
-       (setq ,original-major-mode major-mode)
-       (let ((,mapped-major-mode (symex--map-major-mode ,original-major-mode)))
-         (with-temp-buffer
-           (funcall ,mapped-major-mode)
-           ,@body
-           (buffer-string))))))
-
 (defun my-racket-launch-macro-stepper ()
   "Use the macro stepper to expand the current expression."
   (interactive)
@@ -391,7 +374,43 @@ result."
 
 ```
 
-Just position point at the beginning of the expression and run the command! 😉👍
+It uses some utilities from the [Symex](https://github.com/drym-org/symex.el) package, specifically from the [in-progress 2.0 branch](https://github.com/drym-org/symex.el/pull/71). Unless you happen to have that installed, you can just put this in your config:
+
+```
+(defvar symex--mode-mapping
+  '((inferior-emacs-lisp-mode . emacs-lisp-mode))
+  "Mapping of special modes to ordinary modes for symex transformations.")
+
+(defun symex--map-major-mode (mode)
+  "Map a major MODE to a more suitable one for symex transformations.
+
+This maps special modes like Elisp REPLs to their ordinary
+counterparts used in a source buffer, as using a REPL major mode for a
+transformation would produce unexpected results due to the presence of
+mode entry side effects, read-only regions, and other special regions
+like prompts."
+  (or (cdr (assoc mode symex--mode-mapping))
+      mode))
+
+(defmacro symex--with-temp-buffer (&rest body)
+  "Evaluate BODY in a temporary buffer.
+
+Evaluate BODY in a temporary buffer whose major mode is set to that of
+the source buffer, and return the contents of the buffer as the
+result."
+  (declare (indent 0))
+  (let ((original-major-mode (gensym))
+        (mapped-major-mode (gensym)))
+    `(let (,original-major-mode)
+       (setq ,original-major-mode major-mode)
+       (let ((,mapped-major-mode (symex--map-major-mode ,original-major-mode)))
+         (with-temp-buffer
+           (funcall ,mapped-major-mode)
+           ,@body
+           (buffer-string))))))
+```
+
+Now, just position point at the beginning of the expression and run the command! 😉👍
 
 # Next Steps
 
