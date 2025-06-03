@@ -40,7 +40,7 @@ This game involves a stack of cards.
 
 In typical OOP, one might model the stack using a Stack class that is a wrapper around a core list type, and use this same class for any stack.
 
-But Jair recently read a paper (TODO: link) that argues that this is just an _Abstract Data Type_ and isn't gaining the full benefits of OOP, to do which we should model distinct states as separate classes, with the type abstraction fulfilled by simply answering appropriately to the messages that form the advertised interface of the type (kind of like duck typing). This allows these distinct classes to only handle the subset of cases relevant to them, and not worry about edge cases, as those are separate classes entirely (unbeknownst to the client).
+But Jair recently read [a paper](https://wcook.blogspot.com/2009/11/on-understanding-data-absraction.html?m=1) that argues that this is just an _Abstract Data Type_ and isn't gaining the full benefits of OOP, to do which we should model distinct states as separate classes, with the type abstraction fulfilled by simply answering appropriately to the messages that form the advertised interface of the type (kind of like duck typing). This allows these distinct classes to only handle the subset of cases relevant to them, and not worry about edge cases, as those are separate classes entirely (unbeknownst to the client).
 
 In particular, instead of a single Stack class, Jair is using three separate classes: EmptyStack, NonEmptyStack, and LimitedStack (for stacks of a specific size). In the same flow, we might sometimes use one, or at other times two classes behind the scenes, in connection with the same conceptual stack of cards.
 
