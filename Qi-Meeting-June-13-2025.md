@@ -147,7 +147,7 @@ We added support for the "flag" in the ``find-and-map`` traversal function:
        [_ stx]))
 ```
 
-We wrote a test to validate termination of inlining:
+We wrote a test to validate termination of inlining. Checking for termination is, of course, undecidable, but we accomplished it by running the expander in a separate thread and killing it after a small timeout (1 second) if it hadn't produced a result by that point:
 
 ```
 (define (runs-within-time? f timeout)
@@ -161,16 +161,14 @@ We wrote a test to validate termination of inlining:
   (test-suite
    "inlining"
 
-   (test-suite
-    "does not inline and enter infinite loop"
-    (test-true "does not enter infinite loop"
-               (runs-within-time?
-                (thunk
-                 (expand
-                  #'(let ()
-                      (define-flow f (if odd? (~> add1 f) _))
-                      (f 4))))
-                1.0)))))
+   (test-true "does not enter infinite loop"
+              (runs-within-time?
+               (thunk
+                (expand
+                 #'(let ()
+                     (define-flow f (if odd? (~> add1 f) _))
+                     (f 4))))
+               1.0))))
 ```
 
 And it passed!
