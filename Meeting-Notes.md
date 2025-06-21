@@ -1,5 +1,6 @@
 # Ongoing
 
+* [[June 20 2025 (Suspended Animation)|Qi Meeting June 20 2025]]
 * [[June 13 2025 (Syntax Property Walker, Texas Ranger)|Qi Meeting June 13 2025]]
 * [[May 30 2025 (OOPs, I Did It Again)|Qi Meeting May 30 2025]]
 * [[May 23 2025 (A Clever Substitution)|Qi Meeting May 23 2025]]
