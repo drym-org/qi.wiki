@@ -10,7 +10,7 @@ We fixed a bug in the `==*` form where it wasn't binding downstream flows. We su
 
 # Background
 
-Recently, Jair has been conducting pioneering explorations of the One True model of programming --- flow-oriented (immutable) object-oriented programming (FOOOP..? FLOOP??). While engaged in these swashbuckling adventures, he ran into a bug with bindings in the `==*` form that brought him out of the flow state and into a Qi meeting to help us fix it. 😊
+Recently, Jair has been conducting pioneering explorations of the One True model of programming --- [flow-oriented (immutable) object-oriented programming](https://github.com/drym-org/qi/wiki/Qi-Meeting-May-30-2025#object-oriented-qi) (FOOOP..? FLOOP??). While engaged in these swashbuckling adventures, he ran into a bug with bindings in the `==*` form that brought him out of the flow state and into a Qi meeting to help us fix it. 😊
 
 We recently completed a provisional implementation of inlining in the compiler, but ran into an error while inlining flows defined in different modules.
 
