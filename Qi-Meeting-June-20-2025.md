@@ -142,7 +142,7 @@ It was perfect timing, as OG Michael was just in time to sign off on our new sco
 
 The introduction of a binding relationship across component flows in a `relay` implies an evaluation order on them that was previously not there, and that means that they can no longer be parallelized!
 
-This could certainly be a problem, since it has implications for our plans for ["alternative backends"](https://github.com/drym-org/qi/wiki/Qi-Meeting-Feb-28-2025#swappable-semantics) for Qi, specifically the plans to compile flows to futures, threads, Big Data primitives like AWS Lambdas, and more.
+This could certainly be a problem, since it has implications for our plans for ["alternative backends"](https://github.com/drym-org/qi/wiki/Qi-Meeting-Feb-28-2025#swappable-semantics) for Qi, specifically the plans to compile flows to futures, threads, Big Data primitives like AWS Lambdas, [and more](https://github.com/drym-org/qi/issues/116).
 
 Yet, if it is a problem, then it _already is one_, since the relay does already encode scoping rule across component flows. So, since the proposed addition of scoping rules doesn't really make the problem _worse_, we felt it made sense to go ahead with the fixes as they are already entailed in our current approach to bindings. We can cross the bigger bridge, of implications for evaluation order, at a later stage.
 
