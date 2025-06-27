@@ -50,7 +50,7 @@ In the second (and possibly third) option, we may also have some module context 
 
 What to do?
 
-# The Twelve Tasks of Dominik
+# The Twelve Tasks of Dominix
 
 With Stephen's help, Dominik has been navigating the pan-European bureaucracy trying to get his pre-Brexit UK diploma notarized and legalized in a post-Brexit world in accordance with various Hague conventions 😵‍💫
 
