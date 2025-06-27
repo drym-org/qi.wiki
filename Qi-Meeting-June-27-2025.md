@@ -55,8 +55,10 @@ What to do?
 With Stephen's help, Dominik has been navigating the pan-European bureaucracy trying to get his pre-Brexit UK diploma notarized and legalized in a post-Brexit world in accordance with various Hague conventions 😵‍💫
 
 <div align="center">
-  <a href="https://youtu.be/qRepV3mTMFA?si=L_MhmdHIhqesioQU&t=2454"> <img src="https://img.youtube.com/vi/qRepV3mTMFA/0.jpg" width=40%></a>
+  <a href="https://youtu.be/qRepV3mTMFA?si=L_MhmdHIhqesioQU&t=2455"> <img src="https://img.youtube.com/vi/qRepV3mTMFA/0.jpg" width=40%></a>
 </div>
+
+(see 40:55 - 50:57)
 
 # Next Steps
 
