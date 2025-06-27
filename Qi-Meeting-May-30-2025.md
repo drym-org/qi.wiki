@@ -20,7 +20,7 @@ Last week, we made a lot of progress on inlining separately-defined flows, but r
 
 For a pointfree language espousing immutability, Qi seems to attract a lot of folks who are fond of using the paradigm in highly stateful settings. First, we had [Actor Basic](https://gitlab.com/racketeer/actor-basic-example). And now, "qi/class."
 
-First, Jair was quick to clarify that he is not doing _object-oriented Qi_ (as Sid has been promoting it) but object oriented programming _with_ Qi.
+First, Jair was quick to clarify that he is not doing _object-oriented Qi_ (as Sid has been promoting it) but object oriented programming _with_ Qi --- what we could call "Flow Oriented Object Oriented Programming," or *FLOOP*.
 
 ## The Basic Idea
 
