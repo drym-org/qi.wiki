@@ -6,4 +6,4 @@
 
 **Full details**: [[Discourse post](https://racket.discourse.group/t/lets-write-a-qi-compiler-weekly-on-friday/1248)] [[Reddit post](https://www.reddit.com/r/Racket/comments/xfb0ct/lets_write_a_qi_compiler_weekly_on_fridays/)] [[Tweet](https://twitter.com/CountVajhula/status/1570556892958818305)]
 
-**Past Meeting Notes**: [Meeting Notes](https://github.com/drym-org/qi/wiki/Meeting-Notes#qi-compiler)
+**Past Meeting Notes**: [Meeting Notes](https://github.com/drym-org/qi/wiki/Meeting-Notes#qi-compiler-up-to-qi-4)
