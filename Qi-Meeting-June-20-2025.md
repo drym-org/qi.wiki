@@ -160,7 +160,16 @@ Would it be straightforward to fix that `gensym` issue with suspended host expre
 
 ## Suspended Host Expressions
 
-TODO
+Michael pointed out that even getting rid of the `gensym` would not solve our issue with suspended host expressions, the problem is much more fundamental. He explained that the purpose of suspended host expressions in Syntax Spec is to delay the (host/Racket) expansion of the suspended expression until a later stage of (DSL) compilation, e.g. because the suspended expression may itself escape *back* to the DSL and reference DSL variables defined within the enclosing DSL form. Expansion in Racket, however, depends on the current [*internal definition context*](https://docs.racket-lang.org/reference/syntax-model.html#(tech._internal._definition._context)), reified as a first-class [`internal-definition-context?`](https://docs.racket-lang.org/reference/stxtrans.html#%28def._%28%28quote._~23~25kernel%29._internal-definition-context~3f%29%29)—which is what's stored under the `gensym`-ed property. These are fundamentally unserializable: they can include arbitrary Racket values using `define-syntax`. Therefore we fundamentally cannot persist the syntax of a partially-expanded Qi expression which contains `#%host-expression`s.
+
+Michael pointed out another issue, where our current approach of expanding the Qi form immediately in `define-flow` breaks mutual recursion between macros and definitions (example [here](https://github.com/drym-org/qi/pull/200#issuecomment-2993724839)). Racket ordinarily expands internal definitions as described [here](https://docs.racket-lang.org/reference/syntax-model.html#(part._intdef-body)). In particular:
+
+- Forms which expand to `(define-values (id ...) expr)` *defer* the expansion of `expr` (to a "second pass"), so they are not expanded immediately, but bindings are already created for the `id ...`.
+- Forms which expand to `(define-syntaxes (id ...) expr)` expand and evaluate `expr` immediately, installing the results as transformer bindings in `id ...`.
+
+Our current inlining approach of expanding `floe` immediately in `(define-flow id floe)` thus expands `floe` much earlier than before!
+
+Michael and Eutro discussed possible solutions for this. One approach would be to have `(define-flow id floe)` expand to some `(define id effectfully-expanding-expr)`, where `effectfully-expanding-expr` expands `floe` and mutates the `flowdef` during the second-pass expansion to hold the expanded `floe`. This correctly expands `floe` late enough that all the transformer bindings have indeed been evaluated. However, this does not work at the module-level, because `require`-ing a compiled module does not re-expand it, so the `flowdef` would never be mutated. Another approach, which works at the module level, would be to insert the effectful expansion using [`syntax-local-lift-module-end-declaration`](https://docs.racket-lang.org/reference/stxtrans.html#%28def._%28%28quote._~23~25kernel%29._syntax-local-lift-module-end-declaration%29%29), which *would* be evaluated by `require`. However this approach does not, of course, work for internal definition contexts, because it only works with `module` forms. It may be possible to combine the two approaches, and choose depending on the current definition context, but Michael has not implemented this in Syntax Spec (yet?).
 
 ## (In) Lining Things Up
 
