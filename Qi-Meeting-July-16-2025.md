@@ -91,7 +91,7 @@ Eutro set to work on this to see if there would be any challenges, as we feared 
 
 Yet, if it's feasible, it would be the ideal solution since it would allow Syntax Spec to formally support such otherwise "dodgy" (as Eutro put it) DAG binding structures, and it could be formally and cleanly checked during expansion, without requiring patches at the DSL level.
 
-## Many Creeping Things
+### Many Creeping Things
 
 Things seemed to be going suspiciously well for a while, and Eutro was happily adding `parallel` support in various parts of the Syntax Spec code while Dominik and Sid discussed the finer points of benchmarking.
 
