@@ -1,7 +1,7 @@
 # Ongoing
 
 * [[July 17 2025 (Augie Doggie, Dodgy DAGy)|Qi Meeting July 16 2025]]
-* [[July 9 2025 (Qi: Top Chef Edition)|Qi Meeting July 10 2025]]
+* [[July 9 2025 (Qi: Top Chef Edition)|Qi Meeting July 9 2025]]
 * [[July 3 2025 (Inaugural Meeting of the Qi Sports Club)|Qi Meeting July 3 2025]]
 * [[June 27 2025 (La Maison qui rend fou)|Qi Meeting June 27 2025]]
 * [[June 20 2025 (Suspended Animation)|Qi Meeting June 20 2025]]
