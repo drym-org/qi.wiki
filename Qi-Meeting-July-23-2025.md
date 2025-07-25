@@ -10,7 +10,7 @@ We upgraded Qi from using Syntax Spec v2 to v3 (in a PR), and submitted three PR
 
 # Background
 
-We've been discussing the need for DAG-structured scoping rules in Qi in order to easily support alternative backends, like futures. Eutro recently added a new `parallel` binding spec to Syntax Spec to support this, in the v2 rather than main branch of Syntax Spec, as that is the version currently used by Qi.
+We've been discussing the need for DAG-structured scoping rules in Qi in order to easily support alternative backends, like futures. Eutro recently added a [new `parallel` binding spec](https://github.com/drym-org/qi/wiki/Qi-Meeting-July-16-2025#add-a-new-parallel-binding-spec) to Syntax Spec to support this, in the v2 rather than main branch of Syntax Spec, as that is the version currently used by Qi.
 
 We've also been discussing the need to formalize Qi's semantics, as the implementation in some cases deviates from the design, and we plan to explore alternative backends that may introduce their own idiosyncracies.
 
