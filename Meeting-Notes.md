@@ -1,5 +1,6 @@
 # Ongoing
 
+* [[July 30 2025 (Resuming Deforestation)|Qi Meeting July 30 2025]]
 * [[July 23 2025 (The Three Musketeers)|Qi Meeting July 23 2025]]
 * [[July 16 2025 (Augie Doggie, Dodgy DAGy)|Qi Meeting July 16 2025]]
 * [[July 9 2025 (Qi: Top Chef Edition)|Qi Meeting July 9 2025]]
