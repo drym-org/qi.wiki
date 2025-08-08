@@ -42,6 +42,8 @@ For example, this is how `map` is now defined:
               (yield (f value) state))))))
 ```
 
+The first form specifies the ordinary list-based implementation of `map`, for which we simply use Racket's `map`, while the second is the stream-based implementation that's used if the code ends up being deforested (which is done when more than one such operation occurs in sequence, to avoid constructing intermediate lists). If you've been following along, you'll note that this second uses the continuation-passing style of [Qi's implementation of stream fusion](https://github.com/drym-org/qi/wiki/Qi-Compiler-Sync-Aug-11-2023#continuation-passing-style), which formerly was magically inferred in the compiler by matching the name `map`, as opposed to being explicitly defined as the stream semantics of the `map` operation, as we do here.
+
 We felt that we could streamline the use of syntax quote (or not) later.
 
 ### Cstream Next??
