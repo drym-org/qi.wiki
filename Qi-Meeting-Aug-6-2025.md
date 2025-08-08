@@ -88,7 +88,7 @@ The name `fst-new` is just a placeholder, and we could come up with a representa
 
 ### `drop` aka `list-tail`
 
-This "stateful" transformer now has a stream implementation. Dominik said that after the above refactorings, the actual implementation here took him only ten minutes!
+This "stateful" transformer [now has a stream implementation](https://github.com/dzoep/qi/blob/dde6e41a99acfa73c6401a0af5adc9a101e98b19/qi-lib/list.rkt#L95-L122). Dominik said that after the above refactorings, the actual implementation here took him only ten minutes!
 
 ### `filter-not` (Curating `qi/list`)
 
