@@ -184,7 +184,7 @@ On the other hand, as we already have tests validating rule application in the c
              (list 1 9))
 ```
 
-In fact, looking at the test suite now for `qi/list`, we *already* have such tests, under "combinations" in the same module! 💀
+In fact, looking at the test suite now for `qi/list`, we *already* have such tests, under ["combinations"](https://github.com/drym-org/qi/blob/bec8e4f2719d50401139ce6f2da52db713eb0404/qi-test/tests/list.rkt#L239-L240) in the same module! 💀
 
 Maybe the real thing we need to do is just document these tests more prominently (e.g., at the top of the module) to indicate their purpose and especially their necessity --- every deforestable operation should be represented in combination in such a test, so that we can be sure that its deforested semantics are validated.
 
