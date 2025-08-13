@@ -106,7 +106,7 @@ or
 
 ```
 (require racket/function)
-(filter-not (negate pred) ...)
+(filter (negate pred) ...)
 ```
 
 But in Qi, it is easily expressed in the standard language as `(filter (not pred) ...)`. So when all is said and done, it will make sense to review which `racket/list` operations would be redundant in `qi/list`, as a curated module would be more useful to users. But for now, for the purposes of deforestation architecture, implementing them all may still be useful if it helps prove the generality of our approach.
