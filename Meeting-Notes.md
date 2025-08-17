@@ -1,5 +1,6 @@
 # Ongoing
 
+* [[Aug 13 2025 (Streamlining Producers)|Qi Meeting Aug 13 2025]]
 * [[Aug 6 2025 (How Deforestation Made Us Smile)|Qi Meeting Aug 6 2025]]
 * [[July 30 2025 (Resuming Deforestation)|Qi Meeting July 30 2025]]
 * [[July 23 2025 (The Three Musketeers)|Qi Meeting July 23 2025]]
