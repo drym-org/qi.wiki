@@ -12,7 +12,7 @@ We discussed progress on deforestation and some next steps on formal semantics.
 
 We felt last week that it's a good time to return to deforestation as there are no blockers there.
 
-With the planned exploration of alternative backends for Qi that may each entail idiosyncracies in their operation, we recently identified an increasing need to have a reference semantics for the language.
+With the planned exploration of alternative backends for Qi that may each entail idiosyncrasies in their operation, we recently identified an increasing need to have a reference semantics for the language.
 
 # Progress on Deforestation
 
