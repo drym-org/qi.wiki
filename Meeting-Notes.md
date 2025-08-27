@@ -1,5 +1,6 @@
 # Ongoing
 
+* [[Aug 20 2025 (Doing More With Less)|Qi Meeting Aug 20 2025]]
 * [[Aug 13 2025 (Streamlining Producers)|Qi Meeting Aug 13 2025]]
 * [[Aug 6 2025 (How Deforestation Made Us Smile)|Qi Meeting Aug 6 2025]]
 * [[July 30 2025 (Resuming Deforestation)|Qi Meeting July 30 2025]]
