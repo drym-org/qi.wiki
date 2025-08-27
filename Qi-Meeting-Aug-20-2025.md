@@ -95,7 +95,7 @@ All told, so far, based on past and present discussions, we've discerned the fol
 
 It will of course take further development to understand how to neatly fit these into the standard hierarchy of expansion and compilation.
 
-As Dominik had anticipated early on, the more we work on stream implementations of the operations in `racket/list` (which we consider to be a sufficiently rich representation of sequence operations), the more it's revealing what the necessary primitive stream concepts are. Eventually, the formal inclusion of such concepts as core forms could significantly simplify our deforestation pipeline while at the same time making it more useful for diverse optimizations, fulfilling the dream of [Qi Enterprise Edition™](https://github.com/drym-org/qi/wiki/Qi-Meeting-Apr-11-2025#probe--and-tap).
+As Dominik had anticipated early on, the more we work on stream implementations of the operations in `racket/list` (which we consider to be a sufficiently rich representation of sequence operations), the more it's revealing what the necessary primitive stream concepts are. Eventually, the formal inclusion of such concepts as core forms could significantly simplify our deforestation pipeline while at the same time making it more useful for diverse optimizations, fulfilling the dream of [Qi Enterprise Edition™](https://github.com/drym-org/qi/wiki/Qi-Meeting-Apr-11-2025).
 
 ## Validating `range` Input
 
