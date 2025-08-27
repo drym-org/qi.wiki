@@ -93,7 +93,12 @@ All told, so far, based on past and present discussions, we've discerned the fol
 - `fused-stream`
 - `unstream` --- reconstruct the input data type (generic but initially tied to lists)
 
-It will of course take further development to understand how to neatly fit these into the standard hierarchy of expansion and compilation.
+It will of course take further development to understand how to neatly fit these into the standard hierarchy of expansion and compilation, and assess the feasibility of this approach. To make progress in this direction, some questions we'd need to answer are:
+
+1. Are the above core forms sufficient?
+2. How can we parametrize these forms to derive all sequence operations (e.g., those in `racket/list`)?
+3. How to derive naive runtimes from the same parametrization?
+4. What are the rules of "stream algebra"?
 
 As Dominik had anticipated early on, the more we work on stream implementations of the operations in `racket/list` (which we consider to be a sufficiently rich representation of sequence operations), the more it's revealing what the necessary primitive stream concepts are. Eventually, the formal inclusion of such concepts as core forms could significantly simplify our deforestation pipeline while at the same time making it more useful for diverse optimizations, fulfilling the dream of [Qi Enterprise Edition™](https://github.com/drym-org/qi/wiki/Qi-Meeting-Apr-11-2025).
 
