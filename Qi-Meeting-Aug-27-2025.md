@@ -216,9 +216,13 @@ Food for thought!
 
 ## Parallel Threads in Racket
 
-Every year or so, Dominik revisits his favorite rasterizer and reimplements it using some hot new technology. That time arrived this year when Matthew announced that the new "parallel threads" feature in Racket is ready for testing. This feature promises to exhibit the simple interface of ordinary threads with the parallel performance of futures.
+Every year or so, Dominik revisits his favorite rasterizer and reimplements it using some hot new technology. That time arrived this year when Matthew announced that the new ["parallel threads" feature in Racket is ready for testing](https://racket.discourse.group/t/help-test-via-snapshots-parallel-threads/3920). This feature promises to exhibit the simple interface of ordinary threads with the parallel performance of futures.
 
 Dominik translated the rasterizer implementation from using futures to using these new parallel threads, and got it to work.
+
+<div align="center">
+  <img src="https://github.com/user-attachments/assets/885ce1f8-cdbd-460b-b480-915050e84700" width=40%>
+</div>
 
 He also did some benchmarking of the new feature against futures and established that there are at least no isolated crashes (as the BC implementation sometimes did), and that there is no performance degradation when compared with futures. To be more thorough, it would be necessary to test the new feature on a GUI application, which it sounded like Bogdan has already started doing.
 
