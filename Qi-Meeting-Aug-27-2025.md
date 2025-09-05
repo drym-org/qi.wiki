@@ -28,7 +28,7 @@ Sam quietly released [Uke and Machete](https://docs.racket-lang.org/uke/index.ht
 
 To frame what these libraries are about, it's useful to know that some time ago, Alex Harsányi released a `data-frame` library providing a dataframe type along with efficient operations for manipulating such dataframes *in place*.
 
-Then, a few years ago at RacketCon — as it happens, during the same session that Qi was introduced! — Tulip Amalie announced Sawzall, a library for functionally manipulating these dataframe objects using the threading macro. It leverages the observation that a series of functional transformations is a natural way to approach data science tasks.
+Then, a few years ago at RacketCon — as it happens, during the same session that Qi was introduced! — [Tulip Amalie announced Sawzall](https://www.youtube.com/watch?v=zza0fb36c-U), a library for functionally manipulating these dataframe objects using the threading macro. It leverages the observation that a series of functional transformations is a natural way to approach data science tasks.
 
 Although Sawzall is incredibly expressive, Tulip mentioned at the time it was released that an issue to be addressed is the performance penalty from _functionally_ transforming a _mutable_ datatype (e.g., using the threading macro). They observed that this necessitates constructing a fresh, transformed, dataframe, after *every* operation, involving a lot of copying. They expressed a desire for it to be addressed down the line.
 
