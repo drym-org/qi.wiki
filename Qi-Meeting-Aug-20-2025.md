@@ -2,7 +2,7 @@
 
 ***Qi Meeting August 20 2025***
 
-**Adjacent meetings:** [[Previous|Qi Meeting Aug 13 2025]] | [[Up|Meeting Notes]] | Next [None]
+**Adjacent meetings:** [[Previous|Qi Meeting Aug 13 2025]] | [[Up|Meeting Notes]] | [[Next|Qi Meeting Aug 27 2025]]
 
 # Summary
 
