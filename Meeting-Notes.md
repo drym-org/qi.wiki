@@ -1,5 +1,6 @@
 # Ongoing
 
+* [[Sept 3 2025 (Two Bugs for the Price of One)|Qi Meeting Sept 3 2025]]
 * [[Aug 27 2025 (Bringing a Knife to a Power Tool Fight)|Qi Meeting Aug 27 2025]]
 * [[Aug 20 2025 (Doing More With Less)|Qi Meeting Aug 20 2025]]
 * [[Aug 13 2025 (Streamlining Producers)|Qi Meeting Aug 13 2025]]
