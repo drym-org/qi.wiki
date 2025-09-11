@@ -140,6 +140,8 @@ It was perfect timing, as OG Michael was just in time to sign off on our new sco
 
 ## Cassandra's Binding
 
+[**Note** (Sept 11, 2025): I meant "Pandora's Binding!" But Cassandra also works, in a way --- please see [Cassandra's Confusion](https://github.com/drym-org/qi/wiki/Qi-Meeting-Sept-3-2025#cassandras-confusion)]
+
 The introduction of a binding relationship across component flows in a `relay` implies an evaluation order on them that was previously not there, and that means that they can no longer be parallelized!
 
 This could certainly be a problem, since it has implications for our plans for ["alternative backends"](https://github.com/drym-org/qi/wiki/Qi-Meeting-Feb-28-2025#swappable-semantics) for Qi, specifically the plans to compile flows to futures, threads, Big Data primitives like AWS Lambdas, [and more](https://github.com/drym-org/qi/issues/116).
