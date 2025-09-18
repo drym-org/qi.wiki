@@ -7,9 +7,10 @@ The source code for the Qi language is contained in the `qi-lib` folder.
 At a high level, the code includes:
 
 - Interface macros that embed Qi into Racket
-- The Qi language specification which is divided into a core language and extended forms
+- The Qi language specification (`(require qi)`) which is divided into a core language and extended forms
 - An expander that translates extended forms into core forms
 - A compiler that translates core forms into Racket
+- Deforested list-oriented APIs (`(require qi/list)`)
 
 ```
 qi-lib
@@ -53,9 +54,9 @@ qi-lib
 └── threading.rkt
 ```
 
-The top level of the folder contains the Racket-level [interface macros](https://docs.racket-lang.org/qi/Language_Interface.html) and any supporting utilities for embedding Qi into Racket. `flow.rkt` invokes the expander followed by the compiler to generate target (Racket) code from source (Qi) code. It also contains `main.rkt` which is the implicit module required when doing `(require qi)`, and `macro.rkt` which contains APIs for writing Qi macros, and `info.rkt` which contains package configuration for Raco.
+The top level of the folder contains the Racket-level [interface macros](https://docs.racket-lang.org/qi/Language_Interface.html) and any supporting utilities for embedding Qi into Racket. `flow.rkt` invokes the expander followed by the compiler to generate target (Racket) code from source (Qi) code. It also contains `main.rkt` which is the implicit module required when doing `(require qi)`, and `macro.rkt` which contains APIs for writing Qi macros, and `info.rkt` which contains package configuration for Raco. `list.rkt` contains the deforested list-oriented APIs, which are Qi macros, but of a special kind (i.e., unlike the ordinary macros in `extended`, described below).
 
-The `flow` folder contains the [Qi language](https://docs.racket-lang.org/qi/Qi_Forms.html) (i.e. not concerned with its embeddings into Racket). Within the `flow` folder, `core` contains the core language, including the compiler (which is responsible for generating Racket code from _core Qi_ expressions), and `extended` includes all of the non-core forms and the expander (which generates core Qi forms from non-core forms).
+The `flow` folder contains the [Qi language](https://docs.racket-lang.org/qi/Qi_Forms.html) (i.e. not concerned with its embeddings into Racket). Within the `flow` folder, `core` contains the core language, including the compiler (which is responsible for generating Racket code from _core Qi_ expressions), and `extended` includes all of the non-core forms (i.e., macros) and the expander (which generates core Qi forms from macro forms).
 
 The `compiler` folder within the `core` folder also contains individual modules for each pass of the compiler. Currently, that's just two passes, normalization (`0010-normalize.rkt`) and deforestation (`0100-deforest.rkt`). In addition, it also contains the code generation (`1000-qi0.rkt`) and bindings (`2000-bindings.rkt`) "passes." These aren't technically optimization passes, but instead, stages to be done after optimization. But they are incorporated as if they were regular passes. It also contains `passes.rkt` which has macros that interface with Racket's expansion machinery to report transformations performed by the compiler so that they are visible in the Macro Stepper, and `strategy.rkt` which contains utilities that may be needed in compiler passes, such as syntax tree traversal and finding fixed points. `private/form-property` contains interfaces to manipulate a syntax property (called `nonterminal`) that Syntax Spec attaches to syntax representing a use of a Qi core form, to aid us in traversing the syntax tree to apply compiler rewrite rules. We expect this to be a temporary solution and Syntax Spec will likely abstract this for us in the future.
 
