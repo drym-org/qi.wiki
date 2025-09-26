@@ -1,5 +1,6 @@
 # Ongoing
 
+* [[Sept 18 2025 (Minimizing the Second Derivative)|Qi Meeting Sept 18 2025]]
 * [[Sept 3 2025 (Two Bugs for the Price of One)|Qi Meeting Sept 3 2025]]
 * [[Aug 27 2025 (Bringing a Knife to a Power Tool Fight)|Qi Meeting Aug 27 2025]]
 * [[Aug 20 2025 (Doing More With Less)|Qi Meeting Aug 20 2025]]
