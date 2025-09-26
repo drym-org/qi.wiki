@@ -6,13 +6,13 @@
 
 # Summary
 
-We moved the regular Qi meeting from Wednesdays to Fridays. We merged Beatrice's PR [upgrading to Syntax Spec v3](https://github.com/drym-org/qi/pull/202). We brought our growing list of todos to a manageable state.
+We moved the regular Qi meeting from Wednesdays to Fridays. We merged Eutro's PR [upgrading to Syntax Spec v3](https://github.com/drym-org/qi/pull/202). We brought our growing list of todos to a manageable state.
 
 # Background
 
 It's the end of summer, and schedules are changing again. It was time to agree on a new weekly time for the Fall and beyond.
 
-A while back, Beatrice started a PR to upgrade Qi to Syntax Spec v3. We discovered that it [caused a version regression](https://github.com/michaelballantyne/syntax-spec/pull/87) so that Qi would only support Racket 8.10+ instead of 8.5+, and reported the issue on Syntax Spec.
+A while back, Eutro started a PR to upgrade Qi to Syntax Spec v3. We discovered that it [caused a version regression](https://github.com/michaelballantyne/syntax-spec/pull/87) so that Qi would only support Racket 8.10+ instead of 8.5+, and reported the issue on Syntax Spec.
 
 Dominik pointed out on Discord that our list of todos has a positive first derivative as well as a positive second derivative. In other words, it's growing! And the rate at which it is growing also appears to be growing. We felt we should take some time to sort through them and take any actions we could to get them on a good track.
 
@@ -22,7 +22,7 @@ After checking with various Qi community members and regulars, we settled on Fri
 
 # Upgrade to Syntax Spec v3
 
-After discussion, we felt that Racket 8.10 is already almost two years old, and so, even though the regression from 8.5+ appears to have been accidental in Syntax Spec, we decided to merge Trice's PR to have one less thing on our plate as we corral our todos. So we're now using the latest and greatest Syntax Spec!
+After discussion, we felt that Racket 8.10 is already almost two years old, and so, even though the regression from 8.5+ appears to have been accidental in Syntax Spec, we decided to merge Eutro's PR to have one less thing on our plate as we corral our todos. So we're now using the latest and greatest Syntax Spec!
 
 # Taking Charge of Our Growing Todo List
 
@@ -58,5 +58,5 @@ Of course, as a reminder, Qi is an ABE community and not a startup. The todos ar
 
 # Attendees
 
-Beatrice, Dominik, Sid
+Dominik, Eutro, Sid
 
