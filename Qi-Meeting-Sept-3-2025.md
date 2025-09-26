@@ -311,4 +311,4 @@ Ferdinand was sick earlier in the week, and just to prove he was feeling better,
 
 # Attendees
 
-Eutro, Dominik, Sid
+Dominik, Eutro, Sid
