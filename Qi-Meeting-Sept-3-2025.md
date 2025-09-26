@@ -149,7 +149,7 @@ This would introduce a retrograde dependency of the compiler on the expander.
 
 #### Cassandra's Confusion
 
-At one point, Sid referred to introducing such a dependency as a "Cassandra's box," and upon being questioned by Beatrice, it emerged that he has been confusing Cassandra with *Pandora* this whole time! ["Cassandra's binding"](https://github.com/drym-org/qi/wiki/Qi-Meeting-June-20-2025#cassandras-binding) — intended to mean a can of worms, a small thing that leads to big problems later on. But "Cassandra" could still work, if we think of it as a prophesy of doom that we underestimate due to its seeming a small thing 😝
+At one point, Sid referred to introducing such a dependency as a "Cassandra's box," and upon being questioned by Eutro, it emerged that he has been confusing Cassandra with *Pandora* this whole time! ["Cassandra's binding"](https://github.com/drym-org/qi/wiki/Qi-Meeting-June-20-2025#cassandras-binding) — intended to mean a can of worms, a small thing that leads to big problems later on. But "Cassandra" could still work, if we think of it as a prophesy of doom that we underestimate due to its seeming a small thing 😝
 
 ### D. Wrap the produced deforested syntax with `#%host-expression`
 
@@ -250,11 +250,11 @@ This distinction between lists and simple pairs (including improper lists) was a
 
 # Editor Wars
 
-We realized that Ben and Sid are the only Vimmers in the Qi community that we know of. Beatrice and Dominik use Emacs, Michael and Sam use DrRacket, and we don't know about other folks. Sid usually uses Evil mode (Vim emulation) in Emacs, though. Despite the various editor "holy wars," the three of us realized our own perspective on editors was very inclusive. We agreed that you shouldn't make a big fuss about tools — use any editor you like, as long as it's Emacs 😉.
+We realized that Ben and Sid are the only Vimmers in the Qi community that we know of. Eutro and Dominik use Emacs, Michael and Sam use DrRacket, and we don't know about other folks. Sid usually uses Evil mode (Vim emulation) in Emacs, though. Despite the various editor "holy wars," the three of us realized our own perspective on editors was very inclusive. We agreed that you shouldn't make a big fuss about tools — use any editor you like, as long as it's Emacs 😉.
 
 # Top Chef, Etc.
 
-Beatrice made a honey lemon ginger tea infusion, a tried and true sore throat remedy. 🍵
+Eutro made a honey lemon ginger tea infusion, a tried and true sore throat remedy. 🍵
 
 Dominik is now officially a grad student! 🧑‍🎓
 
@@ -311,4 +311,4 @@ Ferdinand was sick earlier in the week, and just to prove he was feeling better,
 
 # Attendees
 
-Beatrice, Dominik, Sid
+Eutro, Dominik, Sid
