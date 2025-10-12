@@ -1,5 +1,6 @@
 # Ongoing
 
+* [[Oct 10 2025 (Chai for Zero or More)|Qi Meeting Oct 10 2025]]
 * [[Sept 26 2025 (Dope Docstrings)|Qi Meeting Sept 26 2025]]
 * [[Sept 18 2025 (Minimizing the Second Derivative)|Qi Meeting Sept 18 2025]]
 * [[Sept 3 2025 (Two Bugs for the Price of One)|Qi Meeting Sept 3 2025]]
