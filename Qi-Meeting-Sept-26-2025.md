@@ -2,7 +2,7 @@
 
 ***Qi Meeting September 26 2025***
 
-**Adjacent meetings:** [[Previous|Qi Meeting Sept 18 2025]] | [[Up|Meeting Notes]] | Next [None]
+**Adjacent meetings:** [[Previous|Qi Meeting Sept 18 2025]] | [[Up|Meeting Notes]] | [[Next|Qi Meeting Oct 10 2025]]
 
 # Summary
 
