@@ -8,6 +8,8 @@
 
 Sam presented [Chai](https://github.com/samdphillips/chai-demo), a proof-of-concept compiler for the Qi core language that performs constraint unification to infer input and output arities for flows as finely as possible, generating fixed-arity lambdas where possible instead of variadic ones. We also caught up on the latest rabbit holes and other diversions.
 
+> *Sam here: I've dropped some clarifications on a few aspects that I did not communicate well during the meeting.  Hopefully they add clarity and not confusion.*
+
 # Background
 
 Sam recently became possessed with an idea for optimizing Qi flows to take advantage of arity information while at the same time keeping the flow runtime abstracted. He woke up from a nap one day and had it all figured out!
@@ -27,6 +29,8 @@ At this step, separate assertions about the arity resolve to the *most specific*
 3. Compile the resulting enriched representation to "connections" which are effectively graph nodes with in-edges and out-edges.
 
 4. Generate (codegen) a single lambda from each connection, which is as optimized (specific) as possible from an arity standpoint.
+
+> *Sam here: each `connect` or other flow at the codegen stage generally compiles to a `let-values` form when the exact arity is known.  Otherwise a `call-with-values` is generated to handle varying output arity, or `apply` is generated to handle varying input arity.*
 
 This overall sequence of operations can be roughly seen in the high level implementation in the main `compile` function:
 
@@ -73,7 +77,11 @@ Sam pointed out some interesting features of the implementation.
 
 First, he chose to implement a self-contained constraint solver because he realized that a full arithmetic solver wasn't needed, and so something like Minikanren, too, was more sophisticated than needed here.
 
+> *Sam here: in some ways a minikanren style solver was overkill.  The solver implementation in Chai works towards a single answer without backtracking.  Also the Chai solver encodes an idea of refining partial answers (varying arities) to complete answers (exact arities.)*
+
 The constraints are recursively evaluated until they reach a fixed point, e.g., an arity value like "0 or more."
+
+> *Sam here: the solver processes each constraint in a set.  Each constraint is removed from the set, updates the answer and returns more constraints.  If no more progress is made on solving the set of constraints the solver stops.*
 
 At this, Trice recited the obligatory version of Greenspun's Tenth Rule:
 
@@ -93,6 +101,8 @@ Forms like `-<` and `==` are more complex, where it's necessary to define a conc
 
 `ground` (`⏚`) is special. Currently it's handled by simply removing it from the produced syntax, but that doesn't appear to be the right way to do it, and it might require developing a different approach.
 
+> *Sam here: `ground` works fine in Qi with function call and return semantics.  If there is a flavor of Qi that works by sending/receiving values on channels then the current strategy would be incorrect and cause the flows to block.*
+
 `as` is a tricky one as it compiles to a *connection*, just like the other forms. But the other forms are trivially representable as graph nodes with input and output arities, whereas `as` doesn't suggest an obvious representation. Recently, in the context of formalizing Qi semantics, we talked about formalizing bindings as extra, invisible values in the flow. That appears to be the approach Sam has also converged on. He said that `as` does a "fake out," ostensibly producing no output, but from a connection standpoint it can be seen to have *as many outputs as inputs*, but with "different names."
 
 ### Nicer Error Messages?
@@ -106,6 +116,8 @@ Trice also lamented that a lot of arity information is only available at runtime
 ## Insights
 
 In solving and compiling different flows to the common "connection" core IR form, Sam noticed some interesting properties of Qi that weren't obvious on the surface, for instance, identities between different flows, like `fanout` being equivalent to some specific arrangement of a `tee` junction.
+
+> *Sam here: `(-< _ _ _)` is equivalent to `(fanout 3)`*
 
 It's possible that such identities could inform Qi normal form or further reduction of the Qi core language.
 
