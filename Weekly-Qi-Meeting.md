@@ -1,6 +1,6 @@
-**When**: Weekly on Wednesdays, 18:00 UTC / 11:00am Pacific / 2pm Eastern
+**When**: Weekly on Fridays, 18:00 UTC / 11:00am Pacific / 2pm Eastern
 
-**Where**: Racket's [Gather.town](https://gather.town/app/wH1EDG3McffLjrs0/racket-users) (online - no signup necessary)
+**Where**: Racket's [Jitsi](https://meet.jit.si/Racketmeet-up) (online - no signup necessary - just wait for someone to be logged in for the meeting to start)
 
 **Description**: We work on fun and innovative things in the Qi language ecosystem. You are welcome to participate in any way you like and we'd be glad to have you.
 
