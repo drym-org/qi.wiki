@@ -203,6 +203,8 @@ So the question remained, should arity inference be done as an early *pass* or a
 
 Trice proposed conceptually distinguishing a compiler *transformation* from an *analysis* informing a transformation. She felt that it makes sense for compiler passes to request analyses, and that it isn't a good idea for the analysis to become part of the IR --- only the resulting transformation.
 
+When there is possibility of information loss (as discussed above), we could additionally consider that if a transformation ever destroys information in the IR (or which is derivable from the IR, e.g., by looking up an identifier in a table) that may be necessary to an analysis that may be desirable in a later pass, the transforming agency is responsible for preserving the information in an appropriate way, such as in a lookup table or in a syntax property.
+
 Based on this distinction, we came to solution reconciling all the points that had been brought up:
 
 #### A Reconciled Solution
