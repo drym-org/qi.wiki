@@ -83,7 +83,7 @@ The constraints are recursively evaluated until they reach a fixed point, e.g., 
 
 > *Sam here: the solver processes each constraint in a set.  Each constraint is removed from the set, updates the answer and returns more constraints.  If no more progress is made on solving the set of constraints the solver stops.*
 
-At this, Trice recited the obligatory version of Greenspun's Tenth Rule:
+At this, Eutro recited the obligatory version of Greenspun's Tenth Rule:
 
 *Any sufficiently complicated program contains an ad hoc, informally-specified, bug-ridden, slow implementation of Prolog.*
 
@@ -111,7 +111,7 @@ When there is an error in resolving constraints, that typically indicates a comp
 
 This always ends up being a rabbit hole!
 
-Trice also lamented that a lot of arity information is only available at runtime, and it would be nice if we could time travel to inform the compiler of this wealth of arity information suddenly available at runtime. But we don't know whether "staging" or JIT approaches that interleave compilation and execution, in some form, could be possible for DSLs hosted on Racket and Syntax Spec.
+Eutro also lamented that a lot of arity information is only available at runtime, and it would be nice if we could time travel to inform the compiler of this wealth of arity information suddenly available at runtime. But we don't know whether "staging" or JIT approaches that interleave compilation and execution, in some form, could be possible for DSLs hosted on Racket and Syntax Spec.
 
 ## Insights
 
@@ -201,7 +201,7 @@ So the question remained, should arity inference be done as an early *pass* or a
 
 #### Analysis vs Transformation
 
-Trice proposed conceptually distinguishing a compiler *transformation* from an *analysis* informing a transformation. She felt that it makes sense for compiler passes to request analyses, and that it isn't a good idea for the analysis to become part of the IR --- only the resulting transformation.
+Eutro proposed conceptually distinguishing a compiler *transformation* from an *analysis* informing a transformation. She felt that it makes sense for compiler passes to request analyses, and that it isn't a good idea for the analysis to become part of the IR --- only the resulting transformation.
 
 When there is possibility of information loss (as discussed above), we could additionally consider that if a transformation ever destroys information in the IR (or which is derivable from the IR, e.g., by looking up an identifier in a table) that may be necessary to an analysis that may be desirable in a later pass, the transforming agency is responsible for preserving the information in an appropriate way, such as in a lookup table or in a syntax property.
 
@@ -247,13 +247,13 @@ To summarize and synthesize the provisional plan for integration that we came to
 
 Ever since [Straight.el](https://github.com/radian-software/straight.el) came out, the Emacs ecosystem has felt to be in the middle of a transition that has been years, even decades in the making. Since then, it has become apparent that package management is most properly thought of as having two distinct aspects: installation (including dependency resolution) on the one hand, and configuration (e.g., load and evaluation order) on the other. Installation tools like Straight.el have introduced superficial integrations with configuration tools like Use Package, for the sake of convenience. Yet, such superficial integrations constitute crude coupling between these two separate concerns that is at times awkward. For example, shared keywords like `:after` apply only to *configuring packages* and not to *installing them* --- thus, Straight+Use Package is unable to resolve forward references to dependencies.
 
-Trice has been working on a more holistic, "System D"-like init system for Emacs this summer, called `xup`. It's intended to address some of these limitations by making the conditions on configuration and installation explicit while managing them independently. For instance, we might want a particular "unit" to be enabled only on an Android device, but this unit may share packages with other units intended for activation on other platforms, and there may even be units that may share common packages (e.g., "Racket" unit and "Clojure" unit) that may both be active at the same time. In order to efficiently and correctly resolve these dependencies (e.g., not installing redundant packages, not attempting to install the same package twice, etc.), Trice plans on expanding `xup` specifications to an intermediate representation that can be analyzed and reconciled prior to generating ELisp. She's now trying to get `xup` to an MVP state where she can write her own Emacs config in it.
+Eutro has been working on a more holistic, "System D"-like init system for Emacs this summer, called `xup`. It's intended to address some of these limitations by making the conditions on configuration and installation explicit while managing them independently. For instance, we might want a particular "unit" to be enabled only on an Android device, but this unit may share packages with other units intended for activation on other platforms, and there may even be units that may share common packages (e.g., "Racket" unit and "Clojure" unit) that may both be active at the same time. In order to efficiently and correctly resolve these dependencies (e.g., not installing redundant packages, not attempting to install the same package twice, etc.), Eutro plans on expanding `xup` specifications to an intermediate representation that can be analyzed and reconciled prior to generating ELisp. She's now trying to get `xup` to an MVP state where she can write her own Emacs config in it.
 
 Along the same (and complementary) lines, Sid has recently been working on a tool, called `elacarte`, for managing Emacs *package recipes*. He believes that, in a Straight.el world, these *recipes* are now the true primitive of package distribution in the Emacs community, rather than the *tarballs* that are still used in centralized package archives like MELPA. Sid hopes that making *recipe management* convenient for users and tools could provide an efficient alternative to centralized tarball-hosting archives, decentralizing authority and minimizing costly intermediate steps to package distribution.
 
 ## Gradschool
 
-Both Dominik and, now, Trice, are officially grad students! We neglected to celebrate this milestone with another trivia challenge, to give everyone the chance to challenge Dominik for the computing trivia crown. Perhaps next week!
+Both Dominik and, now, Eutro, are officially grad students! We neglected to celebrate this milestone with another trivia challenge, to give everyone the chance to challenge Dominik for the computing trivia crown. Perhaps next week!
 
 ## The Year of Syntax Spec
 
@@ -293,4 +293,4 @@ We observed how there were many music-related talks at RacketCon this year, and 
 
 # Attendees
 
-Beatrice, Dominik, Sam, Sid
+Dominik, Eutro, Sam, Sid
