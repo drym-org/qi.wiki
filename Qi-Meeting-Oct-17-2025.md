@@ -1,8 +1,8 @@
-# PLT Pictionary
+# PLT Pictionary!
 
 ***Qi Meeting October 17 2025***
 
-**Adjacent meetings:** [[Previous|Qi Meeting Oct 10 2025]] | [[Up|Meeting Notes]] | Next [None]
+**Adjacent meetings:** [[Previous|Qi Meeting Oct 10 2025]] | [[Up|Meeting Notes]] | [[Next|Qi Meeting Oct 24 2025]]
 
 # Summary
 
