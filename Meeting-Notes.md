@@ -1,7 +1,7 @@
 # Ongoing
 
 * [[Oct 24 2025 (Inlining Recursive Definitions and Other Tricky Cases)|Qi Meeting Oct 24 2025]]
-* [[Oct 17 2025 (PLT Pictionary)|Qi Meeting Oct 17 2025]]
+* [[Oct 17 2025 (PLT Pictionary!)|Qi Meeting Oct 17 2025]]
 * [[Oct 10 2025 (Chai for Zero or More)|Qi Meeting Oct 10 2025]]
 * [[Sept 26 2025 (Dope Docstrings)|Qi Meeting Sept 26 2025]]
 * [[Sept 18 2025 (Minimizing the Second Derivative)|Qi Meeting Sept 18 2025]]
