@@ -14,7 +14,7 @@ Recently, we've been discussing some options for implementing DAG-like binding s
 
 # Dodgy DAGy Binding Structures
 
-As the desired [tee junction scoping rules](https://github.com/drym-org/qi/wiki/Qi-Meeting-July-10-2025#tee-junction-scoping-rules) are "DAG structured" rather than tree-structured, Syntax Spec on its own cannot ensure them during expansion.
+As the desired [tee junction scoping rules](https://github.com/drym-org/qi/wiki/Qi-Meeting-July-9-2025#tee-junction-scoping-rules) are "DAG structured" rather than tree-structured, Syntax Spec on its own cannot ensure them during expansion.
 
 We'd already come up with a few options to get around this:
 
