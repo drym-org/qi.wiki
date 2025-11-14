@@ -36,7 +36,25 @@ For bifurcating forms such as `tee` and `relay`, this presented some new challen
 
 Eutro first defined a simpler form of unification: shadowing. This effectively implements Qi's actual (in Qi's usual function-based Racket implementation) tree-structured binding scope in such bifurcating forms. Once this simpler set of rules is implemented, we could modify it behind the abstraction of "unification" of environments to employ some form of *union* instead, signaling an error if the environments bind common identifiers. This would implement [Qi's designed binding rules](https://github.com/drym-org/qi/wiki/Qi-Meeting-July-9-2025#tee-junction-scoping-rules).
 
-After playing around with it for a while, things started to get fairly complicated (TODO: what were the specific difficulties?), and we started to question whether there might be a simpler way.
+After playing around with it for a while, things started to get fairly complicated. One critical issue was that once `tee` or `relay` branches were all in the form `(gen v ... #:var x v ...)`, it was not clear which of the `x`-es existed before the `tee`/`relay`, and which were created in the branch, in order to implement even shadowing correctly. Consider: 
+
+```racket
+(~> (gen 0) (as x) (gen 1)
+    (tee (as x) (~>))
+    (gen x))
+;; which would ultimately reduce to:
+(~> (tee (~> (gen 1 #:var x 0) (as x))
+         (~> (gen 1 #:var x 0)))
+    (gen x))
+;; -->*
+(~> (tee (gen #:var x 1)
+         (gen 1 #:var x 0))
+    (gen x))
+```
+
+In this situation, the correct reduction of the `tee` form would be `(gen 1 #:var x 1)`, but the retained `#:var x` in the second branch would "shadow" the binding from the first branch.
+
+We started to question whether there might be a simpler way.
 
 ### Vibe is Off?
 
@@ -45,6 +63,9 @@ Although Sid was initially convinced by the concept of "generalized flows" that 
 Dominik felt that, while some of the other approaches we've taken in these semantics, such as the introduction of `gen` that supports multiple values *in each position* (flattening them), have also stretched the Qi core language in order to make reductions convenient, that *those* extensions have all felt *natural* in some way. "They are not just theoretical tricks but feel like feature requests for Qi." On the other hand, a core form that generates named values, in some ways, circumvents the core flow-oriented paradigm.
 
 Thinking back, Noah would probably also agree with this view, as he opined once that Qi is essentially about Cartesian Closed Categories, which are fundamentally positional. If we introduced this name-oriented `gen` form, we would need to imagine some form of generalization of CCC in order to exhibit the same theoretical elegance.
+
+> [!NOTE]
+> Eutro: I think this would actually work just fine in a CCC, it might even be the best approach for Qi's denotational semantics (up to un/currying, perhaps). I also suspect that denotational semantics for Qi would be simpler and more natural than the operational semantics, but I'm not volunteering my time at the moment.
 
 ## The Space Between
 
