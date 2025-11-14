@@ -6,7 +6,7 @@
 
 # Summary
 
-We tried two different ways of formalizing Qi's binding scope rules in Redex.
+We tried two different ways of formalizing Qi's binding scope rules in Redex: *generalized flow values* and *vacuum fluctuations*.
 
 # Background
 
