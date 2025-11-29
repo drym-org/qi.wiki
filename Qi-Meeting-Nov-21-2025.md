@@ -229,7 +229,7 @@ Sid is very close on [Elacarte](https://github.com/countvajhula/elacarte), the E
 
 ## Rhombus: the New Python?
 
-Dominik observed that Rhombus has python-esque syntax but Chez-like performance, making it a good candidate for adoption in settings currently using Python.
+Dominik observed that Rhombus has python-esque syntax but Chez-like performance, making it a good candidate for adoption in settings currently using Python. If we can have a good data science story for the ecosystem, perhaps with [Qi + Machete](https://github.com/drym-org/qi/wiki/Qi-Meeting-Aug-27-2025#uke--and-machete-), then we really might be onto something.
 
 ## Scheduling
 
