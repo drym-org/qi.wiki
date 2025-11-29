@@ -16,7 +16,7 @@ Last week, we explored two approaches to formalizing the semantics of bindings i
 
 # Bad Vibes?
 
-We should first make note of one correction. Last week, we had started to feel that the "vibe" of the "generalized flow values" approach to formalizing bindings was "off" — that by extending the core `gen` form to produce *named* values in addition to flow values, it seems to move us away from the core flow-oriented paradigm.
+We should first make note of one correction. Last week, we had started to feel that the "vibe" of the "generalized flow values" approach to formalizing bindings [was "off"](https://github.com/drym-org/qi/wiki/Qi-Meeting-Nov-7-2025#vibe-is-off) — that by extending the core `gen` form to produce *named* values in addition to flow values, it seems to move us away from the core flow-oriented paradigm.
 
 But upon further reflection, the formalization is only guilty of confronting us with the fact that *the introduction of bindings already deviates from the core flow-oriented paradigm*. Original sin has already been committed, and this formalization is just revealing the essence of the language to have been altered, by this act of introducing bindings, to the "generalized" flow-oriented form, where named values may be produced while still respecting a more abstract flow-orientation. So whether the vibes are off is more properly a meta-discussion about the introduction of bindings to Qi rather than about this particular formalization of them. Of course, if vacuum fluctuations or another approach proves to be simpler, that's another matter, but it does not appear that there is anything essentially off about GFV, either.
 
