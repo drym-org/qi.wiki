@@ -1,6 +1,6 @@
 # The Many Worlds Interpretation
 
-***Qi Meeting November 21 2025***
+***Qi Meeting Nov 14 2025 and Nov 21 2025***
 
 **Adjacent meetings:** [[Previous|Qi Meeting Nov 7 2025]] | [[Up|Meeting Notes]] | Next [None]
 
