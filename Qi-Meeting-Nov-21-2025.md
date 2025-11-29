@@ -48,29 +48,31 @@ Towards resolving this, Sid suggested on Discord:
 > sid — 11/14/25, 11:41 AM
 > Another wild answer is that the entire flow has two independent meanings: (values 0) and (values 1), or, as effects may also be involved, something like ((values 0), (effects ∅)) and ((values 1), (effects ∅)). But probably just considering this case ambiguous and raising an error in "one world" would be easier 😆
 
-## The Many Worlds of Qi
+## Giving Meaning to Ambiguity
 
-The many worlds interpretation, if you will, only really applies in cases where either:
+Considerations of "many worlds" only come into play in cases where either:
 
 1. Multiple values are passed in a *single* position, or, as we are now discovering,
 
 2. There are ambiguous bindings involved.
 
-*Technically, many worlds aren't specific to the proposed resolution of ambiguity in the semantics being discussed — it applies no matter how we define ambiguity. We are simply now discussing it in the context of this specific proposal.*
+*These are the two forms of ambiguity that we encounter in Qi.*
 
 In the common case where flows are conveying single values via each single-valued continuation (e.g., `(add1 (values 1))`, or `(+ (values 2) (values 3))`), there is no ambiguity, as the ordinary flow values here are conveyed *directly* and *positionally*.
 
-In the case of multiple values passed to a single-valued position (e.g., `(add1 (values 0 1))`, or `(+ (values 1 2) (values 3))`), Sid proposed one idea some time ago, to fork evaluation so that [the many worlds are evaluated independently](https://docs.racket-lang.org/qi/Principles_of_Qi.html#%28part._.Flowy_.Logic%29), potentially while also providing ways to manipulate and reconcile these independent computations within the language itself. We have yet to broach such issues in Qi development, and it is probably still years away.
+In the case of multiple values passed to a single-valued position (e.g., `(add1 (values 0 1))`, or `(+ (values 1 2) (values 3))`), Sid proposed one idea some time ago, to fork evaluation so that [the many worlds are evaluated independently](https://docs.racket-lang.org/qi/Principles_of_Qi.html#%28part._.Flowy_.Logic%29), potentially while also providing ways to manipulate and reconcile these independent computations within the language itself (for example, a `reconcile` form, which could be used, if we wish, to flatten the many worlds, giving us the version of `gen` we have been using in our formal semantics). We have yet to broach such issues in Qi development, and it is probably still years away.
 
 But with Eutro's recent observation that bindings follow a generalized flow structure, too, it is apparent that such "named" flow values, which are conveyed *logically* rather than *positionally*, entail an analogous form of ambiguity which presents precisely the same options for resolution:
 
-1. Independently evaluate the many worlds,
+## The Three Interpretations
 
-2. Arbitrarily select one of the possibilities, resolving global constraints to produce a consistent value.
+1. Independently evaluate the many worlds ("The Many Worlds Interpretation")
 
-3. Raise a compile-time error signaling ambiguity.
+2. Arbitrarily select one of the possibilities, resolving global constraints to produce a consistent value ("The Copenhagen Interpretation")
 
-These options apply to all cases of ambiguity discussed above (regardless of how we define ambiguity), and for our purposes, we'll call the second option the "Copenhagen interpretation," and the third one, "the Classical interpretation." The second option greatly resembles Scheme's `amb` operator.
+3. Raise a compile-time error signaling ambiguity. ("The Classical Interpretation)
+
+These options apply to all cases of ambiguity discussed above (regardless of how we define ambiguity). The second (Copenhagen) option greatly resembles Scheme's `amb` operator.
 
 ## Keepin' It Classical
 
