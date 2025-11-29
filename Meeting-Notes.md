@@ -1,5 +1,6 @@
 # Ongoing
 
+* [[Nov 21 2025 (The Many Worlds Interpretation)|Qi Meeting Nov 21 2025]]
 * [[Nov 7 2025 (Vacuum Fluctuations)|Qi Meeting Nov 7 2025]]
 * [[Oct 31 2025 (Halloween Special)|Qi Meeting Oct 31 2025]]
 * [[Oct 24 2025 (Inlining Recursive Definitions and Other Tricky Cases)|Qi Meeting Oct 24 2025]]
