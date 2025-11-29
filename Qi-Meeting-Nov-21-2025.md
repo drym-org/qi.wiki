@@ -16,7 +16,7 @@ Last week, we explored two approaches to formalizing the semantics of bindings i
 
 # Bad Vibes?
 
-We should first make note of one correction. Last week, we had started to feel that the "vibe" of the "generalized flow values" approach to formalizing bindings [was "off"](https://github.com/drym-org/qi/wiki/Qi-Meeting-Nov-7-2025#vibe-is-off) — that by extending the core `gen` form to produce *named* values in addition to flow values, it seems to move us away from the core flow-oriented paradigm.
+We should first make note of one correction. Last week, we had started to feel that the "vibe" of the "generalized flow values" approach to formalizing bindings [was "off"](https://github.com/drym-org/qi/wiki/Qi-Meeting-Nov-7-2025#vibe-is-off) — that extending the core `gen` form to produce *named* values in addition to flow values seems to move us away from the core flow-oriented paradigm.
 
 But upon further reflection, the formalization is only guilty of confronting us with the fact that *the introduction of bindings already deviates from the core flow-oriented paradigm*. Original sin has already been committed, and this formalization is just revealing the essence of the language to have been altered, by this act of introducing bindings, to the "generalized" flow-oriented form, where named values may be produced while still respecting a more abstract flow-orientation. So whether the vibes are off is more properly a meta-discussion about the introduction of bindings to Qi rather than about this particular formalization of them. Of course, if vacuum fluctuations or another approach proves to be simpler, that's another matter, but it does not appear that there is anything essentially off about GFV, either.
 
@@ -52,7 +52,7 @@ Towards resolving this, Sid suggested on Discord:
 
 The many worlds interpretation, if you will, only really applies in cases where either:
 
-1. Multiple values are passed in a *single* position, or,
+1. Multiple values are passed in a *single* position, or, as we are now discovering,
 
 2. There are ambiguous bindings involved.
 
@@ -75,6 +75,8 @@ These options apply to all cases of ambiguity discussed above (regardless of how
 ## Keepin' It Classical
 
 Of these options, "many worlds" seems like a great candidate for implementation using parallel threads or futures (which should compose with any choice of flow backend), the "Copenhagen" interpretation seems less gratuitous and has precedent in the Scheme world, while raising the compile-time error (the Classical interpretation) seems the safest and simplest for now!
+
+Keeping things classical is consistent with how we're already handling multiple values in a single position (which raises an error) as well as our plans for ambiguous bindings (however that's defined), and any future "quantum" explorations would remain consistent with Qi's behavior in the classical realm aside from giving meaning to ambiguity instead of raising an error.
 
 # Beyond Set of Scopes
 
@@ -144,15 +146,15 @@ This is the most intuitive, is what the user would expect, and also happens to b
 
 Can we modify our GFV semantics to express the desired shadowing in this case?
 
-Do all hopes rest on vacuum fluctuations?
+Do all hopes rest on [vacuum fluctuations](https://github.com/drym-org/qi/wiki/Qi-Meeting-Nov-7-2025#the-space-between)?
 
 Or is there any fundamental limitation in Redex that would prevent encoding DAG-structured scoping rules in it at all? Michael did seem to suggest this, but it may have been specifically in the context of the `#:refers-to` mechanism, rather than a custom approach such as GFV that doesn't use Redex's bindings facilities.
 
-# Environment Composition Leads to Weaker Semantics?
+# Environment Algebra Leads to Weaker Semantics?
 
-Michael stopped by to share his reaction to recent meeting notes describing the GFV approach, and specifically the "environment composition," where each flow carries an environment made up of antecedent bindings.
+Michael stopped by to share his reaction to recent meeting notes describing the GFV approach, and specifically the ["environment algebra,"](https://github.com/drym-org/qi/wiki/Qi-Meeting-Nov-7-2025#environment-algebra) where each flow carries an environment made up of antecedent bindings.
 
-He shared the concern that if not done carefully, this kind of carried environment could describe a weaker semantics than Qi's actual semantics, where bindings are available not only lexically but also dynamically. He provided a counterexample that could be used as a test to validate the semantics:
+He shared the concern that if not done carefully, this kind of carried environment could describe a weaker semantics than Qi's actual semantics, where bindings are available not only lexically but also dynamically (in contrast to Qi, where it's only lexical). He provided a counterexample that could be used as a test to validate the semantics:
 
 ```
 ;; Good use of x
@@ -183,7 +185,7 @@ Note: I haven't verified these definitions — just summarizing and elaborating 
 
 ## Freyd Categories
 
-Eutro mentioned that she is currently exploring using duploids as a univalent foundation for proofs about when inlining can and cannot be done in a compiler. Inlining essentially encodes call-by-name semantics (i.e., the variable when inlined is separately evaluated everywhere that it is inlined) into what may otherwise be a call-by-value language (where variables are evaluated once and the value used in every reference, a language like Qi or Racket). Either call-by-name or call-by-value languages are associative (TODO: in what sense?), but mixing them (e.g., by inlining) in some settings is non-associative. It turns out that the answer for when inlining can be done is that inlining is sound when associativity holds in the context (TODO: handwavy). Because duploids need not be associative, they provide a general foundation wherein proofs can express both associative and non-associative cases, mixing them, and establish positive and negative results.
+Eutro mentioned that she is currently exploring using duploids as a univalent foundation for proofs about when inlining can and cannot be done in a compiler. Inlining essentially embeds call-by-name semantics (i.e., the variable when inlined is separately evaluated everywhere that it is inlined) into what may otherwise be a call-by-value language (where variables are evaluated once and the value used in every reference, a language like Qi or Racket). Either call-by-name or call-by-value languages are associative (TODO: in what sense?), but mixing them (e.g., by inlining) in some settings is non-associative. It turns out that the answer for when inlining can be done is that inlining is sound when associativity holds in the context (TODO: handwavy). Because duploids need not be associative, they provide a general foundation wherein proofs can express both associative and non-associative cases, mixing them, and establish positive and negative results.
 
 Somewhere in all this, Eutro might also be looking into Freyd categories, which have something to do with Arrows, which apparently have [a lot to do with Qi](https://docs.racket-lang.org/qi/Principles_of_Qi.html#%28part._.Flows_and_.Arrows%29). So, these rabbit holes may well be in our future. Hopefully, we will have wrapped up some of the in-progress compiler work by then so that we can venture boldly into these design and theoretical aspects of Qi!
 
@@ -199,7 +201,7 @@ On the subject of rain, Dominik mentioned that a friend of his works on technolo
 
 ## A Real Tee Junction
 
-This week Sid had to deal with a clogged drain in his apartment, where the bathroom sink and kitchen sink appeared to be interacting in strange ways — improving one was making the other worse! He and his partner soon realized that the two fixtures are likely connected by a tee junction somewhere behind the walls before draining into the common building drain! They managed to use a drain snake, a plunger, and some elbow grease, and after much blood, sweat, and tears, the flows are now functional again without any side effects.
+This week Sid had to deal with a clogged drain in his apartment, where the bathroom sink and kitchen sink appeared to be interacting in strange ways — improving one was making the other worse! He and his partner soon realized that the two fixtures are likely connected by a tee junction somewhere behind the walls before draining into the common building drain! They managed to use a drain snake (probe debugger?), a plunger (idea for a new debugging tool?), and some elbow grease, and after much blood, sweat, and tears, the flows are now functional again without any side effects.
 
 ## New Hardware
 
@@ -213,7 +215,7 @@ Eutro has learned that a comonad is a comonoid in the category of endofunctors (
 
 Preach, Eutro! ✊😼 We nominate Eutro for Chief Monad Tutorial Writer.
 
-She is currently going through Categories for the Working Mathematician, which is notoriously terse.
+She is currently going through the infamous Categories for the Working Mathematician.
 
 ## CRISPR
 
