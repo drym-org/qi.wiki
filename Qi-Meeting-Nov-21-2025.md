@@ -84,7 +84,7 @@ Keeping things classical is consistent with how we're already handling multiple 
 
 In discussion of the specific choices for defining ambiguous bindings, Eutro observed that it would be difficult --- perhaps impossible --- to express the proposed scoping structure (viz., to consider rebinding an upstream binding in just one tine of a branching flow to be ambiguous) using the set-of-scopes model used to actually implement scoping rules in Qi.
 
-That is, at the point where the flow bifurcates, our strategy with the `parallel` binding spec was to attach the upstream scope *separately* to each tine of the junction, and then attach the scopes from *every* tine downstream.
+That is, at the point where the flow bifurcates, our strategy with [the `parallel` binding spec](https://github.com/michaelballantyne/syntax-spec/pull/85) was to attach the upstream scope *separately* to each tine of the junction, and then attach the scopes from *every* tine downstream.
 
 In this approach, if two tines rebind *the same identifier*, the binding is considered ambiguous and it is raised as a compile-time error. The ambiguous binding is signaled simply because the scope sets on the bindings in each tine are subsets of the scope set on the downstream reference, and neither tine set is a subset of the other. Set of scopes considers this ambiguous --- which is just what we want here.
 
