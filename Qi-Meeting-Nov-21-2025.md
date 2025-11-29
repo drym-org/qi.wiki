@@ -22,7 +22,7 @@ But upon further reflection, the formalization is only guilty of confronting us 
 
 Regarding the "original sin," we discussed after the meeting that there has in fact been an alternative to bindings that has been discussed before, ["bingdi (并蒂)"](https://github.com/drym-org/qi/issues/65#issuecomment-2746883271) (fittingly, almost an anagram of "binding"!) aka "Yin/Yang symmetry," which addresses (and provides an alternative to) a prominent use of bindings in Qi to curry flows for subsequent application.
 
-# Reconciling Many Worlds
+# Giving Meaning to Ambiguity
 
 Now, with that out of the way, let's return to the difficulty we encountered last week. Consider the following flow:
 
@@ -48,7 +48,7 @@ Towards resolving this, Sid suggested on Discord:
 > sid — 11/14/25, 11:41 AM
 > Another wild answer is that the entire flow has two independent meanings: (values 0) and (values 1), or, as effects may also be involved, something like ((values 0), (effects ∅)) and ((values 1), (effects ∅)). But probably just considering this case ambiguous and raising an error in "one world" would be easier 😆
 
-## Giving Meaning to Ambiguity
+## Two Types of Ambiguity
 
 Considerations of "many worlds" only come into play in cases where either:
 
