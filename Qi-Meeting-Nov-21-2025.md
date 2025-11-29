@@ -76,7 +76,7 @@ These options apply to all cases of ambiguity discussed above (regardless of how
 
 Of these options, "many worlds" seems like a great candidate for implementation using parallel threads or futures (which should compose with any choice of flow backend), the "Copenhagen" interpretation seems less gratuitous and has precedent in the Scheme world, while raising the compile-time error (the Classical interpretation) seems the safest and simplest for now!
 
-## Beyond Set of Scopes
+# Beyond Set of Scopes
 
 In discussion of the specific choices for defining ambiguous bindings, Eutro observed that it would be difficult --- perhaps impossible --- to express the proposed scoping structure (viz., to consider rebinding an upstream binding in just one tine of a branching flow to be ambiguous) using the set-of-scopes model used to actually implement scoping rules in Qi.
 
