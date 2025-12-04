@@ -1,4 +1,4 @@
-# The Many Worlds Interpretation
+# Many Worlds
 
 ***Qi Meeting Nov 14 2025 and Nov 21 2025***
 
@@ -134,7 +134,7 @@ Now, if `T₁` rebinds `v`, then downstream in `D`, set of scopes would detect t
 
 There's just one problem. This would mean that a reference following a junction is *always* ambiguous, unless there is a fresh antecedent binding after the junction, i.e., references must always have a linear path back to bindings.
 
-This prompted Eutro to respond that, at that point, we might as well disallow shadowing entirely (which does not seem desirable).
+Eutro had likely anticipated such issues, as the initial proposal had prompted her to respond on Discord that, at that point, we might as well disallow shadowing entirely (which does not seem desirable).
 
 Additionally, this approach would complicate compilation of branching forms, necessitating the addition of tine-specific "rescoping" of all upstream identifiers!
 
@@ -143,6 +143,12 @@ Additionally, this approach would complicate compilation of branching forms, nec
 After discussion, we agreed that retaining the rule that downstream bindings shadow upstream ones — i.e., the behavior implemented by the `parallel` binding spec — is the right choice.
 
 This is the most intuitive, is what the user would expect, and also happens to be expressible using set of scopes (as the `parallel` binding spec proves).
+
+### What does this imply for handling "ambiguity"?
+
+These adopted scoping rules define ambiguity with respect to binding (which is one of the two forms of ambiguity). They say that downstream bindings shadow upstream ones (i.e., there is no ambiguity here), and that the binding of an identifier that is separately bound in tines of a junction (i.e., neither downstream of the other) is ambiguous downstream.
+
+As discussed earlier, ambiguity *currently means an error* (the Classical interpretation), but it may be worthwhile to revisit this interpretation somewhere down the road.
 
 ## So the problem still remains
 
