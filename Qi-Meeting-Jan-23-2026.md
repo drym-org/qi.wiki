@@ -89,13 +89,44 @@ At the same time, we identified **a few unknowns**, including the time required 
 
 We identified some follow-up items to notify contributors who were not present of our plans, in case they wanted to get something into this release as well.
 
-# An Elegant Solution?
+# Compact Currying Syntax
+
+We also discussed [Noah's proposal for compact closure syntax](https://github.com/drym-org/qi/issues/65) and its generalization enabling Qi to be used to operate both on values as well as on "flows as values."
+
+The deeper (esp. category theoretic) implications are yet to be understood, but we investigated the initial proposed syntax in a Racket buffer to verify that there are no conflicts on the surface:
+
+```
+#lang racket
+
+(require qi)
+
+(define f (make-parameter +))
+
+(~> (1 2 3) (clos (esc (f))) apply)
+
+(~> (odd? 1 2 3) pass)
+;=>
+(~> (odd?) (pass) (_ 1 2 3))
+
+;; required transformation for resyntax
+(~> (odd? 1 2 3) pass)
+;=>
+(~> (odd? 1 2 3) (==* (pass) pass) apply)
+;; or this?
+(~> (odd? 1 2 3) (==* (pass) pass) (_ __))
+
+;; Question: does apply need to work the same as (_ __)?
+
+(~> (odd? 1 2 3) pass)
+```
+
+## An Elegant Solution?
 
 Somewhere in the course of release planning, we reckoned with these three items:
 
 1. We promised Jacqueline some time ago that, as part of the next release, we would explore [Resyntax](https://docs.racket-lang.org/resyntax/) to ameliorate any backwards incompatibilities.
 2. Sid has lamented that [there is no symbolic name for the identity flow](https://github.com/drym-org/qi/issues/144), `_`, and hoped to be able to use `pass`, which is already used as the name of the values-oriented analogue of `filter`.
-3. Noah proposed a [compact currying syntax](https://github.com/drym-org/qi/issues/65) some time ago ("bingdi," aka "yin/yang symmetry") that generalizes into an *alternative to bindings* in many cases.
+3. Noah proposed the [compact currying syntax](https://github.com/drym-org/qi/issues/65) some time ago ("bingdi," aka "yin/yang symmetry") that generalizes into an *alternative to bindings* in many cases.
 
 For the first, in order to usefully use Resyntax, we needed a nice *instance of a backwards incompatibility*.
 
