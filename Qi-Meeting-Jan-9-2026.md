@@ -2,7 +2,7 @@
 
 ***Qi Meetings during the holidays, Nov-Jan, 2025***
 
-**Adjacent meetings:** [[Previous|Qi Meeting Nov 21 2025]] | [[Up|Meeting Notes]] | Next [None]
+**Adjacent meetings:** [[Previous|Qi Meeting Nov 21 2025]] | [[Up|Meeting Notes]] | [[Next|Qi Meeting Jan 23 2026]]
 
 # Summary
 
