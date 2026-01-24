@@ -1,5 +1,6 @@
 # Ongoing
 
+* [[Jan 23 2026 (The Stars Align)|Qi Meeting Jan 23 2026]]
 * [[Jan 9 2026 (Designing a Multi-language Macro System)|Qi Meeting Jan 9 2026]]
 * [[Nov 21 2025 (Many Worlds)|Qi Meeting Nov 21 2025]]
 * [[Nov 7 2025 (Vacuum Fluctuations)|Qi Meeting Nov 7 2025]]
