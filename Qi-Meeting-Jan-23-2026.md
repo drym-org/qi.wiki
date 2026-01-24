@@ -89,7 +89,7 @@ At the same time, we identified **a few unknowns**, including the time required 
 
 We identified some follow-up items to notify contributors who were not present of our plans, in case they wanted to get something into this release as well.
 
-# An Elegant Solution
+# An Elegant Solution?
 
 Somewhere in the course of release planning, we reckoned with these three items:
 
@@ -106,6 +106,8 @@ We discussed this in the meeting and considered that there would be no contradic
 But discussing further, we felt that now that we have bindings, using this "control" form is already non-idiomatic, and we felt it's more a "Qi 2" or "Qi 3" pattern than a "Qi 6" one. And we soon realized not only that but that Noah's proposal (the third item above, which we had already identified for inclusion in this upcoming release) provides yet another and more elegant way in which this could be accomplished. The inclusion of this in the upcoming release provides even more justification for deprecating the use of the "control input" form of `pass`, and using this name now for the identity/do-nothing flow, which simply "passes through" all values.
 
 Which also, conveniently, gives us the "nice backwards incompatibility" that we needed to cut Resyntax's teeth on as far as Qi is concerned, and with the incompatibility being only mild (specifically the identifier/control form of `pass`, which is already considered non-idiomatic).
+
+[**Although**, looking again now, I see that [the proposal for compact closure syntax](https://github.com/drym-org/qi/issues/65) uses the *identifier* forms of combinators to "lift" operations to produce flow values, in which case `pass` and not `(pass)` would lift to flow values (e.g., `(~> (odd?) pass (_ 1 2 3)) ;=> 1, 3`. So perhaps `pass` here can't be `_`, after all, unless we use `allow` for it. Another option is to use `(op)` to uniformly mean "lift to flow values," both for ordinary functions as well as Qi combinators. But in that case, making a special exception for `pass` to stop supporting the "control input" syntax, when other combinators would continue to do so (as `(op)` is unused syntax today), seems undesirable.]
 
 # Syntax Quibblings
 
