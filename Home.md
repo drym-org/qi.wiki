@@ -7,6 +7,7 @@ This is the place for developer documentation, community resources and events (o
 * [[Projects]]
 * [[Calendar]]
 * [[Meeting Notes]]
+* [[Upcoming Releases]]
 * [[Release Notes]]
 * [[Qi in the Wild]]
 
