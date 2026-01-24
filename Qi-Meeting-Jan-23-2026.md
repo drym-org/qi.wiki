@@ -73,7 +73,7 @@ We came up with this final list of todos:
 
 ... which is now housed on the wiki at [[Qi 6]].
 
-The names in `[]` on some of the items are the people who have been taking the lead on these tasks and are the point people for it (but it's not consistently used). As we like to say, Qi is an ABE project and not a startup, so the semantics of "assigning" tasks are more just *tacit recognition*, involving interest, service, fun, community, and such things, rather than obligation.
+The names in `[]` on some of the items are the people who have been taking the lead on these tasks and are the point people for it (but it's not consistently used). As we like to say, Qi is an ABE project and not a startup, so the semantics of "assigning" tasks are more just *tacit recognition*, involving interest, service, fun, community, *value*, and such things, rather than obligation.
 
 The annotations below each task describe their current status and any blockers.
 
