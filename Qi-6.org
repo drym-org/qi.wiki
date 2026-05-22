@@ -1,15 +1,15 @@
 
 * Qi todos [0/24]
 ** Release
-- [ ] Deforestation [Dominik et. al.]
+- [-] Deforestation [Dominik et. al.]
   - [ ] Define the `define-producer`, `define-transformer`, and `define-consumer` interface for extending deforestation (also encapsulating both naive and stream semantics in the definition), and re-implement existing operations using it.
     - N.B. consumers complexity/time required currently unknown
-  - [ ] Implement the remaining producers and transformers in `racket/list` for `qi/list`.
-  - [ ] Decide on whether there will be any deforested operations provided in `(require qi)` (without `(require qi/list)`)
-  - [ ] Review which `racket/list` forms are actually needed in `qi/list`
-  - [ ] Come up with a good way to validate the syntactic arguments to `range` using contracts.
+  - [X] Implement the remaining producers and transformers in `racket/list` for `qi/list`.
+  - [X] Decide on whether there will be any deforested operations provided in `(require qi)` (without `(require qi/list)`)
+  - [X] Review which `racket/list` forms are actually needed in `qi/list`
+  - [X] Come up with a good way to validate the syntactic arguments to `range` using contracts.
     - Don't like it, but let's do it!
-  - [ ] Why is `range-map-car` slower against Racket following the Qi 5 release?
+  - [X] Why is `range-map-car` slower against Racket following the Qi 5 release?
   - [ ] Decide on appropriate reference implementations to use for comparison in the new benchmarks report and add them.
     - we formerly compared Qi and Racket
     - now we compare deforested vs non-deforested
