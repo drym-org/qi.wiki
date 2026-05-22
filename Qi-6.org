@@ -1,10 +1,4 @@
-# Release
 
-Planned for Spring '26.
-
-# Todos
-
-```
 * Qi todos [0/24]
 ** Release
 - [ ] Deforestation [Dominik et. al.]
@@ -51,4 +45,3 @@ Planned for Spring '26.
   - blocked on needing to work out exactly how to implement it
   - the implementation in the PR is just a proof-of-concept and not usable as is
 ** Done
-```
