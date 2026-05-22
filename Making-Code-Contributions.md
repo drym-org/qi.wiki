@@ -1,3 +1,5 @@
+This page contains guidelines for making small to medium sized code contributions. For feature requests, see [[Suggesting New Features]], and for more substantial design changes, please see [[Design Process]].
+
 If you are interested in contributing code, thank you! Here are some guidelines (not requirements!) to help ensure a smooth process:
 
 1. If relevant, create an [issue](https://github.com/drym-org/qi/issues) first to discuss your proposed change with other contributors and users.
