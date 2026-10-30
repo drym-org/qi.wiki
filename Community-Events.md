@@ -4,7 +4,7 @@ See the 👉 [[Calendar]] for the most up-to-date information.
 
 ### January 2024 - present
 
-* [[Weekly Qi Meeting]] (On Wednesdays)
+* [[Weekly Qi Meeting]] (On Fridays)
 
 ### August 2022 - January 2024
 
